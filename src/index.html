@@ -415,6 +415,13 @@ details.more summary{cursor:pointer;color:var(--pen);font-size:14px;margin:-4px 
 .ppl{display:flex;flex-wrap:wrap;gap:6px}.pchip{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:999px;background:var(--pen-soft);border:1px solid var(--pen);font-weight:600}.pchip small{color:var(--mute);font-weight:400}.pchip button{min-width:36px;min-height:36px;border:0;background:none;color:inherit;font-size:20px;cursor:pointer;border-radius:50%}
 .dzgame{display:inline-flex;align-items:center;gap:3px;min-height:30px;padding:0 8px;margin-left:4px;border-radius:8px;border:1.5px solid var(--hl);background:var(--hl-soft);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;vertical-align:middle}.dzgame small{font-weight:700}.dzgame.lk{border-style:dashed;border-color:var(--line);background:none;opacity:.55;cursor:default;font-size:12px}
 @media(pointer:coarse){.dzgame{min-height:44px}}
+/* zadania w stylu egzaminu ósmoklasisty */
+.e8tag{display:table;margin:0 0 8px;padding:2px 10px;border-radius:999px;background:var(--pen-soft);color:var(--pen);font-size:13px;font-weight:700}
+.rows{display:flex;flex-direction:column;gap:10px;margin:8px 0}.rrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.r-ab .rrow,.r-tn .rrow{flex-direction:column;align-items:stretch}.rq{flex:1;font-size:17px}.ropts{display:flex;gap:8px;flex-wrap:wrap}.r-ab .ropts,.r-tn .ropts{flex-direction:column}
+.ropt{min-width:48px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;text-align:left;cursor:pointer}.ropt.sel{border-color:var(--pen);background:var(--pen-soft);font-weight:700}.ropt.right{border-color:var(--ok);border-style:dashed}
+.rrow.rok{border-color:var(--ok);background:var(--ok-soft)}.rrow.rno{border-color:var(--warn);background:var(--warn-soft)}
+.dtab{border-collapse:collapse;margin:8px 0}.dtab th,.dtab td{border:1px solid var(--line);padding:4px 10px;text-align:center}
 </style>
 </head>
 <body>
@@ -437,6 +444,7 @@ details.more summary{cursor:pointer;color:var(--pen);font-size:14px;margin:-4px 
 <script src="gens_k4p.js"></script>
 <script src="gens_k78.js"></script>
 <script src="gens_ix.js"></script>
+<script src="gens_e8.js"></script>
 <script src="themes.js"></script>
 <script src="curriculum.js"></script>
 <script src="curriculum_more.js"></script>

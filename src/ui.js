@@ -450,7 +450,7 @@
   function lessonButtons(it, c, s) {
     if (c.done) return '<button class="btn pri" data-act="next" id="nextbtn">Dalej →</button>';
     let b = '';
-    const needCheck = ['input', 'fill', 'multi', 'choice', 'why', 'error'].includes(it.type) || MP.ix.has(it.type);
+    const needCheck = ['input', 'fill', 'multi', 'choice', 'why', 'error', 'pf', 'ab', 'tn'].includes(it.type) || MP.ix.has(it.type);
     if (needCheck) b += '<button class="btn pri" data-act="checkans">Sprawdź</button>';
     if (s.hintsAllowed) {
       if (c.hints < 3) b += '<button class="btn" data-act="hint">Wskazówka ' + (c.hints + 1) + ' z 3</button>';
@@ -484,6 +484,13 @@
       const seq = val || [];
       return '<p class="small muted">Dotknij po kolei. Aby cofnąć, dotknij elementu w ramce.</p><div class="seq" id="seq">' + (seq.length ? seq.map((k, j) => '<button data-unseq="' + j + '"' + disabled + '>' + M(it.items[k]) + '</button>').join('<span class="muted">→</span>') : '<span class="muted small">tu pojawi się Twoja kolejność</span>') + '</div><div class="ord">' + it.items.map((x, k) => '<button data-seq="' + k + '" class="' + (seq.includes(k) ? 'used' : '') + '"' + (seq.includes(k) ? ' disabled' : disabled) + '>' + M(x) + '</button>').join('') + '</div>';
     }
+    if (ROWS.includes(it.type)) { // P/F, „dokończ zdanie” (A/B, C/D), TAK/NIE z uzasadnieniem
+      const v = Array.isArray(val) ? val : []; const showMarks = !examMode && c && c.done && !fx; const A = it.answer.correct;
+      return '<div class="rows r-' + it.type + '">' + it.rows.map((rw, i) => {
+        const mk = showMarks ? (v[i] === A[i] ? ' rok' : ' rno') : '';
+        return '<div class="rrow' + mk + '"><div class="rq">' + M(rw.q) + '</div><div class="ropts" role="group" aria-label="' + esc(U.plain(rw.q)) + '">' + rw.opts.map((o, j) => '<button type="button" class="ropt' + (v[i] === j ? ' sel' : '') + (showMarks && j === A[i] && v[i] !== j ? ' right' : '') + '" data-rsel="' + i + ':' + j + '" aria-pressed="' + (v[i] === j) + '"' + disabled + '>' + M(o) + '</button>').join('') + '</div></div>';
+      }).join('') + '</div>';
+    }
     if (it.type === 'match') {
       const m = val || {};
       return it.left.map((l, i) => '<div class="mrow"><div class="q" style="font-size:20px">' + M(l) + ' =</div><select data-match="' + i + '"' + disabled + '><option value="">wybierz…</option>' + it.right.map((r, j) => '<option value="' + j + '"' + (m[i] === j ? ' selected' : '') + '>' + U.plain(r) + '</option>').join('') + '</select></div>').join('');
@@ -509,7 +516,9 @@
       keys: { frac: g >= 4 || fracNeed, mixed: g >= 4 || fracNeed, comma: g >= 5 || dec || !!(v && !Number.isInteger(v.n)), neg: g >= 6 || !!(v && v.n < 0) || !!it.allowNeg }
     };
   }
+  const ROWS = ['pf', 'ab', 'tn'];
   function readResp(it) {
+    if (ROWS.includes(it.type)) { const s = S.session && S.session.cur; return s && Array.isArray(s.resp) ? s.resp.slice() : []; }
     if (it.type === 'input' || it.type === 'fill') return MP.mf.read($app);
     if (MP.ix.has(it.type)) { const s = S.session && S.session.cur; return s ? (s.draft != null ? s.draft : s.resp) : null; }
     if (it.type === 'match') { const o = {}; $app.querySelectorAll('[data-match]').forEach(sel => { if (sel.value !== '') o[+sel.dataset.match] = +sel.value; }); return o; }
@@ -619,6 +628,7 @@
       if (ii.via) resp = ii.raw;
     }
     if (MP.ix.has(it.type) && optIdx === undefined) { const msg = MP.ix.incomplete(it, resp); if (msg) { c.fb = '<div class="fb info">' + msg + ' Potem kliknij „Sprawdź".</div>'; return rerenderLesson(); } c.draft = null; }
+    if (ROWS.includes(it.type) && (resp.length < it.rows.length || it.rows.some((_, i) => resp[i] === undefined || resp[i] === null))) { c.fb = '<div class="fb info">Zaznacz odpowiedź w ' + (it.rows.length > 1 ? 'każdym wierszu' : 'wierszu') + ', a potem kliknij „Sprawdź”.</div>'; return rerenderLesson(); }
     if (it.type === 'multi' && resp.some(x => !String(x).trim())) { c.resp = resp; c.fb = '<div class="fb info">Uzupełnij wszystkie pola.</div>'; return rerenderLesson(); }
     const res = I.check(it, resp);
     c.resp = optIdx !== undefined ? c.resp : resp;
@@ -843,6 +853,7 @@
     if (a === undefined || a === null || a === '' || (Array.isArray(a) && !a.length)) return '<i class="muted">brak odpowiedzi</i>';
     if (it.type === 'choice' || it.type === 'why' || it.type === 'error') return M(it.options[+a] ? it.options[+a].label : '?');
     if (it.type === 'order') return a.map(k => M(it.items[k])).join(' → ');
+    if (ROWS.includes(it.type)) return it.rows.map((rw, i) => a[i] != null ? M(rw.opts[a[i]]) : '?').join(' · ');
     if (it.type === 'match') return it.left.map((l, i) => M(l) + ' = ' + (a[i] !== undefined ? M(it.right[a[i]]) : '?')).join('; ');
     if (it.type === 'multi') return a.map(esc).join(' · ');
     if (typeof a === 'object') return 'odpowiedź na rysunku';
@@ -853,6 +864,7 @@
     if (A.kind === 'num') return M(it.fmt ? it.fmt(A.value) : (it.dec || A.form === 'decimal') ? U.fmtNum(A.value) : U.fmtF(A.value));
     if (A.kind === 'choice') return M(it.options[A.correct].label);
     if (A.kind === 'order') return A.seq.map(k => M(it.items[k])).join(' → ');
+    if (A.kind === 'rows') return it.rows.map((rw, i) => M(rw.opts[A.correct[i]])).join(' · ');
     if (A.kind === 'match') return it.left.map((l, i) => M(l) + ' = ' + M(it.right[A.pairs[i]])).join('; ');
     if (A.kind === 'multi') return A.values.map(v => M(U.fmtNum(v))).join(' · ');
     const sg = (v) => v < 0 ? '−' + -v : String(v);
@@ -1215,6 +1227,11 @@
     if (d.opt !== undefined) {
       if (view.name === 'exam') { S.prep.exam.answers[S.prep.exam.cur || 0] = +d.opt; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
       { const c = S.session && S.session.cur; if (!c || c.done) return; c.sel = +d.opt; if (c.fb && /fb info/.test(c.fb)) c.fb = null; rerenderLesson(); const cb = $app.querySelector('[data-act=checkans]'); if (cb) cb.focus({ preventScroll: true }); return; }
+    }
+    if (d.rsel !== undefined) {
+      const [ri, rj] = d.rsel.split(':').map(Number);
+      if (view.name === 'exam') { const ei = S.prep.exam.cur || 0; const a = Array.isArray(S.prep.exam.answers[ei]) ? S.prep.exam.answers[ei].slice() : []; a[ri] = rj; S.prep.exam.answers[ei] = a; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
+      const c = S.session && S.session.cur; if (!c || c.done) return; const a = Array.isArray(c.resp) ? c.resp.slice() : []; a[ri] = rj; c.resp = a; if (c.fb && /fb (info|no)/.test(c.fb)) c.fb = null; rerenderLesson(); return;
     }
     if (d.seq !== undefined || d.unseq !== undefined) {
       const tgt = view.name === 'exam' ? S.prep.exam.answers : null; const ei = view.name === 'exam' ? (S.prep.exam.cur || 0) : null;

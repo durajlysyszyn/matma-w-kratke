@@ -148,6 +148,10 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP = (typeof wind
       for (const w of (item.wrongOrders || [])) if (w.seq.length === seq.length && w.seq.every((x, i) => x === seq[i])) return { ok: false, code: w.code };
       return { ok: false, code: item.unknownCode || 'unknown' };
     }
+    if (a.kind === 'rows') { // P/F, „dokończ zdanie”, TAK/NIE z uzasadnieniem – punkt tylko za wszystkie wiersze
+      const r = response || []; const bad = a.correct.filter((c, i) => r[i] !== c).length;
+      return bad === 0 ? { ok: true } : { ok: false, code: item.unknownCode || item.code || 'concept', bad };
+    }
     if (a.kind === 'match') {
       const r = response || {}; let bad = 0; let code = null;
       a.pairs.forEach((pr, i) => { if (r[i] !== pr) { bad++; const w = (item.matchWrong || {})[i + ':' + r[i]]; if (w) code = w; } });

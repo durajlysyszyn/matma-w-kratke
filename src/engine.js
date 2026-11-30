@@ -26,7 +26,7 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     const h = s.hist, recent = h.slice(-8);
     const okR = recent.filter(x => x.ok).length / Math.max(1, recent.length);
     // odpowiedź z wyboru (ABCD) waży połowę – można ją zgadnąć; wpisana albo zrobiona samodzielnie waży całość
-    const GUESS = ['choice', 'why'];
+    const GUESS = ['choice', 'why', 'pf', 'ab', 'tn'];
     const w = (x) => GUESS.includes(x.ty) ? 0.5 : 1;
     const indep = (minD) => h.filter(x => x.ok && x.h === 0 && x.d >= minD).reduce((a, x) => a + w(x), 0);
     const anyOk = h.some(x => x.ok);
@@ -240,6 +240,8 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     if (skill.why && lvl >= 2 && R() < 0.15) pool.push('why');
     let cands = pool.filter(t => t !== session.lastType);
     if (!cands.length) cands = pool;
+    // zadanie w stylu egzaminu ósmoklasisty: od poziomu 2, na trudności 2–3, mniej więcej co czwarte zadanie (kl. 4–8)
+    if (MP.E8 && d >= 2 && lvl >= 2 && (MP.grade || 0) >= 4 && MP.E8.has(skill.id) && session.lastType !== 'e8' && R() < 0.25) return 'e8';
     if (lvl <= 1 && cands.includes('choice') && R() < 0.5) return 'choice';
     if (session.mode === 'check' || session.mode === 'exam') { const strong = cands.filter(t => t !== 'choice'); if (strong.length && R() < 0.75) return strong[Math.floor(R() * strong.length)]; }
     return cands[Math.floor(R() * cands.length)];
@@ -256,6 +258,7 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     MP.curTheme = (MP.THEMES && MP.THEMES[spec.th]) || (MP.THEMES && MP.THEMES.szkola); MP.themeUsed = false;
     let it = null;
     if (spec.type === 'why') it = MP.items.asWhy(r, skill);
+    if (spec.type === 'e8' && MP.E8) it = MP.E8.build(r, spec.skill, spec.d);
     if (!it) {
       try { it = MP.items.build(r, skill, spec.d, spec.type); } catch (e) { it = null; }
       if (!it) { const r2 = MP.util.rng(spec.seed + 1); it = MP.items.build(r2, skill, spec.d, (skill.types[spec.d] || ['input'])[0]); }
