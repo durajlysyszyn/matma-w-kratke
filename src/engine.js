@@ -597,10 +597,10 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     }
     return fixed.sort((a, b) => a.d - b.d);
   }
-  function scoreExam(items, answers) {
+  function scoreExam(items, answers, ptsList) {
     let pts = 0, max = 0; const detail = [];
     items.forEach((it, i) => {
-      const p = it.d; max += p;
+      const p = ptsList ? ptsList[i] : it.d; max += p;
       const a = answers[i];
       let res = (a === undefined || a === null || a === '') ? { ok: false, code: 'empty' } : MP.items.check(it, a);
       let got = res.ok ? p : 0;

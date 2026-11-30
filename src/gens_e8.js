@@ -341,6 +341,47 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     return pf('Uczniowie podali, ile książek przeczytali w wakacje: ' + v.join(', ') + '.', [['Mediana tych danych jest równa ' + (t1 ? med : med === v[2] ? med + 1 : v[2]) + '.', t1], ['Średnia arytmetyczna tych danych jest ' + (t2 ? (mean > med ? 'większa' : mean < med ? 'mniejsza' : 'równa') : (mean > med ? 'mniejsza' : 'większa')) + (t2 && mean === med ? ' medianie.' : ' od mediany.'), t2]], { hints: H('Mediana: uporządkuj liczby i weź środkową.', 'Po uporządkowaniu: ' + s0.join(', ') + '.', 'Średnia: suma : 5 = ' + dz(mean) + '.'), sol: ['Uporządkowane: ' + s0.join(', ') + ' → mediana ' + med, 'Średnia: ' + dz(mean)], code: 'stat' });
   });
 
+  // ---------- działy egzaminu (jak w omówieniach CKE) ----------
+  const CAT = {
+    'Liczby i działania': ['nat_div_rem', 'nat_round', 'div_rules', 'nwd', 'nww', 'fr_add_diff', 'fr_compare', 'rat_ops', 'dec_mul', 'nat_axis', 'combin'],
+    'Procenty i proporcjonalność': ['pct_of', 'pct_change', 'pct_what', 'scale', 'direct_prop', 'prop_div'],
+    'Potęgi i pierwiastki': ['pow_rules', 'pow_sci', 'root', 'root_ops'],
+    'Wyrażenia algebraiczne i równania': ['alg_write', 'alg_mul', 'formula', 'eq_word'],
+    'Statystyka i prawdopodobieństwo': ['mean', 'prob_basic', 'prob', 'data_read', 'median'],
+    'Geometria płaska': ['ang_triangle', 'quads', 'pyth', 'pyth_special', 'area_trap', 'coord', 'coord_seg', 'perim', 'circle_len'],
+    'Bryły': ['surf_box', 'solids', 'vol_box', 'pyr_surf', 'prism_vol', 'pyr_vol'],
+    'Obliczenia praktyczne': ['speed', 'time_calc', 'word_multi', 'pct_whole', 'proportion']
+  };
+  const catOf = (sk) => Object.keys(CAT).find(c => CAT[c].includes(sk)) || 'Inne';
+  // ile zadań zamkniętych z każdego działu (razem 15 – jak w arkuszu CKE)
+  const PLAN = [['Liczby i działania', 3], ['Procenty i proporcjonalność', 2], ['Potęgi i pierwiastki', 2], ['Wyrażenia algebraiczne i równania', 2], ['Statystyka i prawdopodobieństwo', 2], ['Geometria płaska', 3], ['Bryły', 1]];
+  const OPEN = ['eq_word', 'pyth', 'pyr_surf', 'speed', 'pct_whole', 'prism_vol', 'pyr_vol', 'area_trap', 'proportion', 'pct_change'];
+  // próbny egzamin: 15 zadań zamkniętych (1 pkt) + 6 otwartych (2–3 pkt) = 30 pkt; materiał do klasy ucznia
+  function examSpecs(grade, rnd) {
+    const R = rnd || Math.random; const pick = (a) => a[Math.floor(R() * a.length)];
+    const E = MP.engine, g = grade || MP.grade || 8; const old = MP.grade; MP.grade = g;
+    const avail = Object.keys(G).filter(sk => G[sk].some(x => g >= x.minG));
+    const closed = [], used = {};
+    const tryClosed = (pool) => {
+      for (let k = 0; k < 40; k++) { const sk = pick(pool); if ((used[sk] || 0) >= 1 && k < 30) continue; const spec = { kind: 'item', skill: sk, d: 2, type: 'e8', th: 'szkola', seed: Math.floor(R() * 2 ** 31), pts: 1, cat: catOf(sk) };
+        let it; try { it = E.buildItem(spec); } catch (e) { it = null; } if (!it || !it.e8 || it.type === 'input') continue; used[sk] = (used[sk] || 0) + 1; return spec; }
+      return null;
+    };
+    PLAN.forEach(([c, n]) => { const pool = avail.filter(sk => CAT[c].includes(sk)); for (let i = 0; i < n; i++) { const sp = pool.length && tryClosed(pool); if (sp) closed.push(sp); } });
+    while (closed.length < 15) { const sp = tryClosed(avail); if (!sp) break; closed.push(sp); }
+    const opens = []; const PTS = [2, 2, 2, 3, 3, 3];
+    const openPool = OPEN.filter(sk => MP.SK[sk] && ((G[sk] && G[sk].some(x => g >= x.minG)) || (MP.SK[sk].grade && MP.SK[sk].grade <= g && !MP.SK[sk].planned)));
+    for (let k = 0; k < 80 && opens.length < 6; k++) {
+      const sk = pick(openPool); if (opens.some(o => o.skill === sk) && k < 60) continue;
+      const viaE8 = G[sk] && R() < 0.6; const spec = { kind: 'item', skill: sk, d: 3, type: viaE8 ? 'e8' : 'input', th: 'szkola', seed: Math.floor(R() * 2 ** 31), pts: PTS[opens.length], cat: catOf(sk), open: true };
+      let it; try { it = E.buildItem(spec); } catch (e) { it = null; } if (!it || it.type !== 'input') continue; opens.push(spec);
+    }
+    MP.grade = old;
+    // jak na egzaminie: najpierw zadania zamknięte (przemieszane działy), potem otwarte
+    const sh = closed.map(x => [R(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    return sh.concat(opens);
+  }
+
   // ---------- rejestr ----------
   MP.E8 = {
     has(skill, grade) { return !!(G[skill] && G[skill].some(g => (grade || MP.grade || 0) >= g.minG)); },
@@ -351,6 +392,6 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
       for (let k = 0; k < 6; k++) { const g = r.pick(L); let it = null; try { it = g.fn(r); } catch (e) { it = null; } if (it) { it.e8 = true; it.hints = it.hints || ['Przeczytaj uważnie treść.', 'Zapisz dane.', 'Policz krok po kroku.']; it.sol = it.sol || []; return it; } }
       return null;
     },
-    _gens: G
+    _gens: G, CAT, catOf, examSpecs
   };
 })(MP);

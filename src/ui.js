@@ -780,7 +780,8 @@
   }
 
   // ---------- SPRAWDZIAN ----------
-  function vPrep() {
+  function vPrep() { return e8CardHTML() + vPrep0(); }
+  function vPrep0() {
     const P = S.prep;
     if (!P) {
       let h = '<h1>Przygotuj się do sprawdzianu</h1><p>Wybierz tematy, z których masz sprawdzian. Najpierw zrobimy krótki test diagnostyczny, potem ułożę plan powtórki, a na koniec próbny sprawdzian z limitem czasu.</p><form id="prepform" class="stack">';
@@ -814,23 +815,24 @@
     h += '<p style="margin-top:16px"><button class="btn ghost" data-act="prepcancel">Zakończ przygotowania</button></p>';
     return h;
   }
+  const EX = () => (S.e8 && S.e8.exam) || (S.prep && S.prep.exam) || null; // trwający sprawdzian albo próbny egzamin
   const nearest = (m) => [10, 15, 20, 25, 30, 40, 45, 60].reduce((a, b) => Math.abs(b - m) < Math.abs(a - m) ? b : a, 10);
   function vExam() {
-    const X = S.prep && S.prep.exam; if (!X) return '<p>Brak sprawdzianu.</p>';
+    const X = EX(); if (!X) return '<p>Brak sprawdzianu.</p>';
     const i = X.cur || 0; const it = E.buildItem(X.specs[i]);
     let h = '<div class="lesson"><div class="lhead"><span class="timer" id="timer">--:--</span><div class="qnav" style="flex:1">' + X.specs.map((sp, j) => '<button data-qn="' + j + '" class="' + (X.answers[j] !== undefined && X.answers[j] !== '' ? 'a ' : '') + (j === i ? 'c' : '') + '">' + (j + 1) + '</button>').join('') + '</div></div>';
-    h += '<section class="card task"><div class="tag"><span class="chip">Zadanie ' + (i + 1) + ' z ' + X.specs.length + '</span><span>' + X.specs[i].d + ' ' + U.pl(X.specs[i].d, 'punkt', 'punkty', 'punktów') + '</span></div><div class="q">' + M(it.prompt) + '</div>' + (it.visual || '');
+    h += '<section class="card task"><div class="tag"><span class="chip">Zadanie ' + (i + 1) + ' z ' + X.specs.length + '</span><span>' + (X.specs[i].pts || X.specs[i].d) + ' ' + U.pl(X.specs[i].pts || X.specs[i].d, 'punkt', 'punkty', 'punktów') + '</span></div><div class="q">' + M(it.prompt) + '</div>' + (it.visual || '');
     if (it.type === 'error') h += '<ol class="steps">' + it.steps.map(x => '<li>' + M(x) + '</li>').join('') + '</ol>';
     h += '<div class="answer" id="ans">' + answerWidget(it, null, true, X.answers[i]) + '</div><div class="bar2">' + (i > 0 ? '<button class="btn" data-act="exprev">← Poprzednie</button>' : '') + (i < X.specs.length - 1 ? '<button class="btn pri" data-act="exnext">Następne →</button>' : '') + '<button class="btn ' + (i === X.specs.length - 1 ? 'pri' : 'ghost') + '" data-act="exfinish">Zakończ i sprawdź</button></div></section></div>';
     return h;
   }
   function examSaveCur() {
-    const X = S.prep.exam; const i = X.cur || 0; const it = E.buildItem(X.specs[i]);
+    const X = EX(); const i = X.cur || 0; const it = E.buildItem(X.specs[i]);
     if (it.type === 'input' || it.type === 'fill' || it.type === 'multi') X.answers[i] = readResp(it);
     save();
   }
   function afterExamRender() {
-    const X = S.prep.exam; const tEl = document.getElementById('timer');
+    const X = EX(); const tEl = document.getElementById('timer');
     const tick = () => { const left = X.start + X.limit * 60000 - now(); if (left <= 0) { clearInterval(examTimer); examSaveCur(); finishExam(true); return; } const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60; tEl.textContent = m + ':' + String(s).padStart(2, '0'); tEl.className = 'timer' + (left < 120000 ? ' low' : ''); };
     tick(); examTimer = setInterval(tick, 1000);
     const inp = document.getElementById('inp'); if (inp) { const pv = document.getElementById('pv'); MP.mf.bind($app, (v) => { X.answers[X.cur || 0] = v; }, null, (v) => { if (pv) pv.innerHTML = previewHTML(v); }); }
@@ -838,6 +840,7 @@
     const xi = E.buildItem(X.specs[X.cur || 0]); if (MP.ix.has(xi.type)) MP.ix.bind($app, xi, () => X.answers[X.cur || 0], (v) => { X.answers[X.cur || 0] = v; });
   }
   function finishExam(auto) {
+    if (S.e8 && S.e8.exam) return finishE8(auto);
     const P = S.prep, X = P.exam; clearInterval(examTimer);
     const items = X.specs.map(E.buildItem);
     const sc = E.scoreExam(items, X.specs.map((_, i) => X.answers[i]));
@@ -848,6 +851,24 @@
     P.exam = null; P.phase = 'practice'; P.lastExam = S.exams.length - 1;
     save(); badgesCheck();
     go('examres', { idx: S.exams.length - 1 });
+  }
+  // ---------- PRÓBNY EGZAMIN ÓSMOKLASISTY (kl. 7–8) ----------
+  function finishE8(auto) {
+    clearInterval(examTimer); const X = S.e8.exam; const items = X.specs.map(E.buildItem);
+    const sc = E.scoreExam(items, X.specs.map((_, i) => X.answers[i]), X.specs.map(sp => sp.pts || 1)); const t = now();
+    sc.detail.forEach((d, i) => { d.cat = X.specs[i].cat; d.open = !!X.specs[i].open; });
+    const res = { t, e8: true, grade: MP.grade, topics: ['Egzamin ósmoklasisty'], pct: sc.pct, pts: sc.pts, max: sc.max, dur: Math.round((t - X.start) / 1000), limit: X.limit, auto: !!auto, specs: X.specs, answers: X.answers, detail: sc.detail };
+    S.exams.push(res); if (S.exams.length > 20) S.exams.shift(); S.e8.exam = null; save(); badgesCheck();
+    go('examres', { idx: S.exams.length - 1 });
+  }
+  function e8CardHTML() {
+    if (!MP.E8 || MP.grade < 7) return '';
+    const past = S.exams.map((x, i) => [x, i]).filter(([x]) => x.e8).slice(-5);
+    let h = '<section class="card e8card" style="margin-bottom:18px"><h2>🎓 Próbny egzamin ósmoklasisty</h2><p>21 zadań w układzie arkusza CKE: 15 zamkniętych (wybór A–D, prawda/fałsz, „dokończ zdanie”, TAK/NIE z uzasadnieniem) i 6 otwartych. Razem 30 punktów. Materiał z klas 4–' + MP.grade + '; za każdym razem inne zadania.</p>';
+    if (S.e8 && S.e8.exam) h += '<div class="bar2"><button class="btn pri" data-act="e8resume">Wróć do egzaminu →</button></div>';
+    else h += '<div class="row" style="gap:10px;flex-wrap:wrap;align-items:center"><label class="row">Czas: <select id="e8tl" class="btn sm"><option value="125">125 min (standardowo)</option><option value="170">170 min (czas wydłużony)</option></select></label><button class="btn pri" data-act="e8start">Rozpocznij egzamin</button></div><p class="small muted" style="margin-top:8px">W zadaniach otwartych wpisujesz wynik – na prawdziwym egzaminie trzeba też zapisać obliczenia, więc licz na kartce.</p>';
+    if (past.length) h += '<p class="small" style="margin-top:10px">Twoje wyniki: ' + past.map(([x, i]) => '<button class="btn sm ghost" data-examres="' + i + '">' + new Date(x.t).toLocaleDateString('pl-PL') + ': ' + x.pts + '/' + x.max + ' pkt</button>').join(' ') + '</p>';
+    return h + '</section>';
   }
   function respLabel(it, a) {
     if (a === undefined || a === null || a === '' || (Array.isArray(a) && !a.length)) return '<i class="muted">brak odpowiedzi</i>';
@@ -881,11 +902,17 @@
   function vExamRes(idx) {
     const x = S.exams[idx]; if (!x) return '<p>Brak wyniku.</p>';
     const items = x.specs.map(E.buildItem);
-    let h = '<div class="crumbs"><button data-go2="sprawdzian">Sprawdzian</button> ›</div><h1>Wynik próbnego sprawdzianu</h1>';
-    h += '<section class="grid3"><div class="card stat"><b>' + x.pts + ' / ' + x.max + ' pkt</b><span>' + x.pct + '%</span></div><div class="card stat"><b>' + fmtMin(x.dur) + '</b><span>czas (limit ' + x.limit + ' min)' + (x.auto ? ' – czas minął' : '') + '</span></div>' + (S.settings.showGrade ? '<div class="card stat"><b style="font-size:20px">' + E.gradeFor(x.pct) + '</b><span>orientacyjnie, wg progów: 30% / 50% / 75% / 90% / 98%. Twoja szkoła może mieć inne progi.</span></div>' : '') + '</section>';
+    let h = '<div class="crumbs"><button data-go2="sprawdzian">Sprawdzian</button> ›</div><h1>' + (x.e8 ? 'Wynik próbnego egzaminu ósmoklasisty' : 'Wynik próbnego sprawdzianu') + '</h1>';
+    h += '<section class="grid3"><div class="card stat"><b>' + x.pts + ' / ' + x.max + ' pkt</b><span>' + x.pct + '%</span></div><div class="card stat"><b>' + fmtMin(x.dur) + '</b><span>czas (limit ' + x.limit + ' min)' + (x.auto ? ' – czas minął' : '') + '</span></div>' + (S.settings.showGrade && !x.e8 ? '<div class="card stat"><b style="font-size:20px">' + E.gradeFor(x.pct) + '</b><span>orientacyjnie, wg progów: 30% / 50% / 75% / 90% / 98%. Twoja szkoła może mieć inne progi.</span></div>' : '') + '</section>';
     const bySkill = {}; x.detail.forEach((d, i) => { const k = d.skill; bySkill[k] = bySkill[k] || { got: 0, max: 0, codes: [] }; bySkill[k].got += d.got; bySkill[k].max += d.max; if (!d.ok && d.code && d.code !== 'empty') bySkill[k].codes.push(d.code); });
     const weak = Object.keys(bySkill).filter(k => bySkill[k].got < bySkill[k].max);
-    h += '<section class="card" style="margin-top:16px"><h2>Co jeszcze warto powtórzyć</h2>' + (weak.length ? '<div class="list">' + weak.map(k => '<div class="li" style="cursor:default"><span class="t"><b>' + esc(skName(k)) + '</b><small>' + bySkill[k].got + ' z ' + bySkill[k].max + ' pkt' + (bySkill[k].codes.length ? ' · ' + bySkill[k].codes.map(c => MP.err(c).title).filter((v, i, a) => a.indexOf(v) === i).join(', ') : '') + '</small></span></div>').join('') + '</div><div class="bar2"><button class="btn pri" data-act="reviewweak" data-skills="' + weak.join(',') + '">Powtórz te umiejętności →</button></div>' : '<p>Wszystko na maksa – możesz iść na sprawdzian spokojnie!</p>') + '</section>';
+    if (x.e8) { // wynik w działach egzaminu + zadania zamknięte/otwarte
+      const C = {}; x.detail.forEach(d => { const c = d.cat || 'Inne'; C[c] = C[c] || { got: 0, max: 0 }; C[c].got += d.got; C[c].max += d.max; });
+      const cl = x.detail.filter(d => !d.open), op = x.detail.filter(d => d.open);
+      h += '<section class="card" style="margin-top:16px"><h2>Wynik w działach</h2><p class="small muted">Zadania zamknięte: ' + cl.reduce((a, d) => a + d.got, 0) + '/' + cl.reduce((a, d) => a + d.max, 0) + ' pkt · otwarte: ' + op.reduce((a, d) => a + d.got, 0) + '/' + op.reduce((a, d) => a + d.max, 0) + ' pkt</p><div class="list">' + Object.keys(C).sort((a, b) => C[a].got / C[a].max - C[b].got / C[b].max).map(c => { const pc = Math.round(C[c].got / C[c].max * 100); return '<div class="li" style="cursor:default"><span class="t"><b>' + esc(c) + '</b><small>' + C[c].got + ' z ' + C[c].max + ' pkt</small></span><span class="chip ' + (pc >= 75 ? 'done' : pc >= 50 ? 'progress' : 'review') + '">' + pc + '%</span></div>'; }).join('') + '</div></section>';
+    }
+    const weakIn = x.e8 ? weak.filter(k => MP.SKILL_ORDER.includes(k) && MP.isReady(k)) : weak;
+    h += '<section class="card" style="margin-top:16px"><h2>Co jeszcze warto powtórzyć</h2>' + (weak.length ? '<div class="list">' + weak.map(k => '<div class="li" style="cursor:default"><span class="t"><b>' + esc(skName(k)) + '</b><small>' + bySkill[k].got + ' z ' + bySkill[k].max + ' pkt' + (bySkill[k].codes.length ? ' · ' + bySkill[k].codes.map(c => MP.err(c).title).filter((v, i, a) => a.indexOf(v) === i).join(', ') : '') + '</small></span></div>').join('') + '</div>' + (weakIn.length ? '<div class="bar2"><button class="btn pri" data-act="reviewweak" data-skills="' + weakIn.join(',') + '">Powtórz te umiejętności →</button></div>' : x.e8 ? '<p class="small muted">Te umiejętności są z wcześniejszych klas – powtórz je w wersji z odpowiedniej klasy albo poproś o pomoc nauczyciela.</p>' : '') : '<p>' + (x.e8 ? 'Wszystko na maksa – świetny wynik!' : 'Wszystko na maksa – możesz iść na sprawdzian spokojnie!') + '</p>') + '</section>';
     h += '<section class="card" style="margin-top:16px"><h2>Analiza zadań</h2><div class="list">';
     items.forEach((it, i) => { const d = x.detail[i]; h += '<details' + (d.ok ? '' : ' open') + '><summary>Zadanie ' + (i + 1) + ': ' + d.got + '/' + d.max + ' pkt ' + (d.ok ? '✓' : '') + '</summary><div class="q" style="font-size:18px">' + M(it.prompt) + '</div>' + (it.visual || '') + '<p>Twoja odpowiedź: ' + respLabel(it, x.answers[i]) + '<br>Poprawna odpowiedź: <b>' + correctLabel(it) + '</b></p>' + (!d.ok && d.code && d.code !== 'empty' ? '<div class="fb no"><b>' + esc(MP.err(d.code).title) + '.</b> ' + M(MP.err(d.code).kid) + '</div>' : '') + '<div class="sol"><ol>' + it.sol.map(s => '<li>' + M(s) + '</li>').join('') + '</ol></div></details>'; });
     h += '</div></section>';
@@ -1225,22 +1252,22 @@
     if (d.examres !== undefined) return go('examres', { idx: +d.examres });
     // (stare przyciski znaków zastąpione klawiaturą matematyczną – mathinput.js)
     if (d.opt !== undefined) {
-      if (view.name === 'exam') { S.prep.exam.answers[S.prep.exam.cur || 0] = +d.opt; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
+      if (view.name === 'exam') { EX().answers[EX().cur || 0] = +d.opt; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
       { const c = S.session && S.session.cur; if (!c || c.done) return; c.sel = +d.opt; if (c.fb && /fb info/.test(c.fb)) c.fb = null; rerenderLesson(); const cb = $app.querySelector('[data-act=checkans]'); if (cb) cb.focus({ preventScroll: true }); return; }
     }
     if (d.rsel !== undefined) {
       const [ri, rj] = d.rsel.split(':').map(Number);
-      if (view.name === 'exam') { const ei = S.prep.exam.cur || 0; const a = Array.isArray(S.prep.exam.answers[ei]) ? S.prep.exam.answers[ei].slice() : []; a[ri] = rj; S.prep.exam.answers[ei] = a; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
+      if (view.name === 'exam') { const X = EX(); const ei = X.cur || 0; const a = Array.isArray(X.answers[ei]) ? X.answers[ei].slice() : []; a[ri] = rj; X.answers[ei] = a; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
       const c = S.session && S.session.cur; if (!c || c.done) return; const a = Array.isArray(c.resp) ? c.resp.slice() : []; a[ri] = rj; c.resp = a; if (c.fb && /fb (info|no)/.test(c.fb)) c.fb = null; rerenderLesson(); return;
     }
     if (d.seq !== undefined || d.unseq !== undefined) {
-      const tgt = view.name === 'exam' ? S.prep.exam.answers : null; const ei = view.name === 'exam' ? (S.prep.exam.cur || 0) : null;
+      const tgt = view.name === 'exam' ? EX().answers : null; const ei = view.name === 'exam' ? (EX().cur || 0) : null;
       let seq = (view.name === 'exam' ? tgt[ei] : S.session.cur.resp) || [];
       seq = seq.slice(); if (d.seq !== undefined) seq.push(+d.seq); else seq.splice(+d.unseq, 1);
       if (view.name === 'exam') { tgt[ei] = seq; save(); $app.innerHTML = vExam(); afterExamRender(); } else { S.session.cur.resp = seq; S.session.cur.fb = null; rerenderLesson(); }
       return;
     }
-    if (d.qn !== undefined) { examSaveCur(); S.prep.exam.cur = +d.qn; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
+    if (d.qn !== undefined) { examSaveCur(); EX().cur = +d.qn; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
     const act = d.act; if (!act) return;
     if (act === 'rec') { const r = E.recommend(S, now()); if (r.kind === 'resume') { return go('lesson', { from: 'start' }); } if (r.kind === 'review') return startLesson({ mode: 'review', skills: r.skills }, 'start'); if (r.kind === 'learn') return startLesson({ mode: 'learn', skill: r.skill }, 'start'); if (r.kind === 'chtest') return startChtest(r.dz); if (r.kind === 'repair') return startLesson({ mode: 'repair', skill: r.skill }, 'start'); return; }
     if (act === 'chtest') return startChtest(d.dz);
@@ -1280,9 +1307,11 @@
     if (act === 'prepdiag') return startLesson({ mode: 'diag', fixed: S.prep.diagSpecs, title: 'Test diagnostyczny' }, 'sprawdzian');
     if (act === 'prepcancel') return modal('Zakończyć przygotowania? Plan zostanie usunięty, wyniki próbnych sprawdzianów zostaną zachowane.', () => { S.prep = null; save(); render(); });
     if (act === 'prepcheck') { const ids = S.prep.plan.map(p => p.skill); startLesson({ mode: 'check', skills: ids, max: 6 }, 'sprawdzian'); S.session.prepCheck = true; save(); return; }
+    if (act === 'e8start') { if (S.prep && S.prep.exam) return toast('Najpierw dokończ próbny sprawdzian.'); const tl = +(document.getElementById('e8tl') || {}).value || 125; S.e8 = S.e8 || {}; S.e8.exam = { specs: MP.E8.examSpecs(MP.grade), answers: {}, start: now(), limit: tl, cur: 0 }; save(); return go('exam'); }
+    if (act === 'e8resume') return go('exam');
     if (act === 'examstart') { const tl = +(document.getElementById('tl') || {}).value || S.prep.timeLimit; S.prep.exam = { specs: E.examSpecs(S), answers: {}, start: now(), limit: tl, cur: 0 }; S.prep.phase = 'exam'; save(); return go('exam'); }
-    if (act === 'exnext' || act === 'exprev') { examSaveCur(); S.prep.exam.cur += act === 'exnext' ? 1 : -1; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
-    if (act === 'exfinish') { examSaveCur(); const X = S.prep.exam; const empty = X.specs.filter((_, i) => X.answers[i] === undefined || X.answers[i] === '').length; return modal(empty ? 'Masz ' + empty + ' ' + U.pl(empty, 'zadanie', 'zadania', 'zadań') + ' bez odpowiedzi. Zakończyć sprawdzian?' : 'Zakończyć sprawdzian i zobaczyć wynik?', () => finishExam(false)); }
+    if (act === 'exnext' || act === 'exprev') { examSaveCur(); EX().cur += act === 'exnext' ? 1 : -1; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
+    if (act === 'exfinish') { examSaveCur(); const X = EX(); const empty = X.specs.filter((_, i) => X.answers[i] === undefined || X.answers[i] === '').length; return modal(empty ? 'Masz ' + empty + ' ' + U.pl(empty, 'zadanie', 'zadania', 'zadań') + ' bez odpowiedzi. Zakończyć sprawdzian?' : 'Zakończyć sprawdzian i zobaczyć wynik?', () => finishExam(false)); }
     if (act === 'reviewweak') { const ids = d.skills.split(',').filter(MP.isReady); return startLesson({ mode: 'mixed', skills: ids, max: Math.min(10, ids.length * 3) }, 'sprawdzian'); }
     if (act === 'setpin') { const v = document.getElementById('newpin').value.trim(); if (!/^\d{4,8}$/.test(v)) return toast('PIN: 4–8 cyfr.'); IDX.pin = hash(v); parentOpen = true; MP.store.saveIndex(IDX); toast('PIN ustawiony.'); return render(); }
     if (act === 'delpin') { IDX.pin = null; MP.store.saveIndex(IDX); return render(); }
@@ -1299,7 +1328,7 @@
 
   // ---------- start ----------
   const h0 = location.hash.slice(1); if (TOP[h0]) view = { name: h0 };
-  if (S && S.prep && S.prep.exam && view.name === 'sprawdzian') view = { name: 'exam' };
+  if (S && ((S.prep && S.prep.exam) || (S.e8 && S.e8.exam)) && view.name === 'sprawdzian') view = { name: 'exam' };
   render();
   function onMerged(merged) {
     IDX = merged;
