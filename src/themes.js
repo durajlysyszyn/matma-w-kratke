@@ -517,6 +517,12 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
       { q: t(tot).replace(/^./, (c) => c.toUpperCase()) + ' trzeba podzielić po równo na ' + b + ' ' + p(b, 'drużynę', 'drużyny', 'drużyn') + '. Ile ' + G + ' dostanie każda drużyna?', ans: 'każda drużyna dostanie ' + ts(a) + '.', h: 'Po równo na drużyny – to dzielenie.' },
     ]; const x = S(T2); return { prompt: x.q, ans: x.ans, h: x.h, W, tot };
   };
+  // historyjka z zainteresowań / bliskich osób do działania pisemnego (kl. 4–6); działanie zostaje pod spodem, żeby ćwiczyć ten sam rachunek
+  MP.storyOp = (r, a, b, op, sign) => {
+    const th = MP.curTheme; if ((!th || th.id === 'szkola') && !(MP.people || []).length) return null;
+    const big = op === 'mul' || op === 'div' ? a * b : Math.max(a, b); if (big > 300) return null; // „5177 piłek” brzmi absurdalnie – duże liczby zostają bez historyjki
+    if (!r.chance(0.4)) return null; const x = MP.wordAS(r, a, b, op); return x.prompt + '<br><b>' + sign + '</b>';
+  };
   // krótka historyjka do „Oblicz” w kl. 1–3 (z zainteresowań; null = samo działanie). Losowanie na końcu generatora.
   MP.storyAS = (r, a, b, sub) => {
     const th = MP.curTheme; if (!th || th.id === 'szkola' || !r.chance(0.4)) return null;

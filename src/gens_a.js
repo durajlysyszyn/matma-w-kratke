@@ -60,7 +60,10 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
           hints: ['Podziel ' + a + ' przez ' + b + ' z resztą.', a + ' : ' + b + ' = ' + q + ' reszta ' + rem + '. Co oznacza ta reszta w tym zadaniu?', ctx.up ? 'Reszta to ' + rem + ' – czy te osoby też muszą się zmieścić?' : 'Pytają o PEŁNE porcje – czy reszta wystarczy na jeszcze jedną?'],
           sol: [a + ' : ' + b + ' = ' + q + ' r. ' + rem, ctx.up ? 'Zostaje jeszcze ' + rem + ' – dla nich potrzeba jeszcze jednego: ' + q + ' + 1 = ' + (q + 1) + '.' : 'Pełnych jest ' + q + ', a reszta ' + rem + ' to za mało na kolejną.'] };
       }
-      return { type: 'multi', prompt: 'Podziel z resztą: ' + a + ' : ' + b + ' = □ r. □', labels: ['wynik', 'reszta'], answer: { kind: 'multi', values: [N(q), N(rem)] }, multiCodes: ['calc', 'div_rem_big'],
+      // historyjka z zainteresowań (gdy dziecko je wybrało) – te same liczby
+      let st = null; { const th = MP.curTheme; if (((th && th.id !== 'szkola') || (MP.people || []).length) && MP.k2noun && r.chance(0.4)) { const W = MP.k2noun(r, true), [nm, g] = MP.pickKid(r, [['Ola', 'f'], ['Kuba', 'm'], ['Zosia', 'f'], ['Antek', 'm']]), sh = (f) => f.replace(/ (w|z|ze|dla|na|do) .*$/, ''); MP.themeUsed = true;
+        st = nm + ' ' + (g === 'f' ? 'ma' : 'ma') + ' ' + a + ' ' + U.pl(a, W[0], W[1], W[2]) + ' i ' + (g === 'f' ? 'pakuje' : 'pakuje') + ' je po ' + b + ' do woreczka. Ile będzie pełnych woreczków i ile ' + sh(W[2]) + ' zostanie?<br><b>' + a + ' : ' + b + ' = □ r. □</b>'; } }
+      return { type: 'multi', prompt: st || 'Podziel z resztą: ' + a + ' : ' + b + ' = □ r. □', labels: st ? ['pełne woreczki', 'zostanie'] : ['wynik', 'reszta'], answer: { kind: 'multi', values: [N(q), N(rem)] }, multiCodes: ['calc', 'div_rem_big'],
         hints: ['Ile razy ' + b + ' mieści się w ' + a + '?', 'Szukaj największej wielokrotności ' + b + ', która nie przekracza ' + a + '.', b + ' · ' + q + ' = ' + (b * q) + '. Ile brakuje do ' + a + '?'],
         sol: [b + ' · ' + q + ' = ' + (b * q), a + ' − ' + (b * q) + ' = ' + rem, 'Wynik: ' + q + ' reszta ' + rem + ' (reszta ' + rem + ' < ' + b + ' ✓)'] };
     }

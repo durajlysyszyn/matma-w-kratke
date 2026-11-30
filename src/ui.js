@@ -369,23 +369,24 @@
   // minigra jako nagroda: po opanowaniu całego tematu albo zaliczeniu testu działu (rodzic może wyłączyć)
   function gameOffer(sum, mode) {
     if (!S.settings || S.settings.games === false || !MP.games) return null;
-    if (mode === 'chtest') return sum.ch && sum.ch.pass ? { why: 'Dział zaliczony' } : null;
+    if (mode === 'chtest') return sum.ch && sum.ch.pass ? { why: 'Dział zaliczony', dz: sum.dz } : null;
     if (!['learn', 'prep', 'review', 'mixed', 'repair'].includes(mode)) return null;
     const ok = (id) => { const x = S.skills[id] || {}; return (x.lvl || 0) >= 4 || !!x.mastery || !!x.l4At; };
     for (const id of Object.keys(sum.levels || {})) { const l = sum.levels[id]; if (!(l.to >= 4 && l.from < 4)) continue;
       const tp = topicOf(id); if (!tp) continue; const sk = tp.skills.filter(MP.isReady);
-      if (sk.length && sk.every(ok)) return { why: 'Temat opanowany', topic: tp.name }; }
+      if (sk.length && sk.every(ok)) { const dz = MP.DZIALY.find(d => d.topics.includes(tp)); return { why: 'Temat opanowany', topic: tp.name, dz: dz && dz.id }; } }
     return null;
   }
   // gry odblokowane na mapie działów: po zdaniu testu działu; domyślnie dostępne po jednej serii zadań danego dnia
   const gamesOn = () => !!(MP.games && S.settings && S.settings.games !== false);
   const gameBest = () => { const b = (S.games && S.games.best) || {}; return Math.max(0, ...Object.keys(b).filter(k => k.indexOf('g' + MP.grade + '_') === 0).map(k => b[k])); };
   const gameAllowedToday = () => S.settings.gameFree || (((S.days || {})[E.dayKey(now())] || {}).n || 0) >= (S.settings.seriesLen || 5);
+  const dzBest = (dzId) => { const b = (S.games && S.games.best) || {}; const L = (MP.games._dz[dzId] || []).map(f => f().id); return L.length ? Math.max(0, ...L.map(id => b[id] || 0)) : gameBest(); };
   function dzGameBtn(dz, dt) {
     if (!gamesOn() || !dz.topics.some(tp => tp.skills.some(MP.isReady))) return '';
     if (!dt.passed) return '<span class="dzgame lk" title="Zdaj test działu, żeby odblokować grę" aria-label="Gra zablokowana – zdaj test działu">🔒🎮</span>';
-    const b = gameBest();
-    return '<button type="button" class="dzgame" data-act="dzgame" aria-label="Zagraj w grę z działu ' + esc(dz.name) + '">🎮' + (b ? ' <small>' + b + '</small>' : '') + '</button>';
+    const b = dzBest(dz.id);
+    return '<button type="button" class="dzgame" data-act="dzgame" data-dz="' + dz.id + '" aria-label="Zagraj w grę z działu ' + esc(dz.name) + '">🎮' + (b ? ' <small>' + b + '</small>' : '') + '</button>';
   }
   function dzGamesCount() {
     if (!gamesOn()) return '';
@@ -395,7 +396,7 @@
   function vGame() { return '<div class="lesson"><section class="bigcard" id="gamebox"></section></div>'; }
   function afterGameRender() {
     const box = document.getElementById('gamebox'); if (!box) return;
-    const g = S.games || (S.games = { n: 0, best: {} }); const def = MP.games.pick(MP.grade);
+    const g = S.games || (S.games = { n: 0, best: {} }); const dzId = view.dz || (view.sum && view.sum.game && view.sum.game.dz); const def = MP.games.pick(MP.grade, dzId);
     MP.games.mount(box, def, { grade: MP.grade, best: g.best[def.id] || 0, onEnd: (r) => {
       if (!r.skipped) { g.n = (g.n || 0) + 1; g.best[r.gid] = Math.max(g.best[r.gid] || 0, r.score); }
       if (view.sum) view.sum.gameDone = true; save();
@@ -581,8 +582,9 @@
       const er = MP.err(card.code || 'unknown');
       let h = '<section class="bigcard remed"><h2>Zatrzymajmy się na chwilę</h2>';
       if (card.reason === 'probe') h += '<p>Ten temat korzysta z umiejętności <b>' + esc(skName(card.skill)) + '</b>. Zróbmy kilka zadań na rozgrzewkę – to ułatwi resztę lekcji.</p>';
+      else if (!card.code || card.code === 'unknown' || card.code === 'calc') h += '<p>' + (NM() ? esc(NM()) + ', w' : 'W') + 'idzę, że ' + esc(skName(card.skill)) + ' sprawia teraz trochę kłopotu. Nic nie szkodzi – zatrzymajmy się i zobaczmy przykład krok po kroku.</p>'; // nieznany błąd: nie nazywamy go „częstą pomyłką”
       else h += '<p>' + (NM() ? esc(NM()) + ', w' : 'W') + 'idzę, że kilka razy pojawił się ten sam kłopot: <b>' + esc(er.title.toLowerCase()) + '</b>. To bardzo częsta pomyłka – spróbujmy spojrzeć na to inaczej.</p>';
-      const altTxt = er.alt || (card.reason === 'probe' && tp ? null : er.kid);
+      const altTxt = (card.code === 'unknown' || !card.code) && card.reason !== 'probe' ? 'Rozpisz zadanie na mniejsze kroki i poproś o wskazówkę, jeśli utkniesz. Poniżej jest przykład.' : er.alt || (card.reason === 'probe' && tp ? null : er.kid);
       if (altTxt) h += '<div class="fb info"><b>Inaczej:</b> ' + M(altTxt) + '</div>';
       if (card.reason === 'probe' && tp) h += '<div class="ex">' + M(tp.explain) + '</div>';
       // przykład krok po kroku wygenerowany na nowo (łatwy)
@@ -678,7 +680,7 @@
         if (it.expl) fb += '<p>' + M(it.expl) + '</p>';
         if (conceptual && level >= 2) { const vz = MP.viz.forItem(it, code); if (vz) fb += '<div class="fbviz"><b>Zobacz to na rysunku</b>' + vz.html + '</div>'; }
         if (conceptual && level >= 3) fb += '<p><b>Ten sam kłopot pojawia się już kolejny raz.</b> Za chwilę pokażę rozwiązany przykład krok po kroku i kilka łatwiejszych zadań.</p>';
-        if (queued) fb += '<p class="small"><b>Następne zadanie będzie podobne</b> – z innymi liczbami. Spróbuj tym samym sposobem.</p>';
+        if (queued) fb += '<p class="small">Za chwilę <b>podobne zadanie</b> – spróbuj tak samo.</p>';
       } else if (c.attempts >= 3 || twoOpt || s.mode === 'check' || s.mode === 'mastery') {
         c.done = true; c.solShown = s.mode !== 'mastery';
         if (it.type === 'error' && it.errorWhy) fb += '<p><b>Błąd był w kroku ' + (it.answer.correct + 1) + ':</b> ' + M(it.errorWhy) + '</p>';
@@ -876,7 +878,7 @@
     if (it.type === 'order') return a.map(k => M(it.items[k])).join(' → ');
     if (ROWS.includes(it.type)) return it.rows.map((rw, i) => a[i] != null ? M(rw.opts[a[i]]) : '?').join(' · ');
     if (it.type === 'match') return it.left.map((l, i) => M(l) + ' = ' + (a[i] !== undefined ? M(it.right[a[i]]) : '?')).join('; ');
-    if (it.type === 'multi') return a.map(esc).join(' · ');
+    if (it.type === 'multi') return it.labels && it.labels.length === a.length ? it.labels.map((l, i) => esc(l) + ': ' + esc(a[i] || '?')).join(', ') : a.map(esc).join(', ');
     if (typeof a === 'object') return 'odpowiedź na rysunku';
     return M(esc(a));
   }
@@ -887,7 +889,7 @@
     if (A.kind === 'order') return A.seq.map(k => M(it.items[k])).join(' → ');
     if (A.kind === 'rows') return it.rows.map((rw, i) => M(rw.opts[A.correct[i]])).join(' · ');
     if (A.kind === 'match') return it.left.map((l, i) => M(l) + ' = ' + M(it.right[A.pairs[i]])).join('; ');
-    if (A.kind === 'multi') return A.values.map(v => M(U.fmtNum(v))).join(' · ');
+    if (A.kind === 'multi') return it.labels && it.labels.length === A.values.length ? it.labels.map((l, i) => esc(l) + ': ' + M(U.fmtNum(A.values[i]))).join(', ') : A.values.map(v => M(U.fmtNum(v))).join(', '); // „1 · 1” wyglądało jak mnożenie
     const sg = (v) => v < 0 ? '−' + -v : String(v);
     if (A.kind === 'pos') return M(it.axis && it.axis.labelFn === 'frac' ? U.fmtF(A.value) : U.fmtNum(A.value)) + ' (znacznik w tym miejscu osi)';
     if (A.kind === 'point') return '(' + sg(A.x) + ', ' + sg(A.y) + ')';
@@ -1282,8 +1284,8 @@
     if (act === 'cardnext') { advance(); save(); return rerenderLesson(); }
     if (act === 'game') { view = { name: 'game', from: view.from, sum: view.sum, back: view }; render(); window.scrollTo(0, 0); return; }
     if (act === 'nogame') { if (view.sum) view.sum.gameDone = true; return render(); }
-    if (act === 'dzgame') { if (!gameAllowedToday()) { toast('Najpierw zrób dziś jedną serię zadań – potem gra! 💪'); return; } view = { name: 'game', back: { name: 'start' } }; render(); window.scrollTo(0, 0); return; }
-    if (act === 'gamedemo') { view = { name: 'game', back: view }; render(); window.scrollTo(0, 0); return; }
+    if (act === 'dzgame') { if (!gameAllowedToday()) { toast('Najpierw zrób dziś jedną serię zadań – potem gra! 💪'); return; } view = { name: 'game', dz: d.dz, back: { name: 'start' } }; render(); window.scrollTo(0, 0); return; }
+    if (act === 'gamedemo') { const L = MP.DZIALY.filter(z => MP.games.forDz(z.id)); view = { name: 'game', dz: L.length ? L[Math.floor(Math.random() * L.length)].id : null, back: view }; render(); window.scrollTo(0, 0); return; }
     if (act === 'next') { advance(); save(); if (view.name === 'summary') return render(); return rerenderLesson(); }
     if (act === 'checkans') return onCheck();
     if (act === 'hint') { const c = S.session.cur; const it = curItem(); if (it.type === 'input' || it.type === 'fill' || it.type === 'multi' || it.type === 'match') c.resp = readResp(it); c.hints++; save(); return rerenderLesson(); }
