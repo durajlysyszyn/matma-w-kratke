@@ -404,7 +404,7 @@ details.more summary{cursor:pointer;color:var(--pen);font-size:14px;margin:-4px 
 /* minigry */
 .goffer{margin:14px 0;padding:14px;border-radius:var(--r);background:var(--hl-soft);border:1px solid var(--hl)}.goffer p{margin:0 0 6px}
 .game .ghead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.game .ghead b{font-size:20px}
-.ggoal{font-size:20px}.ggoal .gfr,.gitem .gfr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;vertical-align:middle}.gfr i{font-style:normal}.gfr i:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.ggoal{font-size:20px}.ggoal .gfr,.gitem .gfr,.atgt .gfr,.mcard .gfr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;vertical-align:middle}.gfr i{font-style:normal}.gfr i:first-child{border-bottom:2px solid currentColor;padding:0 3px}
 .gbar{display:flex;align-items:center;gap:10px;font-weight:700}.gsc{min-width:36px;font-size:22px;color:var(--ok)}.gtgt{flex:1;color:var(--mute);font-weight:600}.gtime{width:90px;height:10px;border-radius:6px;background:var(--line);overflow:hidden}.gtime i{display:block;height:100%;width:100%;background:var(--pen)}
 .garea{position:relative;height:min(380px,58vh);margin-top:8px;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;touch-action:manipulation;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;user-select:none;-webkit-user-select:none}
 .gitem{position:absolute;top:0;min-width:64px;min-height:52px;padding:6px 12px;border-radius:14px;border:2px solid var(--pen);background:var(--card);color:var(--ink);font:700 22px/1.1 inherit;font-family:inherit;cursor:pointer;will-change:transform;touch-action:manipulation}
@@ -413,6 +413,35 @@ details.more summary{cursor:pointer;color:var(--pen);font-size:14px;margin:-4px 
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media(pointer:coarse){.btn.sm{min-height:44px}.map.big .cell{width:44px;height:44px}.map.big .sq{gap:6px}}
 .ppl{display:flex;flex-wrap:wrap;gap:6px}.pchip{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:999px;background:var(--pen-soft);border:1px solid var(--pen);font-weight:600}.pchip small{color:var(--mute);font-weight:400}.pchip button{min-width:36px;min-height:36px;border:0;background:none;color:inherit;font-size:20px;cursor:pointer;border-radius:50%}
+.dzgame{display:inline-flex;align-items:center;gap:3px;min-height:30px;padding:0 8px;margin-left:4px;border-radius:8px;border:1.5px solid var(--hl);background:var(--hl-soft);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;vertical-align:middle}.dzgame small{font-weight:700}.dzgame.lk{border-style:dashed;border-color:var(--line);background:none;opacity:.55;cursor:default;font-size:12px}
+@media(pointer:coarse){.dzgame{min-height:44px}}
+/* zadania w stylu egzaminu ósmoklasisty */
+.e8tag{display:table;margin:0 0 8px;padding:2px 10px;border-radius:999px;background:var(--pen-soft);color:var(--pen);font-size:13px;font-weight:700}
+.rows{display:flex;flex-direction:column;gap:10px;margin:8px 0}.rrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.r-ab .rrow,.r-tn .rrow{flex-direction:column;align-items:stretch}.rq{flex:1;font-size:17px}.ropts{display:flex;gap:8px;flex-wrap:wrap}.r-ab .ropts,.r-tn .ropts{flex-direction:column}
+.ropt{min-width:48px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;text-align:left;cursor:pointer}.ropt.sel{border-color:var(--pen);background:var(--pen-soft);font-weight:700}.ropt.right{border-color:var(--ok);border-style:dashed}
+.rrow.rok{border-color:var(--ok);background:var(--ok-soft)}.rrow.rno{border-color:var(--warn);background:var(--warn-soft)}
+.dtab{border-collapse:collapse;margin:8px 0}.dtab th,.dtab td{border:1px solid var(--line);padding:4px 10px;text-align:center}
+/* tydzień w karcie „seria nauki” mieści się na telefonie */
+.week2{flex-wrap:nowrap;max-width:100%}.week2 i{flex:1 1 0;min-width:0;max-width:40px}
+@media(max-width:860px){.grid3 .wk{grid-column:1/-1}}
+/* minigry: memory, oś, kombo */
+.gfig{font-size:30px;line-height:1}
+.gmem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px;height:100%;align-content:center}
+.mcard{position:relative;min-height:64px;border-radius:12px;border:2px solid var(--pen);background:var(--pen-soft);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer;padding:6px;touch-action:manipulation}
+.mcard .mf{display:none}.mcard .mb{font-size:24px;color:var(--pen)}.mcard.up .mf,.mcard.done .mf{display:block}.mcard.up .mb,.mcard.done .mb{display:none}
+.mcard.up{background:var(--card)}.mcard.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}.mcard small{font-weight:400;font-size:12px}
+.g-memory .garea,.g-axis .garea,.g-combo .garea{height:auto;min-height:300px;background-image:none}
+.gaxis{padding:18px 12px}.atgt{font-size:20px;text-align:center;margin:0 0 30px}.atgt .gfr{font-size:20px}
+.aline{position:relative;height:56px;margin:0 6px 30px;border-bottom:3px solid var(--ink)}
+.aline .tk{position:absolute;bottom:-9px;width:2px;height:16px;background:var(--ink);transform:translateX(-1px)}.aline .tl{position:absolute;top:62px;transform:translateX(-50%);font-weight:700;font-size:15px}
+.amark{position:absolute;bottom:4px;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--warn);transform:translateX(-12px)}
+.aflag{position:absolute;bottom:0;display:none;width:4px;height:46px;background:var(--ok);transform:translateX(-2px)}.aflag::after{content:"";position:absolute;top:0;left:4px;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:14px solid var(--ok)}
+.astop{display:block;margin:10px auto 0;min-width:160px;min-height:56px;font-size:22px}
+.gcombo{padding:12px}.ctgt{text-align:center;font-size:22px;margin:0 0 12px}.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ctile{min-height:60px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:22px;cursor:pointer;touch-action:manipulation}.ctile.sel{border-color:var(--pen);background:var(--pen-soft)}
+.coin{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:40px;padding:0 6px;border-radius:999px;background:#e6d28a;color:#3b2f00;font-size:16px}.coin.c10,.coin.c20,.coin.c50{border-radius:6px;background:#b7c9e8;color:#13233f}
+.csum{text-align:center;min-height:1.4em;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -583,6 +612,10 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP = (typeof wind
       if (ok) return { ok: true };
       for (const w of (item.wrongOrders || [])) if (w.seq.length === seq.length && w.seq.every((x, i) => x === seq[i])) return { ok: false, code: w.code };
       return { ok: false, code: item.unknownCode || 'unknown' };
+    }
+    if (a.kind === 'rows') { // P/F, „dokończ zdanie”, TAK/NIE z uzasadnieniem – punkt tylko za wszystkie wiersze
+      const r = response || []; const bad = a.correct.filter((c, i) => r[i] !== c).length;
+      return bad === 0 ? { ok: true } : { ok: false, code: item.unknownCode || item.code || 'concept', bad };
     }
     if (a.kind === 'match') {
       const r = response || {}; let bad = 0; let code = null;
@@ -1008,7 +1041,10 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
           hints: ['Podziel ' + a + ' przez ' + b + ' z resztą.', a + ' : ' + b + ' = ' + q + ' reszta ' + rem + '. Co oznacza ta reszta w tym zadaniu?', ctx.up ? 'Reszta to ' + rem + ' – czy te osoby też muszą się zmieścić?' : 'Pytają o PEŁNE porcje – czy reszta wystarczy na jeszcze jedną?'],
           sol: [a + ' : ' + b + ' = ' + q + ' r. ' + rem, ctx.up ? 'Zostaje jeszcze ' + rem + ' – dla nich potrzeba jeszcze jednego: ' + q + ' + 1 = ' + (q + 1) + '.' : 'Pełnych jest ' + q + ', a reszta ' + rem + ' to za mało na kolejną.'] };
       }
-      return { type: 'multi', prompt: 'Podziel z resztą: ' + a + ' : ' + b + ' = □ r. □', labels: ['wynik', 'reszta'], answer: { kind: 'multi', values: [N(q), N(rem)] }, multiCodes: ['calc', 'div_rem_big'],
+      // historyjka z zainteresowań (gdy dziecko je wybrało) – te same liczby
+      let st = null; { const th = MP.curTheme; if (((th && th.id !== 'szkola') || (MP.people || []).length) && MP.k2noun && r.chance(0.4)) { const W = MP.k2noun(r, true), [nm, g] = MP.pickKid(r, [['Ola', 'f'], ['Kuba', 'm'], ['Zosia', 'f'], ['Antek', 'm']]), sh = (f) => f.replace(/ (w|z|ze|dla|na|do) .*$/, ''); MP.themeUsed = true;
+        st = nm + ' ' + (g === 'f' ? 'ma' : 'ma') + ' ' + a + ' ' + U.pl(a, W[0], W[1], W[2]) + ' i ' + (g === 'f' ? 'pakuje' : 'pakuje') + ' je po ' + b + ' do woreczka. Ile będzie pełnych woreczków i ile ' + sh(W[2]) + ' zostanie?<br><b>' + a + ' : ' + b + ' = □ r. □</b>'; } }
+      return { type: 'multi', prompt: st || 'Podziel z resztą: ' + a + ' : ' + b + ' = □ r. □', labels: st ? ['pełne woreczki', 'zostanie'] : ['wynik', 'reszta'], answer: { kind: 'multi', values: [N(q), N(rem)] }, multiCodes: ['calc', 'div_rem_big'],
         hints: ['Ile razy ' + b + ' mieści się w ' + a + '?', 'Szukaj największej wielokrotności ' + b + ', która nie przekracza ' + a + '.', b + ' · ' + q + ' = ' + (b * q) + '. Ile brakuje do ' + a + '?'],
         sol: [b + ' · ' + q + ' = ' + (b * q), a + ' − ' + (b * q) + ' = ' + rem, 'Wynik: ' + q + ' reszta ' + rem + ' (reszta ' + rem + ' < ' + b + ' ✓)'] };
     }
@@ -2791,13 +2827,17 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     types: { 1: ['input', 'choice'], 2: ['input', 'choice'], 3: ['input', 'choice'] },
     gen(r, d) {
       if (d === 1) { const a = r.int(1000, 8999), b = r.int(1000, 9999 - a); const s = a + b; const w = digitsNoCarryAdd(a, b);
-        return { prompt: 'Oblicz pisemnie: ' + a + ' + ' + b, value: N(s), wrong: (w !== s ? [{ v: N(w), code: 'pis_carry' }] : []).concat([{ v: N(s + 10), code: 'calc' }]), hints: ['Podpisz liczby jedna pod drugą: jedności pod jednościami.', 'Dodawaj od prawej. Gdy wyjdzie 10 lub więcej, zapisz jedności, a 1 przenieś do następnej kolumny.', 'Jedności: ' + a % 10 + ' + ' + b % 10 + ' = ' + (a % 10 + b % 10) + '.'], sol: [a + ' + ' + b + ' = ' + s] }; }
+        const st = MP.storyOp ? MP.storyOp(r, a, b, 'add', 'Oblicz pisemnie: ' + a + ' + ' + b) : null;
+        return { prompt: st || 'Oblicz pisemnie: ' + a + ' + ' + b, value: N(s), wrong: (w !== s ? [{ v: N(w), code: 'pis_carry' }] : []).concat([{ v: N(s + 10), code: 'calc' }]), hints: ['Podpisz liczby jedna pod drugą: jedności pod jednościami.', 'Dodawaj od prawej. Gdy wyjdzie 10 lub więcej, zapisz jedności, a 1 przenieś do następnej kolumny.', 'Jedności: ' + a % 10 + ' + ' + b % 10 + ' = ' + (a % 10 + b % 10) + '.'], sol: [a + ' + ' + b + ' = ' + s] }; }
       if (d === 2) { let a = r.int(2000, 9999), b = r.int(1000, a - 100); if (r.chance(0.4)) { a = r.int(2, 9) * 1000 + r.int(0, 9); } const v = a - b; const w = digitsAbsSub(a, b);
-        return { prompt: 'Oblicz pisemnie: ' + a + ' − ' + b, value: N(v), wrong: (w !== v ? [{ v: N(w), code: 'pis_borrow' }] : []).concat([{ v: N(v + 100), code: 'pis_borrow' }, { v: N(v - 10), code: 'calc' }]), hints: ['Podpisz liczby: jedności pod jednościami.', 'Odejmuj od prawej. Gdy cyfra u góry jest mniejsza, „pożycz" 1 z następnej kolumny (u góry staje się o 10 więcej).', 'Sprawdź dodawaniem: wynik + ' + b + ' = ' + a + '?'], sol: [a + ' − ' + b + ' = ' + v, 'Sprawdzenie: ' + v + ' + ' + b + ' = ' + a] }; }
+        const st = MP.storyOp ? MP.storyOp(r, a, b, 'sub', 'Oblicz pisemnie: ' + a + ' − ' + b) : null;
+        return { prompt: st || 'Oblicz pisemnie: ' + a + ' − ' + b, value: N(v), wrong: (w !== v ? [{ v: N(w), code: 'pis_borrow' }] : []).concat([{ v: N(v + 100), code: 'pis_borrow' }, { v: N(v - 10), code: 'calc' }]), hints: ['Podpisz liczby: jedności pod jednościami.', 'Odejmuj od prawej. Gdy cyfra u góry jest mniejsza, „pożycz" 1 z następnej kolumny (u góry staje się o 10 więcej).', 'Sprawdź dodawaniem: wynik + ' + b + ' = ' + a + '?'], sol: [a + ' − ' + b + ' = ' + v, 'Sprawdzenie: ' + v + ' + ' + b + ' = ' + a] }; }
       if (r.chance(0.5)) { const a = r.int(12, 98), b = r.int(12, 98); const p = a * b; const w = a * (b % 10) + a * Math.floor(b / 10);
-        return { prompt: 'Oblicz pisemnie: ' + a + ' · ' + b, value: N(p), wrong: [{ v: N(w), code: 'pis_shift' }, { v: N(p + 10), code: 'calc' }], hints: ['Najpierw pomnóż ' + a + ' przez ' + b % 10 + ' (jedności).', 'Potem ' + a + ' przez ' + Math.floor(b / 10) + ' dziesiątki – ten wynik zapisz przesunięty o jedno miejsce w lewo (to ' + a + ' · ' + Math.floor(b / 10) * 10 + ').', a + ' · ' + b % 10 + ' = ' + a * (b % 10) + ', ' + a + ' · ' + Math.floor(b / 10) * 10 + ' = ' + a * Math.floor(b / 10) * 10 + '. Dodaj.'], sol: [a + ' · ' + b % 10 + ' = ' + a * (b % 10), a + ' · ' + Math.floor(b / 10) * 10 + ' = ' + a * Math.floor(b / 10) * 10, a * (b % 10) + ' + ' + a * Math.floor(b / 10) * 10 + ' = ' + p] }; }
+        const st = MP.storyOp ? MP.storyOp(r, b, a, 'mul', 'Oblicz pisemnie: ' + a + ' · ' + b) : null;
+        return { prompt: st || 'Oblicz pisemnie: ' + a + ' · ' + b, value: N(p), wrong: [{ v: N(w), code: 'pis_shift' }, { v: N(p + 10), code: 'calc' }], hints: ['Najpierw pomnóż ' + a + ' przez ' + b % 10 + ' (jedności).', 'Potem ' + a + ' przez ' + Math.floor(b / 10) + ' dziesiątki – ten wynik zapisz przesunięty o jedno miejsce w lewo (to ' + a + ' · ' + Math.floor(b / 10) * 10 + ').', a + ' · ' + b % 10 + ' = ' + a * (b % 10) + ', ' + a + ' · ' + Math.floor(b / 10) * 10 + ' = ' + a * Math.floor(b / 10) * 10 + '. Dodaj.'], sol: [a + ' · ' + b % 10 + ' = ' + a * (b % 10), a + ' · ' + Math.floor(b / 10) * 10 + ' = ' + a * Math.floor(b / 10) * 10, a * (b % 10) + ' + ' + a * Math.floor(b / 10) * 10 + ' = ' + p] }; }
       const b = r.int(3, 9), q = r.int(105, 999), a = b * q;
-      return { prompt: 'Oblicz pisemnie: ' + a + ' : ' + b, value: N(q), wrong: [{ v: N(q + 1), code: 'calc' }, { v: N(Math.floor(q / 10)), code: 'pis_zero' }].filter(w => w.v.n !== q), hints: ['Dziel od lewej: ile razy ' + b + ' mieści się w pierwszej cyfrze (lub dwóch pierwszych)?', 'Po każdym kroku odejmij, dopisz następną cyfrę i dziel dalej.', 'Sprawdź mnożeniem: wynik · ' + b + ' = ' + a + '?'], sol: [a + ' : ' + b + ' = ' + q, 'Sprawdzenie: ' + q + ' · ' + b + ' = ' + a] };
+      const st = MP.storyOp ? MP.storyOp(r, q, b, 'div', 'Oblicz pisemnie: ' + a + ' : ' + b) : null;
+      return { prompt: st || 'Oblicz pisemnie: ' + a + ' : ' + b, value: N(q), wrong: [{ v: N(q + 1), code: 'calc' }, { v: N(Math.floor(q / 10)), code: 'pis_zero' }].filter(w => w.v.n !== q), hints: ['Dziel od lewej: ile razy ' + b + ' mieści się w pierwszej cyfrze (lub dwóch pierwszych)?', 'Po każdym kroku odejmij, dopisz następną cyfrę i dziel dalej.', 'Sprawdź mnożeniem: wynik · ' + b + ' = ' + a + '?'], sol: [a + ' : ' + b + ' = ' + q, 'Sprawdzenie: ' + q + ' · ' + b + ' = ' + a] };
     }
   });
 })(MP);
@@ -4003,7 +4043,7 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
       const a = r.int(2, 9), b = r.int(2, 9), k = r.int(2, 6); const c = a * k, x = b * k;
       if (d < 3) { const form = d === 1 ? a + ' : ' + b + ' = ' + c + ' : x' : '[[' + a + '/' + b + ']] = [[' + c + '/x]]';
         return { prompt: 'Rozwiąż proporcję: ' + form, value: N(x), wrong: [{ v: F(a * c, b), code: 'prop' }, { v: N(c + b - a), code: 'prop' }].filter(w => !U.eq(w.v, N(x)) && U.val(w.v) > 0), hints: ['Iloczyn wyrazów skrajnych = iloczyn wyrazów środkowych.', a + ' · x = ' + b + ' · ' + c + '.', 'x = ' + b * c + ' : ' + a + '.'], sol: [a + 'x = ' + b * c, 'x = ' + x] }; }
-      const m = r.int(2, 5) * 100, sugar = r.int(1, 4) * 50, nm = m * r.pick([2, 3]) / 2; const xs = sugar * nm / m;
+      const m = r.int(2, 5) * 100, sugar = r.int(1, 4) * 50, nm = m * r.pick([3, 4, 5]) / 2; // 1,5 · 2 · 2,5 raza więcej (wcześniej czasem ta sama ilość) const xs = sugar * nm / m;
       return { prompt: 'Na ciasto z ' + m + ' g mąki potrzeba ' + sugar + ' g cukru. Ile gramów cukru potrzeba na ' + nm + ' g mąki (przy tych samych proporcjach)?', value: F(sugar * nm, m), form: 'any', dec: true, unit: 'g', wrong: [{ v: N(sugar + nm - m), code: 'prop' }, { v: F(m * nm, sugar), code: 'prop' }].filter(w => !U.eq(w.v, F(sugar * nm, m))), hints: ['Ułóż proporcję: ' + m + ' : ' + sugar + ' = ' + nm + ' : x.', m + ' · x = ' + sugar + ' · ' + nm + '.', 'x = ' + sugar * nm + ' : ' + m + '.'], sol: [m + 'x = ' + sugar * nm, 'x = ' + dec(F(sugar * nm, m)) + ' g'] };
     }
   });
@@ -4293,6 +4333,407 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     Object.keys(extra[id]).forEach(t => extra[id][t].ds.forEach(d => { sk.types[d] = sk.types[d] || ['input']; if (!sk.types[d].includes(t)) sk.types[d].push(t); }));
   });
   MP.ixExtra = extra;
+})(MP);
+
+</script>
+<script>
+/* gens_e8.js */
+/* gens_e8.js — zadania w stylu egzaminu ósmoklasisty (CKE 2019–2026), przypięte do umiejętności z działów kl. 4–8.
+   Formy jak na egzaminie: wybór A–D (czasem A–E), „Prawda/Fałsz” dla dwóch zdań, „dokończ zdanie” (A/B i C/D),
+   „TAK/NIE z uzasadnieniem 1/2/3” oraz krótkie zadania otwarte z obliczeniami.
+   Każdy generator ma minimalną klasę (zakres materiału) – zadanie pojawia się tylko tam, gdzie dziecko zna już potrzebne pojęcia. */
+var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
+(function (MP) {
+  const U = MP.util, { F, pl } = U;
+  const N = (n) => F(n, 1);
+  const sup = (n) => '<sup>' + String(n).replace('-', '−') + '</sup>';
+  const fr = (a, b) => '[[' + a + '/' + b + ']]';
+  const mn = (n) => (n < 0 ? '−' + -n : String(n));
+  const dz = (x) => String(Math.round(x * 1000) / 1000).replace('.', ','); // liczba dziesiętna po polsku
+  const sp = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const TAG = '<span class="e8tag">🎓 Jak na egzaminie ósmoklasisty</span>';
+  const LET = ['A', 'B', 'C', 'D', 'E'];
+
+  // ---------- formy zadań ----------
+  function choice(r, prompt, correct, wrongs, o) {
+    const seen = new Set([U.plain(String(correct))]); const opts = [{ label: String(correct), ok: true }];
+    for (const w of wrongs) { const l = String(w); if (seen.has(U.plain(l))) continue; seen.add(U.plain(l)); opts.push({ label: l, code: (o && o.code) || 'concept' }); if (opts.length >= ((o && o.n) || 4)) break; }
+    if (opts.length < 3) return null;
+    const sh = (o && o.keep) ? opts : r.shuffle(opts);
+    return Object.assign({ type: 'choice', e8: true, prompt: TAG + prompt + '<br><span class="small muted">Wybierz właściwą odpowiedź spośród podanych.</span>', options: sh.map((x, i) => Object.assign({}, x, { label: LET[i] + '. ' + x.label })), answer: { kind: 'choice', correct: sh.findIndex(x => x.ok) } }, o || {});
+  }
+  function pf(prompt, stmts, o) {
+    return Object.assign({ type: 'pf', e8: true, prompt: TAG + prompt + '<br><span class="small muted">Oceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.</span>',
+      rows: stmts.map(s => ({ q: s[0], opts: ['P', 'F'] })), answer: { kind: 'rows', correct: stmts.map(s => s[1] ? 0 : 1) } }, o || {});
+  }
+  // dokończ zdanie: rows = [[początek, [A, B], poprawny 0/1], [ciąg dalszy, [C, D], 0/1]]
+  function ab(prompt, rows, o) {
+    return Object.assign({ type: 'ab', e8: true, prompt: TAG + prompt + '<br><span class="small muted">Dokończ zdanie. Wybierz odpowiedź A albo B oraz odpowiedź C albo D.</span>',
+      rows: rows.map((x, i) => ({ q: x[0], opts: x[1].map((t, j) => LET[i * 2 + j] + '. ' + t) })), answer: { kind: 'rows', correct: rows.map(x => x[2]) } }, o || {});
+  }
+  // TAK/NIE z uzasadnieniem: reasons – 3 zdania, ok – indeks poprawnego uzasadnienia
+  function tn(prompt, yes, reasons, ok, o) {
+    return Object.assign({ type: 'tn', e8: true, prompt: TAG + prompt + '<br><span class="small muted">Wybierz odpowiedź T albo N i jej uzasadnienie spośród 1., 2. albo 3.</span>',
+      rows: [{ q: 'Odpowiedź', opts: ['T. Tak', 'N. Nie'] }, { q: 'ponieważ', opts: reasons.map((t, i) => (i + 1) + '. ' + t) }], answer: { kind: 'rows', correct: [yes ? 0 : 1, ok] } }, o || {});
+  }
+  function open(prompt, value, o) {
+    return MP.items.asInput(Object.assign({ e8: true, prompt: TAG + prompt + '<br><span class="small muted">Zapisz obliczenia na kartce, a tutaj wpisz wynik.</span>', value: typeof value === 'number' ? N(value) : value, form: 'any', wrong: [] }, o || {}));
+  }
+  const H = (a, b, c) => [a, b, c];
+  // wiersz „dokończ zdanie”: poprawna i błędna odpowiedź w losowej kolejności
+  const row = (r, q, good, bad) => r.chance(0.5) ? [q, [good, bad], 0] : [q, [bad, good], 1];
+
+  // ---------- generatory: [klasa od, funkcja] ----------
+  const G = {};
+  const add = (skill, minG, fn) => { (G[skill] = G[skill] || []).push({ minG, fn }); };
+
+  // ===== LICZBY I DZIAŁANIA =====
+  add('nat_div_rem', 4, (r) => { // 2025 z. 3
+    const d = r.pick([6, 7, 8, 9]), rem = r.int(1, d - 1), base = r.int(10, 13) * d;
+    const ok = base + rem; const w = [ok - 1, ok + 1, ok + 2, ok - 2].filter(x => x % d !== rem);
+    return choice(r, 'Która z liczb przy dzieleniu przez ' + d + ' daje resztę ' + rem + '?', ok, r.shuffle(w), { hints: H('Reszta to to, co zostaje po podzieleniu na równe części po ' + d + '.', 'Sprawdź każdą liczbę: ile pełnych razy mieści się w niej ' + d + '?', base + ' = ' + base / d + ' · ' + d + ', więc reszta ' + rem + ' daje liczba ' + base + ' + ' + rem + '.'), sol: [ok + ' = ' + (ok - rem) / d + ' · ' + d + ' + ' + rem, 'Odpowiedź: ' + ok], code: 'calc' });
+  });
+  add('nat_div_rem', 4, (r) => { // 2019 z. 5 – karty dla graczy
+    const p = 5, per = r.int(4, 9) * 2, sheets = 4, cards = sheets * per, each = Math.floor(cards / p), rest = cards - each * p;
+    const wE = each + 1, wR = rest === 2 ? 3 : 2; const kk = (n) => n + ' ' + pl(n, 'kartę', 'karty', 'kart');
+    return ab('Adam pociął ' + sheets + ' jednakowe arkusze kartonu – z każdego arkusza wyszło ' + per + ' kart. Wszystkie karty rozdał po równo ' + p + ' graczom, a te, których nie dało się rozdać, odłożył.',
+      [row(r, 'Każdy gracz dostał', kk(each), kk(wE)), row(r, 'Adam odłożył', kk(rest), kk(wR))],
+      { hints: H('Najpierw policz wszystkie karty: ' + sheets + ' · ' + per + '.', 'Podziel ' + cards + ' przez ' + p + ' z resztą.', cards + ' : ' + p + ' = ' + each + ' reszty ' + rest + '.'), sol: [sheets + ' · ' + per + ' = ' + cards + ' kart', cards + ' : ' + p + ' = ' + each + ' r. ' + rest, 'Każdy dostał ' + each + ', Adam odłożył ' + rest + '.'], code: 'calc' });
+  });
+  add('nat_round', 4, (r) => { // 2019 z. 2
+    const x = r.int(12, 98) * 10, good = x + r.pick([-5, -4, -3, -2, -1, 1, 2, 3, 4]), ws = [x - 6, x + 5, x + 6, x - 7, x + 8];
+    return choice(r, 'Pewną liczbę naturalną zaokrąglono do dziesiątek i otrzymano ' + sp(x) + '. Którą z poniższych liczb można było zaokrąglić?', sp(good), r.shuffle(ws).map(sp), { hints: H('Do ' + sp(x) + ' zaokrąglamy liczby od ' + sp(x - 5) + ' do ' + sp(x + 4) + '.', 'Patrz na cyfrę jedności: 5 i więcej – w górę, mniej niż 5 – w dół.', 'Sprawdź, która liczba leży między ' + sp(x - 5) + ' a ' + sp(x + 4) + '.'), sol: ['Do ' + sp(x) + ' zaokrąglają się liczby ' + sp(x - 5) + '…' + sp(x + 4) + '.', 'Odpowiedź: ' + sp(good)], code: 'concept' });
+  });
+  add('div_rules', 4, (r) => { // 2022 z. 4 – TAK/NIE z uzasadnieniem
+    const d = r.pick([3, 9]); let a = r.int(110, 480), b = r.int(110, 480); const yes = r.chance(0.5);
+    let guard = 0; while ((((a + b) % d === 0) !== yes) && guard++ < 200) b++;
+    const s = a + b, ds = String(s).split('').reduce((x, c) => x + +c, 0);
+    const R = yes ? ['suma cyfr liczby ' + s + ' jest równa ' + ds + ', a ' + ds + ' dzieli się przez ' + d + '.', 'liczba ' + s + ' jest nieparzysta.', 'obie liczby ' + a + ' i ' + b + ' dzielą się przez ' + d + '.']
+      : ['suma cyfr liczby ' + s + ' jest równa ' + ds + ', a ' + ds + ' nie dzieli się przez ' + d + '.', 'liczba ' + s + ' jest ' + (s % 2 ? 'nieparzysta' : 'parzysta') + '.', 'liczba ' + a + ' nie dzieli się przez ' + d + '.'];
+    const ord = [0, 1, 2]; const sh = r.shuffle(ord); const reasons = sh.map(i => R[i]);
+    return tn('Czy suma liczb ' + a + ' i ' + b + ' jest podzielna przez ' + d + '?', yes, reasons, sh.indexOf(0), { hints: H('Najpierw dodaj: ' + a + ' + ' + b + '.', 'Liczba dzieli się przez ' + d + ', gdy suma jej cyfr dzieli się przez ' + d + '.', 'Suma cyfr ' + s + ' to ' + ds + '.'), sol: [a + ' + ' + b + ' = ' + s, 'Suma cyfr: ' + ds + (yes ? ' – dzieli się' : ' – nie dzieli się') + ' przez ' + d, 'Odpowiedź: ' + (yes ? 'TAK' : 'NIE') + ', bo ' + R[0]], code: 'concept' });
+  });
+  add('div_rules', 5, (r) => { // 2021 z. 5 – iloczyn kolejnych liczb
+    const k = r.pick([2, 3, 5]); const d = { 2: 2, 3: 6, 5: 10 }[k];
+    const R = ['wśród ' + (k === 5 ? 'pięciu' : k === 3 ? 'trzech' : 'dwóch') + ' kolejnych liczb ' + (d === 10 ? 'jest liczba podzielna przez 5 i liczba parzysta.' : d === 6 ? 'jest liczba parzysta i liczba podzielna przez 3.' : 'jedna jest parzysta.'), 'każda z tych liczb jest podzielna przez ' + d + '.', 'suma tych liczb jest zawsze parzysta.'];
+    const sh = r.shuffle([0, 1, 2]);
+    return tn('Czy iloczyn dowolnych ' + (k === 5 ? 'pięciu' : k === 3 ? 'trzech' : 'dwóch') + ' kolejnych liczb naturalnych (większych od 0) jest podzielny przez ' + d + '?', true, sh.map(i => R[i]), sh.indexOf(0), { hints: H('Wypisz przykład, np. ' + Array.from({ length: k }, (_, i) => 4 + i).join(' · ') + '.', 'Co zawsze znajdzie się wśród ' + k + ' kolejnych liczb?', d + ' = ' + (d === 10 ? '2 · 5' : d === 6 ? '2 · 3' : '2') + '.'), sol: ['Wśród ' + k + ' kolejnych liczb ' + R[0].replace(/^wśród [^ ]+ kolejnych liczb /, ''), 'Odpowiedź: TAK'], code: 'concept' });
+  });
+  add('nwd', 5, (r) => { // 2026 z. 2 – kod szafki
+    const P = r.pick([[18, 27], [12, 30], [16, 24], [14, 21], [20, 30], [15, 25]]); const g = U.gcd(P[0], P[1]), l = P[0] * P[1] / g;
+    const code = String(g) + String(l), w1 = String(l) + String(g), w2 = String(g) + String(P[0] * P[1]), w3 = String(P[0] + P[1]) + String(l);
+    return choice(r, 'Ola otwiera szafkę kodem złożonym z dwóch liczb zapisanych jedna za drugą: najpierw NWD(' + P[0] + ', ' + P[1] + '), potem NWW(' + P[0] + ', ' + P[1] + '). Jaki jest kod?', code, [w1, w2, w3], { hints: H('NWD – największa liczba, przez którą dzielą się obie.', 'NWW – najmniejsza liczba, która dzieli się przez obie.', 'Rozłóż na czynniki pierwsze: ' + P[0] + ' i ' + P[1] + '.'), sol: ['NWD = ' + g, 'NWW = ' + l, 'Kod: ' + code], code: 'concept' });
+  });
+  add('nww', 5, (r) => { // 2021 z. 13 – pasek z liniami
+    const L = r.pick([60, 80, 90, 100, 120]); const [a, b] = r.pick([[4, 6], [6, 10], [4, 10], [6, 9], [8, 12]]); const l = a * b / U.gcd(a, b);
+    let n = 0; for (let x = l; x < L; x += l) n++;
+    return choice(r, 'Pasek papieru ma ' + L + ' cm. Ola zaznaczyła na czerwono linie co ' + a + ' cm, a na zielono co ' + b + ' cm (licząc od lewego końca). W ilu miejscach linia czerwona pokryła się z zieloną? (Nie licz końców paska).', n, [n + 1, n - 1 > 0 ? n - 1 : n + 2, Math.floor(L / a) - 1, Math.floor(L / b) - 1], { hints: H('Linie pokrywają się w miejscach, które są wielokrotnościami ' + a + ' i ' + b + ' jednocześnie.', 'NWW(' + a + ', ' + b + ') = ' + l + '.', 'Policz wielokrotności ' + l + ' mniejsze od ' + L + '.'), sol: ['NWW(' + a + ', ' + b + ') = ' + l, 'Wspólne linie: ' + Array.from({ length: n }, (_, i) => (i + 1) * l).join(', ') + ' cm', 'Odpowiedź: ' + n], code: 'concept' });
+  });
+  add('fr_add_diff', 5, (r) => { // 2021 z. 3
+    const P = r.pick([[3, 7, 3, 5], [2, 5, 3, 4], [4, 9, 2, 3], [1, 3, 5, 8], [3, 10, 4, 5], [2, 7, 1, 2]]);
+    const s = U.add(F(P[0], P[1]), F(P[2], P[3])), d = U.sub(F(P[2], P[3]), F(P[0], P[1]));
+    const sGt = U.val(s) > 1; const dGt = U.val(d) > U.val(F(1, 4));
+    return ab('Dane są liczby ' + fr(P[0], P[1]) + ' i ' + fr(P[2], P[3]) + '.', [['Suma tych liczb jest', ['większa od 1', 'mniejsza od 1'], sGt ? 0 : 1], ['Różnica ' + fr(P[2], P[3]) + ' − ' + fr(P[0], P[1]) + ' jest', ['większa od ' + fr(1, 4), 'mniejsza od ' + fr(1, 4)], dGt ? 0 : 1]],
+      { hints: H('Sprowadź ułamki do wspólnego mianownika.', 'Wspólny mianownik: ' + U.lcm(P[1], P[3]) + '.', fr(1, 4) + ' też zamień na ten mianownik i porównaj liczniki.'), sol: ['Suma: ' + U.fmtF(s), 'Różnica: ' + U.fmtF(d)], code: 'calc' });
+  });
+  add('fr_compare', 4, (r) => { // 2024 z. 2
+    const d = r.pick([3, 4, 5, 6]), a = r.int(2, 4), b = a + r.pick([1, 2]); const n = (b - a) * d - 1;
+    return choice(r, 'Ile jest ułamków o mianowniku ' + d + ', które są większe od ' + a + ' i mniejsze od ' + b + '? (Licznik jest liczbą naturalną).', n, [n + 1, n + 2, n - 1, (b - a) * d], { hints: H(a + ' = ' + fr(a * d, d) + ', a ' + b + ' = ' + fr(b * d, d) + '.', 'Szukamy liczników większych od ' + a * d + ' i mniejszych od ' + b * d + '.', 'Policz liczby od ' + (a * d + 1) + ' do ' + (b * d - 1) + '.'), sol: [a + ' = ' + fr(a * d, d) + ', ' + b + ' = ' + fr(b * d, d), 'Liczniki ' + (a * d + 1) + '…' + (b * d - 1) + ' → ' + n + ' ułamków'], code: 'concept' });
+  });
+  add('rat_ops', 7, (r) => { // 2024 z. 4
+    const p = r.int(3, 7), q = p - 1, s = r.int(2, 5); // x = p/q · (−s/q),  y = p/q + (−s/q)
+    const x = U.mul(F(p, q), F(-s, q)), y = U.add(F(p, q), F(-s, q));
+    return ab('Dane są liczby: x = ' + fr(p, q) + ' · (−' + fr(s, q) + '),  y = ' + fr(p, q) + ' + (−' + fr(s, q) + ').', [['Liczba x jest', ['dodatnia', 'ujemna'], 1], ['Liczba y jest', ['większa od x', 'mniejsza od x'], U.val(y) > U.val(x) ? 0 : 1]],
+      { hints: H('Iloczyn liczby dodatniej i ujemnej jest ujemny.', 'Policz y: ' + fr(p, q) + ' − ' + fr(s, q) + '.', 'Porównaj obie liczby na osi.'), sol: ['x = ' + U.fmtF(x), 'y = ' + U.fmtF(y)], code: 'sign' });
+  });
+  add('dec_mul', 5, (r) => { // 2022 z. 10
+    const a = r.int(8, 18), k = r.pick([1.5, 2.5, 3.5]); const b = a * k, d = b - a;
+    return choice(r, 'Plik Igora ma ' + a + ' MB. Plik Lidki jest ' + dz(k) + ' razy większy. O ile megabajtów plik Lidki jest większy od pliku Igora?', dz(d), [dz(b), dz(d + a / 2), dz(a * (k + 1)), dz(d - 1)], { hints: H('Najpierw policz rozmiar pliku Lidki: ' + a + ' · ' + dz(k) + '.', 'Potem odejmij rozmiar pliku Igora.', a + ' · ' + dz(k) + ' = ' + dz(b) + '.'), sol: [a + ' · ' + dz(k) + ' = ' + dz(b) + ' MB', dz(b) + ' − ' + a + ' = ' + dz(d) + ' MB'], code: 'read' });
+  });
+  // ===== PROCENTY I PROPORCJONALNOŚĆ =====
+  add('pct_of', 6, (r) => { // 2022 z. 1 – ankieta
+    const n = r.pick([200, 240, 300, 400, 500]); const P = r.pick([[35, 25, 20, 20], [40, 30, 15, 15], [30, 30, 25, 15], [45, 25, 20, 10]]); const G = ['komedie', 'filmy przygodowe', 'filmy fantasy', 'inne'];
+    const s1 = r.chance(0.5), s2 = r.chance(0.5);
+    const v0 = n * P[0] / 100, v1 = n * P[1] / 100;
+    const st1 = s1 ? ['Komedie wybrało ' + v0 + ' uczniów.', true] : ['Komedie wybrało ' + (v0 + 10) + ' uczniów.', false];
+    const st2 = s2 ? ['Filmy przygodowe wybrało o ' + (v0 - v1) + ' uczniów mniej niż komedie.', true] : ['Filmy przygodowe wybrało o ' + (P[0] - P[1]) + ' uczniów mniej niż komedie.', P[0] - P[1] === v0 - v1];
+    return pf('W ankiecie o ulubionych filmach wzięło udział ' + n + ' uczniów klas ósmych. Wyniki: ' + G.map((g, i) => g + ' – ' + P[i] + '%').join(', ') + '.', [st1, st2], { hints: H('1% z ' + n + ' to ' + n / 100 + '.', P[0] + '% z ' + n + ' = ' + v0 + '.', 'Różnica w procentach to nie to samo co różnica w liczbie uczniów.'), sol: ['Komedie: ' + v0, 'Przygodowe: ' + v1, 'Różnica: ' + (v0 - v1)], code: 'pct_base' });
+  });
+  add('pct_change', 7, (r) => { // 2020 z. 13 – trzy sklepy
+    const p = r.pick([240, 300, 360, 420, 480, 600]); const S0 = r.pick([[3, 30, 25], [4, 30, 20], [5, 15, 25], [4, 20, 30], [3, 35, 30]]);
+    const a = p - p / S0[0], b = p * (100 - S0[1]) / 100, c = p * (100 - S0[2]) / 100;
+    const best = Math.min(a, b, c); const names = ['w sklepie A', 'w sklepie B', 'w sklepie C', 'we wszystkich sklepach tak samo'];
+    const idx = [a, b, c].indexOf(best);
+    return choice(r, 'Łyżwy kosztowały ' + p + ' zł. Sklep A obniżył cenę o ' + fr(1, S0[0]) + ', sklep B – o ' + S0[1] + '%, a sklep C – o ' + S0[2] + '%. Gdzie łyżwy są teraz najtańsze?', names[idx], names.filter((_, i) => i !== idx), { keep: true, n: 4, hints: H(fr(1, S0[0]) + ' to ' + dz(Math.round(1000 / S0[0]) / 10) + '%.', 'Największa obniżka daje najniższą cenę.', 'Policz nowe ceny we wszystkich sklepach.'), sol: ['A: ' + dz(a) + ' zł', 'B: ' + dz(b) + ' zł', 'C: ' + dz(c) + ' zł'], code: 'pct_change' });
+  });
+  add('pct_what', 7, (r) => { // 2025 z. 1 – oszczędzanie
+    const price = r.pick([160, 180, 200, 240]); const parts = r.pick([[40, 30, 50], [45, 25, 50], [30, 40, 60], [50, 30, 40]]); const have = parts.reduce((a, b) => a + b, 0); const pct = Math.round(have / price * 1000) / 10;
+    const miss = price - have;
+    return ab('Aldona zbiera na deskorolkę za ' + price + ' zł. W kolejnych miesiącach odłożyła ' + parts.join(' zł, ') + ' zł.', [row(r, 'Aldona ma już', dz(pct) + '% potrzebnej kwoty', dz(Math.round((pct - 10) * 10) / 10) + '% potrzebnej kwoty'), row(r, 'Brakuje jej', miss + ' zł', (miss + 10) + ' zł')],
+      { hints: H('Dodaj odłożone kwoty.', 'Jaki to procent ceny? Podziel przez ' + price + ' i pomnóż przez 100%.', 'Brakująca kwota = cena − odłożone.'), sol: ['Odłożone: ' + have + ' zł', have + ' : ' + price + ' = ' + dz(pct) + '%', 'Brakuje: ' + miss + ' zł'], code: 'pct_base' });
+  });
+  add('scale', 6, (r) => { // 2023 z. 10
+    const s = r.pick([2000, 4000, 5000, 25000]); const cm = r.int(3, 9); const m = cm * s / 100;
+    const f = (x) => x >= 1000 ? dz(x / 1000) + ' km' : sp(x) + ' m';
+    return choice(r, 'Na planie miasta w skali 1 : ' + sp(s) + ' odległość między przystankami wynosi ' + cm + ' cm. Jaka jest rzeczywista odległość?', f(m), [f(m * 10), f(m / 10), f(m * 100)], { hints: H('1 cm na planie to ' + sp(s) + ' cm w terenie.', cm + ' cm · ' + sp(s) + ' = ' + sp(cm * s) + ' cm.', '100 cm = 1 m.'), sol: [cm + ' · ' + sp(s) + ' = ' + sp(cm * s) + ' cm = ' + f(m)], code: 'units' });
+  });
+  add('direct_prop', 8, (r) => { // 2023 z. 1 – przepis
+    const base = 8, mk = r.pick([[40, 72], [24, 56], [32, 48]]); const flour = r.pick([200, 250, 300]), eggs = 2;
+    const f1 = flour * mk[0] / base, e2 = eggs * mk[1] / base;
+    const t1 = r.chance(0.5), t2 = r.chance(0.5);
+    return pf('Przepis na ' + base + ' gofrów: ' + flour + ' g mąki, ' + eggs + ' jajka i 300 ml mleka. Ilości składników zmieniają się proporcjonalnie do liczby gofrów.', [['Na ' + mk[0] + ' gofrów potrzeba ' + (t1 ? f1 : f1 + flour) + ' g mąki.', t1], ['Na ' + mk[1] + ' gofrów potrzeba ' + (t2 ? e2 : e2 + 2) + ' jajek.', t2]], { hints: H('Ile razy więcej gofrów? ' + mk[0] + ' : ' + base + '.', 'Tyle samo razy więcej każdego składnika.', mk[1] + ' : ' + base + ' = ' + mk[1] / base + '.'), sol: [mk[0] + ' : 8 = ' + mk[0] / 8 + ' → ' + f1 + ' g mąki', mk[1] + ' : 8 = ' + mk[1] / 8 + ' → ' + e2 + ' jajek'], code: 'concept' });
+  });
+  add('prop_div', 8, (r) => { // 2020 z. 3
+    const R = r.pick([[2, 3, 6], [1, 2, 5], [3, 4, 5], [2, 5, 7]]); const unit = r.pick([10000, 12000, 15000]); const tot = unit * (R[0] + R[1] + R[2]);
+    const big = unit * R[2];
+    return choice(r, 'Trzech wspólników kupiło samochód za ' + sp(tot) + ' zł i podzieliło koszt w stosunku ' + R.join(' : ') + '. Ile zapłacił wspólnik, który dał najwięcej?', sp(big) + ' zł', [sp(Math.round(tot / 3)) + ' zł', sp(unit * R[1]) + ' zł', sp(big + unit) + ' zł', sp(unit * R[0]) + ' zł'], { hints: H('Dodaj części: ' + R.join(' + ') + ' = ' + (R[0] + R[1] + R[2]) + '.', 'Jedna część: ' + sp(tot) + ' : ' + (R[0] + R[1] + R[2]) + ' = ' + sp(unit) + ' zł.', 'Najwięcej: ' + R[2] + ' części.'), sol: ['1 część = ' + sp(unit) + ' zł', R[2] + ' · ' + sp(unit) + ' = ' + sp(big) + ' zł'], code: 'concept' });
+  });
+  // ===== STATYSTYKA I PRAWDOPODOBIEŃSTWO =====
+  add('mean', 7, (r) => { // 2024 z. 3
+    const a = r.int(10, 14), b = a + 2, m = r.int(15, 18), k = 3 * m - a - b;
+    const x1 = r.chance(0.5), x2 = r.chance(0.5);
+    const extra = [r.int(14, 20)]; extra.push(5 * (m + (x2 ? 0 : 1)) - (a + b + k) - extra[0]);
+    const mean5 = (a + b + k + extra[0] + extra[1]) / 5;
+    return pf('Średnia arytmetyczna trzech liczb: ' + a + ', ' + b + ' i k jest równa ' + m + '.', [['Liczba k jest równa ' + (x1 ? k : k - 2) + '.', x1], ['Średnia arytmetyczna pięciu liczb: ' + a + ', ' + b + ', k, ' + extra[0] + ', ' + extra[1] + ' jest równa ' + m + '.', mean5 === m]], { hints: H('Suma trzech liczb = średnia · 3 = ' + 3 * m + '.', 'k = ' + 3 * m + ' − ' + a + ' − ' + b + '.', 'Dla pięciu liczb: dodaj wszystkie i podziel przez 5.'), sol: ['k = ' + 3 * m + ' − ' + (a + b) + ' = ' + k, 'Średnia pięciu: ' + (a + b + k + extra[0] + extra[1]) + ' : 5 = ' + dz(mean5)], code: 'calc' });
+  });
+  add('mean', 7, (r) => { // 2025 z. 4
+    const m1 = r.int(7, 11); let m2 = r.int(3, m1 - 2); while ((2 * m1 + m2) % 3) m2 = m2 > 3 ? m2 - 1 : m1 - 2; /* średnia sześciu – liczba całkowita */ const s1 = 4 * m1, s2 = 2 * m2, all = (s1 + s2) / 6;
+    return ab('Średnia arytmetyczna czterech liczb jest równa ' + m1 + ', a średnia arytmetyczna dwóch innych liczb jest równa ' + m2 + '.', [row(r, 'Suma tych czterech liczb jest równa', String(s1), String(m1 * 2)), row(r, 'Średnia wszystkich sześciu liczb jest równa', dz(Math.round(all * 100) / 100), dz((m1 + m2) / 2))],
+      { hints: H('Suma = średnia · liczba liczb.', 'Suma czterech: 4 · ' + m1 + ', suma dwóch: 2 · ' + m2 + '.', 'Średnia sześciu: (suma czterech + suma dwóch) : 6.'), sol: ['4 · ' + m1 + ' = ' + s1, '(' + s1 + ' + ' + s2 + ') : 6 = ' + dz(Math.round(all * 100) / 100)], code: 'calc' });
+  });
+  add('prob_basic', 7, (r) => { // 2025 z. 10 / 2023 z. 11
+    const w = r.int(10, 20), b = r.int(6, 18), n = w + b; const g = U.gcd(b, n);
+    return choice(r, 'W urnie jest ' + w + ' kul białych i ' + b + ' kul czarnych. Losujemy jedną kulę. Jakie jest prawdopodobieństwo wylosowania kuli czarnej?', fr(b / g, n / g), [fr(w / U.gcd(w, n), n / U.gcd(w, n)), fr(b, w), fr(1, 2)].filter(x => x !== fr(b / g, n / g)).concat([fr(1, n)]), { hints: H('Prawdopodobieństwo = liczba korzystnych : liczba wszystkich.', 'Wszystkich kul: ' + w + ' + ' + b + ' = ' + n + '.', 'Korzystne: ' + b + ' czarnych.'), sol: [fr(b, n) + ' = ' + fr(b / g, n / g)], code: 'concept' });
+  });
+  add('prob', 8, (r) => { // 2024 z. 8 – balony po wyjęciu
+    const c = r.int(6, 10), o = r.int(14, 26); const n = c + o, k = 2; const g = U.gcd(c - k, n - k);
+    return choice(r, 'Pudełko zawiera ' + n + ' ' + pl(n, 'balon', 'balony', 'balonów') + ', w tym ' + c + ' czerwonych. Wyjęto ' + k + ' czerwone balony i nie włożono ich z powrotem. Jakie jest teraz prawdopodobieństwo wyjęcia czerwonego balonu?', fr((c - k) / g, (n - k) / g), [fr(c, n), fr(c - k, n), fr(k, n)].map(x => x), { hints: H('Po wyjęciu zmienia się liczba czerwonych i liczba wszystkich.', 'Czerwonych: ' + (c - k) + ', wszystkich: ' + (n - k) + '.', 'Podziel korzystne przez wszystkie.'), sol: [fr(c - k, n - k) + ' = ' + fr((c - k) / g, (n - k) / g)], code: 'concept' });
+  });
+  add('prob', 8, (r) => { // 2022 z. 14 – dokładanie kul
+    const b = r.pick([6, 8, 10]), gr = r.int(4, b); const target = r.pick([4, 5]); const add = target * b - b - gr; // b/(b+gr+add) = 1/target
+    return choice(r, 'Pudełko zawiera ' + gr + ' ' + pl(gr, 'kulkę zieloną', 'kulki zielone', 'kulek zielonych') + ' i ' + b + ' ' + pl(b, 'niebieską', 'niebieskie', 'niebieskich') + '. Ile kulek zielonych trzeba dołożyć, żeby prawdopodobieństwo wylosowania kulki niebieskiej było równe ' + fr(1, target) + '?', add, [add + b, target * b, add - 2 > 0 ? add - 2 : add + 3], { hints: H('Niebieskich nadal jest ' + b + '.', 'Wszystkich kulek musi być ' + target + ' razy więcej niż niebieskich: ' + target * b + '.', 'Teraz jest ' + (b + gr) + ' kulek.'), sol: ['Wszystkich ma być ' + target + ' · ' + b + ' = ' + target * b, 'Dołożyć: ' + target * b + ' − ' + (b + gr) + ' = ' + add], code: 'concept' });
+  });
+  add('data_read', 6, (r) => { // 2024 z. 1 – minuty nauki (tabela)
+    const D = ['pn', 'wt', 'śr', 'cz', 'pt', 'sb']; const v = D.map(() => r.pick([10, 15, 20, 25, 30, 35, 40])); const tot = v.reduce((a, b) => a + b, 0);
+    const mx = Math.max(...v), mi = Math.min(...v); const t1 = r.chance(0.5), t2 = r.chance(0.5);
+    const tbl = '<table class="dtab"><tr>' + D.map(d => '<th>' + d + '</th>').join('') + '</tr><tr>' + v.map(x => '<td>' + x + '</td>').join('') + '</tr></table>';
+    return pf('Ala uczy się hiszpańskiego. W tabeli zapisała, ile minut uczyła się w kolejnych dniach tygodnia.' + tbl, [['Przez te sześć dni Ala uczyła się łącznie ' + (t1 ? tot : tot + 15) + ' minut.', t1], ['W dniu, w którym uczyła się najdłużej, uczyła się o ' + (t2 ? mx - mi : mx - mi + 5) + ' minut dłużej niż w dniu, w którym uczyła się najkrócej.', t2]], { hints: H('Dodaj wszystkie liczby z tabeli.', 'Znajdź największą i najmniejszą liczbę.', 'Najwięcej: ' + mx + ', najmniej: ' + mi + '.'), sol: ['Suma: ' + tot + ' min', 'Różnica: ' + mx + ' − ' + mi + ' = ' + (mx - mi) + ' min'], code: 'read' });
+  });
+  // ===== POTĘGI I PIERWIASTKI =====
+  add('pow_rules', 7, (r) => { // 2025 z. 8
+    const a = r.int(4, 7), b = r.int(2, 4); // 8^a : 4^b = 2^(3a-2b)
+    const e = 3 * a - 2 * b;
+    return choice(r, 'Iloraz 8' + sup(a) + ' : 4' + sup(b) + ' jest równy', '2' + sup(e), ['2' + sup(a - b), '2' + sup(3 * a + 2 * b), '4' + sup(a - b)], { hints: H('Zapisz 8 i 4 jako potęgi liczby 2.', '8 = 2' + sup(3) + ', 4 = 2' + sup(2) + '.', '(2' + sup(3) + ')' + sup(a) + ' = 2' + sup(3 * a) + '; przy dzieleniu wykładniki odejmujemy.'), sol: ['8' + sup(a) + ' = 2' + sup(3 * a) + ', 4' + sup(b) + ' = 2' + sup(2 * b), '2' + sup(3 * a) + ' : 2' + sup(2 * b) + ' = 2' + sup(e)], code: 'pow' });
+  });
+  add('pow_rules', 7, (r) => { // 2026 z. 4
+    const a = r.int(2, 6), b = r.int(2, 5), c = r.int(2, 4); // 2^a·3·3^b·2^c
+    return choice(r, 'Wartość wyrażenia 2' + sup(a) + ' · 3 · 3' + sup(b) + ' · 2' + sup(c) + ' jest równa', '2' + sup(a + c) + ' · 3' + sup(b + 1), ['2' + sup(a + c) + ' · 3' + sup(b), '2' + sup(a * c) + ' · 3' + sup(b + 1), '6' + sup(a + b + c)], { hints: H('Pogrupuj potęgi o tej samej podstawie.', '3 = 3' + sup(1) + '.', 'Przy mnożeniu potęg o tej samej podstawie wykładniki dodajemy.'), sol: ['2' + sup(a) + ' · 2' + sup(c) + ' = 2' + sup(a + c), '3 · 3' + sup(b) + ' = 3' + sup(b + 1)], code: 'pow' });
+  });
+  add('pow_rules', 7, (r) => { // 2024 z. 7 – P/F
+    const k = r.int(3, 6), m = r.int(6, 10), n = r.int(2, 4);
+    const t1 = r.chance(0.5), t2 = r.chance(0.5);
+    return pf('Oceń działania na potęgach.', [['3 · 9' + sup(k) + ' = 3' + sup(t1 ? 2 * k + 1 : k + 1), t1], ['2' + sup(m) + ' : 2' + sup(n) + ' = 2' + sup(t2 ? m - n : m + n), t2]], { hints: H('9 = 3' + sup(2) + ', więc 9' + sup(k) + ' = 3' + sup(2 * k) + '.', '3 · 3' + sup(2 * k) + ' = 3' + sup(2 * k + 1) + '.', 'Przy dzieleniu potęg wykładniki odejmujemy.'), sol: ['3 · 9' + sup(k) + ' = 3' + sup(2 * k + 1), '2' + sup(m) + ' : 2' + sup(n) + ' = 2' + sup(m - n)], code: 'pow' });
+  });
+  add('pow_sci', 7, (r) => { // 2021 z. 4
+    const a = r.pick([2, 3, 4, 6]), z = r.int(5, 8); const c = a ** 3;
+    return choice(r, 'Liczbę (' + a + ' · 10' + sup(z) + ')' + sup(3) + ' można zapisać jako', c + ' · 10' + sup(3 * z), [a ** 3 + ' · 10' + sup(z + 3), 3 * a + ' · 10' + sup(3 * z), c + ' · 10' + sup(z)], { hints: H('Do potęgi podnosimy oba czynniki.', a + sup(3) + ' = ' + c + '.', '(10' + sup(z) + ')' + sup(3) + ' = 10' + sup(3 * z) + '.'), sol: ['(' + a + ' · 10' + sup(z) + ')' + sup(3) + ' = ' + a + sup(3) + ' · 10' + sup(3 * z) + ' = ' + c + ' · 10' + sup(3 * z)], code: 'pow' });
+  });
+  add('root', 7, (r) => { // 2022 z. 8
+    const n = r.pick([20, 30, 40, 45, 55, 60, 70, 75, 85, 90]); const lo = Math.floor(Math.sqrt(n));
+    return choice(r, 'Liczba √' + n + ' leży na osi liczbowej między liczbami', lo + ' i ' + (lo + 1), [(lo - 1) + ' i ' + lo, (lo + 1) + ' i ' + (lo + 2), Math.floor(n / 2) + ' i ' + (Math.floor(n / 2) + 1)], { hints: H('Szukamy kwadratów liczb blisko ' + n + '.', lo + sup(2) + ' = ' + lo * lo + ', ' + (lo + 1) + sup(2) + ' = ' + (lo + 1) * (lo + 1) + '.', lo * lo + ' < ' + n + ' < ' + (lo + 1) * (lo + 1) + '.'), sol: [lo * lo + ' < ' + n + ' < ' + (lo + 1) ** 2, '√' + n + ' leży między ' + lo + ' a ' + (lo + 1)], code: 'root' });
+  });
+  add('root_ops', 7, (r) => { // 2020 z. 6
+    const a = r.pick([2, 3, 5]); const p = r.int(3, 5), q = r.int(1, p - 1); // √a(√(a p²) − √(a q²)) = a(p−q)
+    return choice(r, 'Wartość wyrażenia √' + a + ' · (√' + a * p * p + ' − √' + a * q * q + ') jest równa', a * (p - q), [p - q, a * (p * p - q * q), a * (p + q), (p - q) + '√' + a], { hints: H('Wyłącz czynnik spod pierwiastka: √' + a * p * p + ' = ' + p + '√' + a + '.', '√' + a * q * q + ' = ' + q + '√' + a + '.', '√' + a + ' · √' + a + ' = ' + a + '.'), sol: ['√' + a * p * p + ' − √' + a * q * q + ' = ' + (p - q) + '√' + a, '√' + a + ' · ' + (p - q) + '√' + a + ' = ' + a * (p - q)], code: 'root' });
+  });
+  add('root_ops', 7, (r) => { // 2023 z. 5
+    const P = r.pick([[81, 49, 144, 25], [64, 36, 121, 16], [100, 49, 169, 9]]); const s = P.map(Math.sqrt);
+    const v1 = s[0] - s[1], v2 = s[2] / s[3];
+    const w1 = Math.sqrt(P[0] - P[1]);
+    const r2 = Number.isInteger(v2) ? row(r, 'Wartość wyrażenia L jest', 'liczbą całkowitą', 'ułamkiem niecałkowitym') : row(r, 'Wartość wyrażenia L jest', v2 > 2 ? 'liczbą większą od 2' : 'liczbą mniejszą od 2', v2 > 2 ? 'liczbą mniejszą od 2' : 'liczbą większą od 2');
+    return ab('Dane są wyrażenia: K = √' + P[0] + ' − √' + P[1] + ' oraz L = √' + P[2] + ' : √' + P[3] + '.', [row(r, 'Wartość wyrażenia K jest równa', String(v1), Number.isInteger(w1) ? String(w1) : '√' + (P[0] - P[1])), r2],
+      { hints: H('Policz każdy pierwiastek osobno.', '√' + P[0] + ' = ' + s[0] + ', √' + P[1] + ' = ' + s[1] + '.', 'Pierwiastek z różnicy to nie różnica pierwiastków.'), sol: ['K = ' + s[0] + ' − ' + s[1] + ' = ' + v1, 'L = ' + s[2] + ' : ' + s[3] + ' = ' + dz(Math.round(v2 * 100) / 100)], code: 'root_sum' });
+  });
+  // ===== WYRAŻENIA ALGEBRAICZNE I RÓWNANIA =====
+  add('alg_write', 6, (r) => { // 2025 z. 6
+    const k = r.int(2, 5), m = r.int(3, 9);
+    const ok = (k + 2) + 'x − ' + m, w = [(k + 1) + 'x − ' + m, (k + 2) + 'x + ' + m, k + 'x + x − ' + m];
+    return choice(r, 'W pudełku są piłki białe, fioletowe i czarne. Fioletowych jest x, białych jest ' + k + ' razy więcej niż fioletowych, a czarnych o ' + m + ' mniej niż fioletowych. Które wyrażenie opisuje liczbę wszystkich piłek?', ok, w, { hints: H('Białych: ' + k + 'x.', 'Czarnych: x − ' + m + '.', 'Dodaj: x + ' + k + 'x + x − ' + m + '.'), sol: ['x + ' + k + 'x + (x − ' + m + ') = ' + ok], code: 'alg' });
+  });
+  add('alg_mul', 7, (r) => { // 2024 z. 9
+    const a = r.int(2, 6), b = r.int(2, 4), c = r.int(2, 5), d = r.int(1, 6); // x(x+a) − b(cx − d) = x² + (a − bc)x + bd
+    const lin = a - b * c, cst = b * d;
+    const fmt = (l, k) => 'x' + sup(2) + (l === 0 ? '' : (l > 0 ? ' + ' : ' − ') + (Math.abs(l) === 1 ? '' : Math.abs(l)) + 'x') + (k > 0 ? ' + ' + k : k < 0 ? ' − ' + -k : '');
+    return choice(r, 'Wyrażenie x(x + ' + a + ') − ' + b + '(' + c + 'x − ' + d + ') jest równe', fmt(lin, cst), [fmt(lin, -cst), fmt(a + b * c, cst), fmt(lin, -d)], { hints: H('Pomnóż każdy nawias.', 'Uwaga na minus przed nawiasem: zmienia znaki obu wyrazów.', '−' + b + ' · (−' + d + ') = +' + cst + '.'), sol: ['x' + sup(2) + ' + ' + a + 'x − ' + b * c + 'x + ' + cst, '= ' + fmt(lin, cst)], code: 'sign' });
+  });
+  add('formula', 7, (r) => { // 2025 z. 5
+    const V = r.pick([['L', 'a', 'b', 'c']]); const [L, a, b, c] = V;
+    const ok = a + ' = (L − 2' + b + ' − ' + c + ') : 2'; const w = [a + ' = (L − ' + b + ' − ' + c + ') : 2', a + ' = L − 2' + b + ' − ' + c, a + ' = (L + 2' + b + ' + ' + c + ') : 2'];
+    return choice(r, 'Obwód figury w kształcie strzałki opisuje wzór ' + L + ' = 2' + a + ' + 2' + b + ' + ' + c + '. Które przekształcenie tego wzoru jest poprawne?', ok, w, { hints: H('Zostaw 2' + a + ' po jednej stronie.', '2' + a + ' = L − 2' + b + ' − ' + c + '.', 'Podziel obie strony przez 2.'), sol: ['2' + a + ' = L − 2' + b + ' − ' + c, a + ' = (L − 2' + b + ' − ' + c + ') : 2'], code: 'alg' });
+  });
+  add('eq_word', 7, (r) => { // 2023 z. 6
+    const p = r.pick([20, 25, 40, 50]); const diff = r.pick([20, 30, 40, 50, 60]); const apple = diff * 100 / p; // grusz = apple(1+p/100), grusz − apple = diff
+    if (!Number.isInteger(apple)) return null;
+    return choice(r, 'W sadzie grusz jest o ' + p + '% więcej niż jabłoni, a jabłoni jest o ' + diff + ' mniej niż grusz. Ile jabłoni rośnie w sadzie?', apple, [apple + diff, diff * p / 10, apple - diff], { hints: H('Jabłoni: x. Grusz: x + ' + p + '% z x.', p + '% z x to ' + diff + '.', fr(p, 100) + ' · x = ' + diff + '.'), sol: [p + '% · x = ' + diff, 'x = ' + diff + ' : ' + dz(p / 100) + ' = ' + apple], code: 'equation' });
+  });
+  add('eq_word', 7, (r) => { // 2023 z. 16 – bilety (otwarte)
+    const k = r.int(30, 70), ki = r.int(18, 30), nt = r.int(3, 5), nk = r.int(4, 6); const tot = nt * (ki + k) + nk * ki;
+    return open('Bilet do teatru kosztuje o ' + k + ' zł więcej niż bilet do kina. Za ' + nt + ' bilety do teatru i ' + nk + ' biletów do kina zapłacono razem ' + tot + ' zł. Ile kosztuje bilet do kina? (w zł)', ki, { hints: H('Niech bilet do kina kosztuje x zł, a do teatru x + ' + k + ' zł.', nt + '(x + ' + k + ') + ' + nk + 'x = ' + tot + '.', (nt + nk) + 'x + ' + nt * k + ' = ' + tot + '.'), sol: [nt + '(x + ' + k + ') + ' + nk + 'x = ' + tot, (nt + nk) + 'x = ' + (tot - nt * k), 'x = ' + ki + ' zł'], unknownCode: 'equation' });
+  });
+  // ===== GEOMETRIA =====
+  add('ang_triangle', 5, (r) => { // 2022 z. 13 – trójkąt z AD = BD
+    const adc = r.pick([100, 110, 120, 130, 140]); const adb = 180 - adc, base = (180 - adb) / 2; // ABD równoramienny: kąty przy A i B równe
+    return choice(r, 'W trójkącie ABC punkt D leży na boku BC, a odcinki AD i BD są równej długości. Kąt ADC ma ' + adc + '°. Ile stopni ma kąt ABC?', base + '°', [adb + '°', (180 - adc) / 1 + 10 + '°', adc / 2 + 10 + '°'], { hints: H('Kąty ADB i ADC są przyległe: razem 180°.', 'Trójkąt ABD jest równoramienny – kąty przy podstawie AB są równe.', 'Kąt ADB = ' + adb + '°.'), sol: ['∢ADB = 180° − ' + adc + '° = ' + adb + '°', '∢ABD = (180° − ' + adb + '°) : 2 = ' + base + '°'], code: 'angle' });
+  });
+  add('quads', 6, (r) => { // 2024 z. 5 – trapez
+    const a = r.pick([110, 120, 125, 135]), b = r.pick([70, 75, 80, 85]);
+    return choice(r, 'W trapezie ABCD podstawy to AB i CD. Kąt przy wierzchołku A ma ' + (180 - a) + '°, a kąt przy wierzchołku B ma ' + b + '°. Ile stopni ma kąt przy wierzchołku C?', (180 - b) + '°', [b + '°', a + '°', (360 - a - b) + '°'].filter(x => x !== (180 - b) + '°'), { hints: H('Kąty przy tym samym ramieniu trapezu dają razem 180°.', 'Kąty B i C leżą przy ramieniu BC.', '180° − ' + b + '°.'), sol: ['∢C = 180° − ' + b + '° = ' + (180 - b) + '°'], code: 'angle' });
+  });
+  add('pyth', 7, (r) => { // 2026 z. 10 – trójkąt równoboczny P/F
+    const a = r.pick([2, 4, 6, 8]); const h = a / 2, P = a * a / 4; const t1 = r.chance(0.5), t2 = r.chance(0.5);
+    const hs = (h === 1 ? '' : h) + '√3', Ps = (P === 1 ? '' : P) + '√3';
+    return pf('Dany jest trójkąt równoboczny o boku ' + a + ' cm.', [['Wysokość tego trójkąta jest równa ' + (t1 ? hs : (h === 1 ? '' : h) + '√2') + ' cm.', t1], ['Pole tego trójkąta jest równe ' + (t2 ? Ps : (P * 2) + '√3') + ' cm' + sup(2) + '.', t2]], { hints: H('Wysokość dzieli trójkąt na dwa trójkąty prostokątne.', 'h = a√3 : 2.', 'P = a²√3 : 4.'), sol: ['h = ' + a + '√3 : 2 = ' + hs + ' cm', 'P = ' + a * a + '√3 : 4 = ' + Ps + ' cm²'], code: 'pyth' });
+  });
+  add('pyth', 7, (r) => { // 2022 z. 18 – romb (otwarte)
+    const T = r.pick([[5, 12, 13], [8, 15, 17], [9, 12, 15], [6, 8, 10], [12, 16, 20]]); const side = T[2], d1 = 2 * T[1], d2 = 2 * T[0];
+    return open('Romb ma obwód ' + 4 * side + ' cm, a jedna jego przekątna ma ' + d1 + ' cm. Oblicz długość drugiej przekątnej (w cm).', d2, { hints: H('Bok rombu: ' + 4 * side + ' : 4 = ' + side + ' cm.', 'Przekątne rombu przecinają się pod kątem prostym i dzielą na połowy.', 'Z twierdzenia Pitagorasa: ' + T[1] + sup(2) + ' + x' + sup(2) + ' = ' + side + sup(2) + '.'), sol: ['bok = ' + side + ' cm', 'połowa przekątnej: √(' + side * side + ' − ' + T[1] * T[1] + ') = ' + T[0], 'druga przekątna: ' + d2 + ' cm'], unknownCode: 'pyth' });
+  });
+  add('area_trap', 5, (r) => { // 2022 z. 15 – trapez z trójkątów 3-4-5
+    const k = r.pick([1, 2, 3]); const a = 3 * k, b = 4 * k, c = 5 * k; // trapez prostokątny: podstawy b i 2b? uproszczenie: wysokość a, podstawy b i b + b
+    const P = (b + 2 * b) * a / 2, t1 = r.chance(0.5), t2 = r.chance(0.5);
+    return pf('Trapez prostokątny ma wysokość ' + a + ' cm, krótszą podstawę ' + b + ' cm i dłuższą podstawę ' + 2 * b + ' cm. Jego dłuższe ramię ma ' + c + ' cm.', [['Pole trapezu jest równe ' + (t1 ? P : P * 2) + ' cm' + sup(2) + '.', t1], ['Obwód trapezu jest równy ' + (t2 ? a + b + 2 * b + c : a + b + 2 * b) + ' cm.', t2]], { hints: H('P = (a + b) · h : 2.', 'Obwód to suma wszystkich czterech boków.', 'Bokami są: dwie podstawy, wysokość (ramię prostopadłe) i dłuższe ramię.'), sol: ['P = (' + b + ' + ' + 2 * b + ') · ' + a + ' : 2 = ' + P + ' cm²', 'Obw = ' + a + ' + ' + b + ' + ' + 2 * b + ' + ' + c + ' = ' + (a + 3 * b + c) + ' cm'], code: 'area' });
+  });
+  add('coord', 7, (r) => { // 2024 z. 12 – przesunięcie
+    const x = r.int(-4, 3), y = r.int(-4, 3), dx = r.int(2, 5), dy = r.int(2, 4); const P = (a, b) => '(' + mn(a) + ', ' + mn(b) + ')';
+    return choice(r, 'Punkt P = ' + P(x, y) + ' przesunięto o ' + dx + ' jednostki w prawo i o ' + dy + ' jednostki w górę. Jakie współrzędne ma nowy punkt?', P(x + dx, y + dy), [P(x + dy, y + dx), P(x - dx, y + dy), P(x + dx, y - dy), P(x - dx, y - dy)], { hints: H('W prawo – zwiększa się pierwsza współrzędna (x).', 'W górę – zwiększa się druga współrzędna (y).', 'x: ' + mn(x) + ' + ' + dx + ', y: ' + mn(y) + ' + ' + dy + '.'), sol: ['x = ' + mn(x) + ' + ' + dx + ' = ' + mn(x + dx), 'y = ' + mn(y) + ' + ' + dy + ' = ' + mn(y + dy)], code: 'coord' });
+  });
+  add('coord_seg', 8, (r) => { // 2019 z. 9 – środek odcinka
+    const x1 = r.int(-18, -6), y1 = r.int(2, 9), x2 = r.int(6, 16), y2 = r.int(-9, -2); if ((x1 + x2) % 2 || (y1 + y2) % 2) return null;
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2; const P = (a, b) => '(' + mn(a) + ', ' + mn(b) + ')';
+    return choice(r, 'Środkiem odcinka o końcach ' + P(x1, y1) + ' i ' + P(x2, y2) + ' jest punkt', P(mx, my), [P(my, mx), P((x2 - x1) / 2, (y2 - y1) / 2), P(mx, -my)], { hints: H('Środek: średnia współrzędnych x i średnia współrzędnych y.', 'x = (' + mn(x1) + ' + ' + x2 + ') : 2.', 'y = (' + y1 + ' + (' + mn(y2) + ')) : 2.'), sol: ['x = ' + mn(mx), 'y = ' + mn(my)], code: 'coord' });
+  });
+  add('nat_axis', 4, (r) => { // 2020 z. 4 / 2025 z. 12 – podział odcinka na osi
+    const n = r.pick([4, 5, 6]), step = r.pick([3, 4, 5, 6, 8]), A = r.int(20, 280); const B = A + n * step; const k = r.int(1, n - 1);
+    const t1 = r.chance(0.5), t2 = r.chance(0.5);
+    return pf('Odcinek od ' + A + ' do ' + B + ' na osi liczbowej podzielono na ' + n + ' równych części.', [['Każda część ma długość ' + (t1 ? step : step + 1) + '.', t1], ['Punkt podziału, który jest ' + k + '. od lewej, odpowiada liczbie ' + (t2 ? A + k * step : A + k * step + step) + '.', t2]], { hints: H('Długość odcinka: ' + B + ' − ' + A + ' = ' + (B - A) + '.', 'Jedna część: ' + (B - A) + ' : ' + n + '.', 'Od ' + A + ' przesuń się o ' + k + ' części.'), sol: ['(' + B + ' − ' + A + ') : ' + n + ' = ' + step, A + ' + ' + k + ' · ' + step + ' = ' + (A + k * step)], code: 'axis' });
+  });
+  // ===== BRYŁY =====
+  add('surf_box', 6, (r) => { // 2025 z. 15
+    const a = r.int(3, 7), b = a + 1, c = b + 1; const P = 2 * (a * b + b * c + a * c);
+    return choice(r, 'Krawędzie prostopadłościanu wychodzące z jednego wierzchołka mają długości ' + a + ' cm, ' + b + ' cm i ' + c + ' cm. Pole powierzchni całkowitej tego prostopadłościanu jest równe', P + ' cm²', [P / 2 + ' cm²', a * b * c + ' cm²', (a * b + b * c + a * c) + 2 * c + ' cm²'], { hints: H('Prostopadłościan ma 6 ścian – po dwie jednakowe.', 'Pola ścian: ' + a + '·' + b + ', ' + b + '·' + c + ', ' + a + '·' + c + '.', 'Dodaj te trzy pola i pomnóż przez 2.'), sol: ['2 · (' + a * b + ' + ' + b * c + ' + ' + a * c + ') = ' + P + ' cm²'], code: 'surf' });
+  });
+  add('solids', 6, (r) => { // 2023 z. 9
+    const n = r.int(5, 15); const v = n + 1;
+    return choice(r, 'Ostrosłup ma ' + v + ' wierzchołków. Ile wierzchołków ma graniastosłup, którego podstawa jest taka sama jak podstawa tego ostrosłupa?', 2 * n, [2 * v, v + 1, 3 * n], { hints: H('Ostrosłup: wierzchołki podstawy + 1 wierzchołek u góry.', 'Podstawa ma ' + n + ' wierzchołków.', 'Graniastosłup ma dwie podstawy.'), sol: ['Podstawa: ' + v + ' − 1 = ' + n + ' wierzchołków', 'Graniastosłup: 2 · ' + n + ' = ' + 2 * n], code: 'concept' });
+  });
+  add('vol_box', 5, (r) => { // 2021 z. 14
+    const P = r.pick([[1.5, 1.2, 1], [2, 1.5, 0.8], [1.2, 1, 0.5], [2, 1, 1.2]]); const fr0 = r.pick([[3, 4], [1, 2], [2, 3]]); const V = P[0] * P[1] * P[2], s = Math.round(V * fr0[0] / fr0[1] * 1000) / 1000;
+    if (!Number.isFinite(s) || Math.round(s * 100) !== s * 100) return null;
+    return choice(r, 'Skrzynia w kształcie prostopadłościanu ma wymiary ' + P.map(dz).join(' m × ') + ' m. Wsypano do niej piasek, który wypełnił ' + fr(fr0[0], fr0[1]) + ' jej pojemności. Ile metrów sześciennych piasku wsypano?', dz(s) + ' m³', [dz(Math.round(V * 1000) / 1000) + ' m³', dz(Math.round(s * 2 * 100) / 100) + ' m³', dz(Math.round((V - s) * 1000) / 1000) + ' m³'], { hints: H('Objętość skrzyni: długość · szerokość · wysokość.', 'V = ' + dz(V) + ' m³.', 'Policz ' + fr(fr0[0], fr0[1]) + ' z ' + dz(V) + '.'), sol: ['V = ' + dz(V) + ' m³', fr(fr0[0], fr0[1]) + ' · ' + dz(V) + ' = ' + dz(s) + ' m³'], code: 'vol' });
+  });
+  add('pyr_surf', 8, (r) => { // 2025 z. 21 – suma krawędzi (otwarte)
+    const T = r.pick([[9, 12, 15], [6, 8, 10], [5, 12, 13], [12, 16, 20]]); // połowa podstawy, wysokość ściany, krawędź boczna
+    const a = 2 * T[0], hs = T[1], kb = T[2], Pb = a * hs / 2; const sum = 4 * a + 4 * kb;
+    return open('W ostrosłupie prawidłowym czworokątnym pole ściany bocznej jest równe ' + Pb + ' cm², a wysokość tej ściany ma ' + hs + ' cm. Oblicz sumę długości wszystkich krawędzi ostrosłupa (w cm).', sum, { hints: H('Ściana boczna to trójkąt: P = a · h : 2 → a = 2P : h.', 'Krawędź podstawy: ' + a + ' cm. Krawędź boczną policz z twierdzenia Pitagorasa.', 'Krawędź boczna: √(' + T[0] + sup(2) + ' + ' + hs + sup(2) + ').'), sol: ['a = 2 · ' + Pb + ' : ' + hs + ' = ' + a + ' cm', 'krawędź boczna = √(' + T[0] * T[0] + ' + ' + hs * hs + ') = ' + kb + ' cm', 'suma = 4 · ' + a + ' + 4 · ' + kb + ' = ' + sum + ' cm'], unknownCode: 'pyth' });
+  });
+  // ===== OBLICZENIA PRAKTYCZNE =====
+  add('speed', 6, (r) => { // 2020 z. 5 – pociąg w tunelu
+    const L = r.pick([100, 120, 150, 200]), T = r.pick([300, 350, 400, 500]), v = r.pick([10, 20, 25]); const t = (L + T) / v; if (!Number.isInteger(t)) return null;
+    return choice(r, 'Pociąg o długości ' + L + ' m jedzie ze stałą prędkością ' + v + ' m/s przez tunel o długości ' + T + ' m. Ile sekund minie od chwili, gdy lokomotywa wjedzie do tunelu, do chwili, gdy ostatni wagon z niego wyjedzie?', t + ' s', [T / v + ' s', (T - L) / v + ' s', (L + T) / v + 5 + ' s'], { hints: H('Pociąg musi przejechać cały tunel i jeszcze swoją długość.', 'Droga: ' + T + ' + ' + L + ' = ' + (L + T) + ' m.', 't = s : v.'), sol: ['s = ' + (L + T) + ' m', 't = ' + (L + T) + ' : ' + v + ' = ' + t + ' s'], code: 'speed' });
+  });
+  add('speed', 6, (r) => { // 2022 z. 17 – km/h z minut (otwarte)
+    const min = r.pick([12, 15, 20, 30]), v = r.pick([60, 72, 80, 90]); const s = v * min / 60; const h0 = r.int(7, 15), m0 = r.pick([5, 10, 20, 35, 40, 50]);
+    const m1 = (m0 + min) % 60, h1 = h0 + Math.floor((m0 + min) / 60); const tt = (h, m) => h + ':' + String(m).padStart(2, '0');
+    return open('Kierowca wyjechał o ' + tt(h0, m0) + ' i przejechał ' + dz(s) + ' km. Na miejscu był o ' + tt(h1, m1) + '. Z jaką średnią prędkością jechał? (w km/h)', v, { hints: H('Ile minut trwała jazda?', min + ' min = ' + fr(min, 60) + ' h.', 'v = s : t.'), sol: ['t = ' + min + ' min = ' + fr(min / U.gcd(min, 60), 60 / U.gcd(min, 60)) + ' h', 'v = ' + dz(s) + ' : ' + fr(min / U.gcd(min, 60), 60 / U.gcd(min, 60)) + ' = ' + v + ' km/h'], unknownCode: 'speed' });
+  });
+  add('time_calc', 4, (r) => { // 2024 z. 10 – opóźnienie pociągu
+    const dh = r.int(1, 3), dm = r.int(10, 55), late = r.int(3, 12); const ah = r.int(13, 19), am = r.int(0, 59);
+    const arr = ah * 60 + am, dep = arr - late - (dh * 60 + dm); const tt = (x) => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
+    return choice(r, 'Pociąg miał jechać ' + dh + ' h ' + dm + ' min. Przyjechał na stację końcową z ' + late + '-minutowym opóźnieniem o ' + tt(arr) + '. O której godzinie odjechał (punktualnie)?', tt(dep), [tt(dep + late), tt(dep - late), tt(dep + 60)], { hints: H('Opóźnienie wydłużyło podróż o ' + late + ' min.', 'Cała podróż trwała ' + dh + ' h ' + (dm + late) + ' min.', 'Odejmij ten czas od ' + tt(arr) + '.'), sol: ['Podróż: ' + dh + ' h ' + dm + ' min + ' + late + ' min', tt(arr) + ' − ' + dh + ' h ' + (dm + late) + ' min = ' + tt(dep)], code: 'time' });
+  });
+
+  // ===== DODATKOWE (kalendarz, obwody, koła, kombinatoryka, mediana) =====
+  add('time_calc', 4, (r) => { // 2019 z. 1 / 2020 z. 19 – kalendarz
+    const M = [['marca', 31], ['kwietnia', 30], ['maja', 31], ['października', 31], ['listopada', 30]]; const mi = r.int(0, 3); const d1 = r.int(10, 28), d2 = r.int(2, 15);
+    const days = M[mi][1] - d1 + d2; const nm2 = mi === 3 ? 'listopada' : M[mi + 1][0];
+    return choice(r, 'Wycieczka zaczęła się ' + d1 + ' ' + M[mi][0] + ' rano, a skończyła ' + d2 + ' ' + nm2 + ' wieczorem. Ile dni trwała (licząc pierwszy i ostatni dzień)?', days + 1, [days, days + 2, d2 + (30 - d1) + 1 === days + 1 ? days - 1 : d2 + (30 - d1) + 1], { hints: H('Ile dni ma ' + (M[mi][0] === 'marca' ? 'marzec' : M[mi][0] === 'kwietnia' ? 'kwiecień' : M[mi][0] === 'maja' ? 'maj' : 'październik') + '? ' + M[mi][1] + '.', 'Od ' + d1 + ' do ' + M[mi][1] + ' włącznie: ' + (M[mi][1] - d1 + 1) + ' dni.', 'Dodaj dni z następnego miesiąca: ' + d2 + '.'), sol: [(M[mi][1] - d1 + 1) + ' + ' + d2 + ' = ' + (days + 1) + ' dni'], code: 'time' });
+  });
+  add('perim', 4, (r) => { // 2019 z. 10 – kwadrat rozcięty na dwa prostokąty i ułożony inaczej
+    const a = r.pick([4, 6, 8, 10, 12]); const t1 = r.chance(0.5), t2 = r.chance(0.5);
+    return pf('Kwadrat o boku ' + a + ' cm rozcięto na dwa jednakowe prostokąty. Następnie ułożono je jeden za drugim (krótszymi bokami do siebie), tak że powstał jeden długi prostokąt.', [['Pole nowego prostokąta jest równe ' + (t1 ? a * a : a * a / 2) + ' cm' + sup(2) + '.', t1], ['Obwód nowego prostokąta jest równy ' + (t2 ? 5 * a : 4 * a) + ' cm.', t2]], { hints: H('Rozcinanie i przekładanie nie zmienia pola.', 'Każdy prostokąt ma wymiary ' + a + ' cm × ' + a / 2 + ' cm.', 'Nowy prostokąt: ' + 2 * a + ' cm × ' + a / 2 + ' cm.'), sol: ['Pole: ' + a * a + ' cm²', 'Obwód: 2 · (' + 2 * a + ' + ' + a / 2 + ') = ' + 5 * a + ' cm'], code: 'perim' });
+  });
+  add('pyth_special', 7, (r) => { // przekątna kwadratu, wysokość trójkąta
+    const a = r.int(3, 9); const t1 = r.chance(0.5), t2 = r.chance(0.5);
+    return pf('Dany jest kwadrat o boku ' + a + ' cm.', [['Przekątna tego kwadratu ma długość ' + (t1 ? a + '√2' : a + '√3') + ' cm.', t1], ['Przekątna jest dłuższa niż ' + (t2 ? a + 1 : 2 * a) + ' cm.', t2 ? a * Math.SQRT2 > a + 1 : false]], { hints: H('Przekątna dzieli kwadrat na dwa trójkąty prostokątne.', 'd = a√2.', '√2 ≈ 1,41.'), sol: ['d = ' + a + '√2 ≈ ' + dz(Math.round(a * Math.SQRT2 * 100) / 100) + ' cm'], code: 'pyth' });
+  });
+  add('combin', 8, (r) => { // 2020 z. 17 – zliczanie
+    const D = r.pick([[1, 2, 3, 4], [2, 3, 5, 7], [1, 3, 5, 7, 9], [0, 1, 2, 3]]); const noRep = r.chance(0.6); const n = D.length, z = D.includes(0);
+    const cnt = noRep ? (z ? (n - 1) * (n - 1) : n * (n - 1)) : (z ? (n - 1) * n : n * n);
+    return choice(r, 'Ile jest liczb dwucyfrowych, które można zapisać za pomocą cyfr ' + D.join(', ') + (noRep ? ', jeśli cyfry nie mogą się powtarzać' : ', jeśli cyfry mogą się powtarzać') + '?', cnt, [n * n, n * (n - 1), (n - 1) * (n - 1), n + n, (n - 1) * n].filter(x => x !== cnt), { hints: H('Najpierw wybierz cyfrę dziesiątek, potem cyfrę jedności.', z ? 'Zero nie może stać na początku liczby.' : 'Ile cyfr możesz postawić na pierwszym miejscu?', noRep ? 'Na drugim miejscu nie może stać ta sama cyfra.' : 'Na drugim miejscu może stać każda z cyfr.'), sol: ['Liczba możliwości = (cyfry dziesiątek) · (cyfry jedności) = ' + cnt], code: 'count' });
+  });
+  add('circle_len', 8, (r) => { // obwód koła – A–D z π
+    const d = r.pick([4, 6, 8, 10, 12, 14]);
+    return choice(r, 'Średnica koła ma ' + d + ' cm. Obwód tego koła jest równy', d + 'π cm', [(d / 2) + 'π cm', 2 * d + 'π cm', (d * d / 4) + 'π cm'], { hints: H('Obwód koła: L = 2πr = πd.', 'Promień to połowa średnicy: ' + d / 2 + ' cm.', 'πr² to pole, nie obwód.'), sol: ['L = π · ' + d + ' = ' + d + 'π cm'], code: 'circle' });
+  });
+  add('median', 8, (r) => { // mediana i średnia – P/F
+    const v = Array.from({ length: 5 }, () => r.int(2, 9)); const s0 = v.slice().sort((a, b) => a - b); const med = s0[2], mean = v.reduce((a, b) => a + b, 0) / 5;
+    const t1 = r.chance(0.5), t2 = r.chance(0.5);
+    return pf('Uczniowie podali, ile książek przeczytali w wakacje: ' + v.join(', ') + '.', [['Mediana tych danych jest równa ' + (t1 ? med : med === v[2] ? med + 1 : v[2]) + '.', t1], ['Średnia arytmetyczna tych danych jest ' + (t2 ? (mean > med ? 'większa' : mean < med ? 'mniejsza' : 'równa') : (mean > med ? 'mniejsza' : 'większa')) + (t2 && mean === med ? ' medianie.' : ' od mediany.'), t2]], { hints: H('Mediana: uporządkuj liczby i weź środkową.', 'Po uporządkowaniu: ' + s0.join(', ') + '.', 'Średnia: suma : 5 = ' + dz(mean) + '.'), sol: ['Uporządkowane: ' + s0.join(', ') + ' → mediana ' + med, 'Średnia: ' + dz(mean)], code: 'stat' });
+  });
+
+  // ---------- działy egzaminu (jak w omówieniach CKE) ----------
+  const CAT = {
+    'Liczby i działania': ['nat_div_rem', 'nat_round', 'div_rules', 'nwd', 'nww', 'fr_add_diff', 'fr_compare', 'rat_ops', 'dec_mul', 'nat_axis', 'combin'],
+    'Procenty i proporcjonalność': ['pct_of', 'pct_change', 'pct_what', 'scale', 'direct_prop', 'prop_div'],
+    'Potęgi i pierwiastki': ['pow_rules', 'pow_sci', 'root', 'root_ops'],
+    'Wyrażenia algebraiczne i równania': ['alg_write', 'alg_mul', 'formula', 'eq_word'],
+    'Statystyka i prawdopodobieństwo': ['mean', 'prob_basic', 'prob', 'data_read', 'median'],
+    'Geometria płaska': ['ang_triangle', 'quads', 'pyth', 'pyth_special', 'area_trap', 'coord', 'coord_seg', 'perim', 'circle_len'],
+    'Bryły': ['surf_box', 'solids', 'vol_box', 'pyr_surf', 'prism_vol', 'pyr_vol'],
+    'Obliczenia praktyczne': ['speed', 'time_calc', 'word_multi', 'pct_whole', 'proportion']
+  };
+  const catOf = (sk) => Object.keys(CAT).find(c => CAT[c].includes(sk)) || 'Inne';
+  // ile zadań zamkniętych z każdego działu (razem 15 – jak w arkuszu CKE)
+  const PLAN = [['Liczby i działania', 3], ['Procenty i proporcjonalność', 2], ['Potęgi i pierwiastki', 2], ['Wyrażenia algebraiczne i równania', 2], ['Statystyka i prawdopodobieństwo', 2], ['Geometria płaska', 3], ['Bryły', 1]];
+  const OPEN = ['eq_word', 'pyth', 'pyr_surf', 'speed', 'pct_whole', 'prism_vol', 'pyr_vol', 'area_trap', 'proportion', 'pct_change'];
+  // próbny egzamin: 15 zadań zamkniętych (1 pkt) + 6 otwartych (2–3 pkt) = 30 pkt; materiał do klasy ucznia
+  function examSpecs(grade, rnd) {
+    const R = rnd || Math.random; const pick = (a) => a[Math.floor(R() * a.length)];
+    const E = MP.engine, g = grade || MP.grade || 8; const old = MP.grade; MP.grade = g;
+    const avail = Object.keys(G).filter(sk => G[sk].some(x => g >= x.minG));
+    const closed = [], used = {};
+    const tryClosed = (pool) => {
+      for (let k = 0; k < 40; k++) { const sk = pick(pool); if ((used[sk] || 0) >= 1 && k < 30) continue; const spec = { kind: 'item', skill: sk, d: 2, type: 'e8', th: 'szkola', seed: Math.floor(R() * 2 ** 31), pts: 1, cat: catOf(sk) };
+        let it; try { it = E.buildItem(spec); } catch (e) { it = null; } if (!it || !it.e8 || it.type === 'input') continue; used[sk] = (used[sk] || 0) + 1; return spec; }
+      return null;
+    };
+    PLAN.forEach(([c, n]) => { const pool = avail.filter(sk => CAT[c].includes(sk)); for (let i = 0; i < n; i++) { const sp = pool.length && tryClosed(pool); if (sp) closed.push(sp); } });
+    while (closed.length < 15) { const sp = tryClosed(avail); if (!sp) break; closed.push(sp); }
+    const opens = []; const PTS = [2, 2, 2, 3, 3, 3];
+    const openPool = OPEN.filter(sk => MP.SK[sk] && ((G[sk] && G[sk].some(x => g >= x.minG)) || (MP.SK[sk].grade && MP.SK[sk].grade <= g && !MP.SK[sk].planned)));
+    for (let k = 0; k < 80 && opens.length < 6; k++) {
+      const sk = pick(openPool); if (opens.some(o => o.skill === sk) && k < 60) continue;
+      const viaE8 = G[sk] && R() < 0.6; const spec = { kind: 'item', skill: sk, d: 3, type: viaE8 ? 'e8' : 'input', th: 'szkola', seed: Math.floor(R() * 2 ** 31), pts: PTS[opens.length], cat: catOf(sk), open: true };
+      let it; try { it = E.buildItem(spec); } catch (e) { it = null; } if (!it || it.type !== 'input') continue; opens.push(spec);
+    }
+    MP.grade = old;
+    // jak na egzaminie: najpierw zadania zamknięte (przemieszane działy), potem otwarte
+    const sh = closed.map(x => [R(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    return sh.concat(opens);
+  }
+
+  // ---------- rejestr ----------
+  MP.E8 = {
+    has(skill, grade) { return !!(G[skill] && G[skill].some(g => (grade || MP.grade || 0) >= g.minG)); },
+    skills() { return Object.keys(G); },
+    count() { return Object.values(G).reduce((a, l) => a + l.length, 0); },
+    build(r, skill, d) {
+      const L = (G[skill] || []).filter(g => (MP.grade || 0) >= g.minG); if (!L.length) return null;
+      for (let k = 0; k < 6; k++) { const g = r.pick(L); let it = null; try { it = g.fn(r); } catch (e) { it = null; } if (it) { it.e8 = true; it.hints = it.hints || ['Przeczytaj uważnie treść.', 'Zapisz dane.', 'Policz krok po kroku.']; it.sol = it.sol || []; return it; } }
+      return null;
+    },
+    _gens: G, CAT, catOf, examSpecs
+  };
 })(MP);
 
 </script>
@@ -4816,6 +5257,12 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
       { q: nm + ' ' + vg(g, 'pakuje', 'pakuje') + ' ' + t(tot) + ' do woreczków, po ' + b + ' do każdego. Ile woreczków zapełni?', ans: a + ' ' + p(a, 'woreczek', 'woreczki', 'woreczków') + '.', h: 'Ile razy ' + b + ' mieści się w ' + tot + '? To dzielenie.', phys: true },
       { q: t(tot).replace(/^./, (c) => c.toUpperCase()) + ' trzeba podzielić po równo na ' + b + ' ' + p(b, 'drużynę', 'drużyny', 'drużyn') + '. Ile ' + G + ' dostanie każda drużyna?', ans: 'każda drużyna dostanie ' + ts(a) + '.', h: 'Po równo na drużyny – to dzielenie.' },
     ]; const x = S(T2); return { prompt: x.q, ans: x.ans, h: x.h, W, tot };
+  };
+  // historyjka z zainteresowań / bliskich osób do działania pisemnego (kl. 4–6); działanie zostaje pod spodem, żeby ćwiczyć ten sam rachunek
+  MP.storyOp = (r, a, b, op, sign) => {
+    const th = MP.curTheme; if ((!th || th.id === 'szkola') && !(MP.people || []).length) return null;
+    const big = op === 'mul' || op === 'div' ? a * b : Math.max(a, b); if (big > 300) return null; // „5177 piłek” brzmi absurdalnie – duże liczby zostają bez historyjki
+    if (!r.chance(0.4)) return null; const x = MP.wordAS(r, a, b, op); return x.prompt + '<br><b>' + sign + '</b>';
   };
   // krótka historyjka do „Oblicz” w kl. 1–3 (z zainteresowań; null = samo działanie). Losowanie na końcu generatora.
   MP.storyAS = (r, a, b, sub) => {
@@ -5360,7 +5807,7 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     const h = s.hist, recent = h.slice(-8);
     const okR = recent.filter(x => x.ok).length / Math.max(1, recent.length);
     // odpowiedź z wyboru (ABCD) waży połowę – można ją zgadnąć; wpisana albo zrobiona samodzielnie waży całość
-    const GUESS = ['choice', 'why'];
+    const GUESS = ['choice', 'why', 'pf', 'ab', 'tn'];
     const w = (x) => GUESS.includes(x.ty) ? 0.5 : 1;
     const indep = (minD) => h.filter(x => x.ok && x.h === 0 && x.d >= minD).reduce((a, x) => a + w(x), 0);
     const anyOk = h.some(x => x.ok);
@@ -5574,6 +6021,8 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     if (skill.why && lvl >= 2 && R() < 0.15) pool.push('why');
     let cands = pool.filter(t => t !== session.lastType);
     if (!cands.length) cands = pool;
+    // zadanie w stylu egzaminu ósmoklasisty: od poziomu 2, na trudności 2–3, mniej więcej co czwarte zadanie (kl. 4–8)
+    if (MP.E8 && d >= 2 && lvl >= 2 && (MP.grade || 0) >= 4 && MP.E8.has(skill.id) && session.lastType !== 'e8' && R() < 0.25) return 'e8';
     if (lvl <= 1 && cands.includes('choice') && R() < 0.5) return 'choice';
     if (session.mode === 'check' || session.mode === 'exam') { const strong = cands.filter(t => t !== 'choice'); if (strong.length && R() < 0.75) return strong[Math.floor(R() * strong.length)]; }
     return cands[Math.floor(R() * cands.length)];
@@ -5590,6 +6039,7 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     MP.curTheme = (MP.THEMES && MP.THEMES[spec.th]) || (MP.THEMES && MP.THEMES.szkola); MP.themeUsed = false;
     let it = null;
     if (spec.type === 'why') it = MP.items.asWhy(r, skill);
+    if (spec.type === 'e8' && MP.E8) it = MP.E8.build(r, spec.skill, spec.d);
     if (!it) {
       try { it = MP.items.build(r, skill, spec.d, spec.type); } catch (e) { it = null; }
       if (!it) { const r2 = MP.util.rng(spec.seed + 1); it = MP.items.build(r2, skill, spec.d, (skill.types[spec.d] || ['input'])[0]); }
@@ -5928,10 +6378,10 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     }
     return fixed.sort((a, b) => a.d - b.d);
   }
-  function scoreExam(items, answers) {
+  function scoreExam(items, answers, ptsList) {
     let pts = 0, max = 0; const detail = [];
     items.forEach((it, i) => {
-      const p = it.d; max += p;
+      const p = ptsList ? ptsList[i] : it.d; max += p;
       const a = answers[i];
       let res = (a === undefined || a === null || a === '') ? { ok: false, code: 'empty' } : MP.items.check(it, a);
       let got = res.ok ? p : 0;
@@ -6990,7 +7440,8 @@ var MP = window.MP;
 </script>
 <script>
 /* games.js */
-/* Minigry – nagroda po opanowaniu tematu. Etap 1: silnik „Łapanie” (dotknij spadających poprawnych odpowiedzi).
+/* Minigry – nagroda po opanowaniu tematu i gry odblokowane na mapie działów.
+   Silniki: „Łapanie” (dotknij spadających poprawnych), „Memory” (pary), „Stop na osi” (zatrzymaj wskaźnik), „Kombo” (wybierz kafelki dające wynik; też monety).
    Zasady: zawsze można pominąć, gra trwa 40 s i kończy się sama, brak kar za pomyłki, nic nie jest wysyłane poza zapis postępów. */
 (function () {
   const MP = window.MP = window.MP || {};
@@ -7023,61 +7474,189 @@ var MP = window.MP;
       item() { if (Math.random() < 0.5) return { html: pick(['√2', '√3', '√5', '√6', '√7', '√8', '√10', '√11', 'π', '2√3', '3√2', '1 + √2']), ok: true };
         const w = pick([['√4', '√4 = 2'], ['√9', '√9 = 3'], ['√16', '√16 = 4'], ['√25', '√25 = 5'], ['0,5', '0,5 = 1/2'], ['0,(3)', '0,(3) = 1/3'], ['−7', 'liczba całkowita'], ['√49', '√49 = 7'], ['3,14', '3,14 = 314/100'], ['√100', '√100 = 10']]); return { html: w[0], ok: false, why: w[1] }; } }),
   };
+  // ---------- treści gier dla działów (kl. 2, 3, 5, 6 – klasy dzieci, które teraz testują; reszta – gra klasy) ----------
+  const sh = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const uniqPairs = (gen, n) => { const out = [], seen = new Set(); let g = 0; while (out.length < n && g++ < 400) { const p = gen(); const k = p[0] + '|' + p[1]; if (seen.has(p[0]) || seen.has(p[1]) || seen.has(k)) continue; seen.add(p[0]); seen.add(p[1]); out.push(p); } return out; };
+  const dec = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const HM = (h, m) => h + ':' + String(m).padStart(2, '0');
+  const W_H = ['pierwsza', 'druga', 'trzecia', 'czwarta', 'piąta', 'szósta', 'siódma', 'ósma', 'dziewiąta', 'dziesiąta', 'jedenasta', 'dwunasta'];
+  const W_G = ['pierwszej', 'drugiej', 'trzeciej', 'czwartej', 'piątej', 'szóstej', 'siódmej', 'ósmej', 'dziewiątej', 'dziesiątej', 'jedenastej', 'dwunastej'];
+  const timeWords = (h, m) => m === 0 ? W_H[h - 1] : m === 30 ? 'wpół do ' + W_G[h % 12] : m === 15 ? 'kwadrans po ' + W_G[h - 1] : 'za kwadrans ' + W_H[h % 12];
+  const catchDef = (id, name, goal, short, item) => ({ id, engine: 'catch', name, goal, short, item });
+  const memDef = (id, name, goal, pairs) => ({ id, engine: 'memory', name, goal, short: 'znajdź pary', pairs, dur: 60 });
+  const axisDef = (id, name, goal, axis) => ({ id, engine: 'axis', name, goal, short: 'zatrzymaj na celu', axis, dur: 45 });
+  const comboDef = (id, name, goal, combo) => ({ id, engine: 'combo', name, goal, short: combo.mul ? 'iloczyn' : 'suma', combo, dur: 45 });
+  const DZ = {
+    // ===== KLASA 2 =====
+    k2_liczby: [() => DEFS[2](), () => axisDef('k2_os', 'Stop na osi', 'Zatrzymaj wskaźnik jak najbliżej podanej liczby.', { lo: 0, hi: 100, ticks: 10, target: () => { const v = rnd(5, 95); return { v, label: String(v) }; } })],
+    k2_dod: [() => comboDef('k2_kombo', 'Kombo', 'Dotykaj kafelków, które razem dają <b>wynik z góry</b>. Możesz wybrać dwa albo trzy.', { tiles: () => rnd(1, 19), target: () => rnd(12, 40) })],
+    k2_mn: [() => memDef('k2_mem_mn', 'Memory mnożenia', 'Odkrywaj po dwie karty. Para to działanie i jego wynik.', () => uniqPairs(() => { const a = rnd(2, 5), b = rnd(2, 6); return [a + ' · ' + b, String(a * b)]; }, 6))],
+    k2_tekst: [() => memDef('k2_mem_dod', 'Memory działań', 'Odkrywaj po dwie karty. Para to działanie i jego wynik.', () => uniqPairs(() => { const a = rnd(11, 60), b = rnd(3, 30), sub = Math.random() < 0.5 && a > b; return [a + (sub ? ' − ' : ' + ') + b, String(sub ? a - b : a + b)]; }, 6))],
+    k2_pien: [() => comboDef('k2_sklepik', 'Sklepik', 'Zapłać <b>dokładnie</b> tyle, ile kosztuje zabawka – dotykaj monet.', { coins: true, tiles: () => [1, 2, 5, 10, 20, 50][rnd(0, 5)] * 1, unit: 'zł', target: () => rnd(8, 60) })],
+    k2_czas: [() => memDef('k2_mem_zegar', 'Memory zegarowe', 'Para to godzina zapisana cyframi i słowami.', () => uniqPairs(() => { const h = rnd(1, 12), m = [0, 15, 30, 45][rnd(0, 3)]; return [HM(h, m), timeWords(h, m)]; }, 6))],
+    k2_miary: [() => catchDef('k2_metr', 'Dłuższe niż metr', 'Łap długości <b>większe niż 1 m</b> (1 m = 100 cm).', 'więcej niż 1 m', () => { const ok = Math.random() < 0.5; const cm = ok ? rnd(101, 300) : rnd(20, 99); const html = Math.random() < 0.4 && cm % 100 === 0 ? cm / 100 + ' m' : (cm > 100 && Math.random() < 0.5 ? Math.floor(cm / 100) + ' m ' + (cm % 100) + ' cm' : cm + ' cm'); return { html, ok, why: cm + ' cm to ' + (ok ? 'więcej' : 'mniej') + ' niż 100 cm' }; })],
+    k2_geo: [() => catchDef('k2_figury', 'Łap czworokąty', 'Łap figury, które mają <b>4 boki</b>.', 'figury z 4 bokami', () => { const F = [['■', 'kwadrat', 1], ['▬', 'prostokąt', 1], ['◆', 'romb', 1], ['▲', 'trójkąt', 0], ['●', 'koło', 0], ['⬟', 'pięciokąt', 0], ['⬢', 'sześciokąt', 0]]; const f = F[rnd(0, F.length - 1)]; return { html: '<span class="gfig">' + f[0] + '</span>', ok: !!f[2], why: f[1] + (f[2] ? '' : ' nie ma 4 boków') }; })],
+    // ===== KLASA 3 =====
+    k3_liczby: [() => axisDef('k3_os', 'Stop na osi do 1000', 'Zatrzymaj wskaźnik jak najbliżej podanej liczby.', { lo: 0, hi: 1000, ticks: 10, target: () => { const v = rnd(2, 98) * 10; return { v, label: String(v) }; } })],
+    k3_dzial: [() => memDef('k3_mem_tabl', 'Memory tabliczki', 'Para to mnożenie i jego wynik.', () => uniqPairs(() => { const a = rnd(3, 9), b = rnd(3, 9); return [a + ' · ' + b, String(a * b)]; }, 6)), () => comboDef('k3_kombo', 'Kombo do 100', 'Dotykaj kafelków, które razem dają <b>wynik z góry</b>.', { tiles: () => rnd(5, 45), target: () => rnd(40, 100) })],
+    k3_zad: [() => DEFS[3]()],
+    k3_obl: [() => comboDef('k3_sklepik', 'Sklepik', 'Zapłać <b>dokładnie</b> tyle, ile kosztuje rzecz – dotykaj monet i banknotów.', { coins: true, tiles: () => [1, 2, 5, 10, 20, 50][rnd(0, 5)], unit: 'zł', target: () => rnd(15, 95) }), () => memDef('k3_mem_zegar', 'Memory zegarowe', 'Para to godzina zapisana cyframi i słowami.', () => uniqPairs(() => { const h = rnd(1, 12), m = [0, 15, 30, 45][rnd(0, 3)]; return [HM(h, m), timeWords(h, m)]; }, 6))],
+    k3_geo: [() => memDef('k3_mem_obw', 'Memory obwodów', 'Para to prostokąt i jego obwód.', () => uniqPairs(() => { const a = rnd(2, 9), b = rnd(2, 9); return [a + ' cm × ' + b + ' cm', 2 * (a + b) + ' cm']; }, 6))],
+    // ===== KLASA 5 =====
+    nat5: [() => comboDef('k5_kombo', 'Kombo iloczynów', 'Dotknij <b>dwóch kafelków</b>, których iloczyn daje wynik z góry.', { mul: true, tiles: () => rnd(2, 12), target: null })],
+    podz5: [() => DEFS[5](), () => DEFS[4]()],
+    uz5: [() => memDef('k5_mem_ulamki', 'Memory ułamków', 'Para to dwa <b>równe</b> ułamki.', () => uniqPairs(() => { let b, a; do { b = rnd(2, 6); a = rnd(1, b - 1); } while (gcd(a, b) !== 1); const k = rnd(2, 4); return [fr(a, b), fr(a * k, b * k)]; }, 6)), () => axisDef('k5_os_ul', 'Stop na ułamku', 'Zatrzymaj wskaźnik na podanym ułamku.', { lo: 0, hi: 1, ticks: 4, target: () => { let b, a; do { b = [2, 3, 4, 5, 8, 10][rnd(0, 5)]; a = rnd(1, b - 1); } while (gcd(a, b) !== 1); return { v: a / b, label: fr(a, b) }; } })],
+    fig5: [() => catchDef('k5_katy', 'Łap kąty ostre', 'Łap kąty <b>ostre</b> – mniejsze niż 90°.', 'kąty ostre', () => { const ok = Math.random() < 0.5; const v = ok ? rnd(5, 89) : [90, rnd(91, 179), 180][rnd(0, 2)]; return { html: v + '°', ok, why: v + '° to kąt ' + (v === 90 ? 'prosty' : v === 180 ? 'półpełny' : 'rozwarty') }; })],
+    ud5: [() => axisDef('k5_os_dz', 'Stop na 0,75', 'Zatrzymaj wskaźnik na podanym ułamku dziesiętnym.', { lo: 0, hi: 2, ticks: 10, target: () => { const v = rnd(1, 19) / 10 + (Math.random() < 0.3 ? 0.05 : 0); return { v, label: dec(v) }; } }), () => memDef('k5_mem_dz', 'Memory dziesiętne', 'Para to ułamek zwykły i ten sam ułamek dziesiętny.', () => uniqPairs(() => { const P = [[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 10], [3, 10], [7, 10], [1, 20], [1, 25]]; const p = P[rnd(0, P.length - 1)]; return [fr(p[0], p[1]), dec(p[0] / p[1])]; }, 6))],
+    pole5: [() => memDef('k5_mem_pole', 'Memory pól', 'Para to prostokąt i jego pole.', () => uniqPairs(() => { const a = rnd(2, 12), b = rnd(2, 9); return [a + ' × ' + b, a * b + ' cm²']; }, 6))],
+    calk5: [() => axisDef('k5_os_calk', 'Teleport na osi', 'Zatrzymaj wskaźnik na podanej liczbie całkowitej.', { lo: -10, hi: 10, ticks: 20, target: () => { const v = rnd(-9, 9); return { v, label: String(v).replace('-', '−') }; } })],
+    obj5: [() => memDef('k5_mem_obj', 'Memory objętości', 'Para to sześcian i jego objętość.', () => uniqPairs(() => { const a = rnd(1, 10); return ['sześcian o krawędzi ' + a + ' cm', a * a * a + ' cm³']; }, 6))],
+    // ===== KLASA 6 =====
+    nat: [() => comboDef('k6_kombo', 'Kombo', 'Dotykaj kafelków, które razem dają <b>wynik z góry</b>.', { tiles: () => rnd(12, 99), target: () => rnd(80, 250) })],
+    podz: [() => DEFS[4](), () => DEFS[5]()],
+    uz: [() => memDef('k6_mem_ulamki', 'Memory ułamków', 'Para to dwa <b>równe</b> ułamki.', () => uniqPairs(() => { let b, a; do { b = rnd(2, 9); a = rnd(1, b - 1); } while (gcd(a, b) !== 1); const k = rnd(2, 5); return [fr(a, b), fr(a * k, b * k)]; }, 6))],
+    duz: [() => memDef('k6_mem_dz_ul', 'Memory działań na ułamkach', 'Para to działanie i jego wynik.', () => uniqPairs(() => { const d = [2, 3, 4, 5, 6][rnd(0, 4)], a = rnd(1, d - 1), b = rnd(1, d - 1), mul = Math.random() < 0.4; if (mul) { const n = a * b, dd = d * d, g = gcd(n, dd); return [fr(a, d) + ' · ' + fr(b, d), fr(n / g, dd / g)]; } const n = a + b, g = gcd(n, d); return [fr(a, d) + ' + ' + fr(b, d), n / g >= d / g && n % d === 0 ? String(n / d) : fr(n / g, d / g)]; }, 6)), () => DEFS[6]()],
+    ud: [() => axisDef('k6_os_dz', 'Stop na osi', 'Zatrzymaj wskaźnik na podanym ułamku dziesiętnym.', { lo: 0, hi: 1, ticks: 10, target: () => { const v = rnd(1, 99) / 100; return { v, label: dec(v) }; } })],
+    dud: [() => memDef('k6_mem_dz', 'Memory dziesiętne', 'Para to działanie i jego wynik.', () => uniqPairs(() => { const a = rnd(1, 9) / 10 + rnd(0, 5), b = rnd(1, 9) / 10; const t = rnd(0, 2); return t === 0 ? [dec(a) + ' + ' + dec(b), dec(a + b)] : t === 1 ? [dec(a) + ' · 10', dec(a * 10)] : [dec(b) + ' · 2', dec(b * 2)]; }, 6))],
+    calk: [() => axisDef('k6_os_calk', 'Teleport na osi', 'Zatrzymaj wskaźnik na podanej liczbie.', { lo: -20, hi: 20, ticks: 8, target: () => { const v = rnd(-19, 19); return { v, label: String(v).replace('-', '−') }; } }), () => catchDef('k6_ujemne', 'Łap ujemne wyniki', 'Łap działania, których wynik jest <b>ujemny</b>.', 'wynik ujemny', () => { const a = rnd(-9, 9), b = rnd(1, 12), sub = Math.random() < 0.6; const v = sub ? a - b : a + b; const A = a < 0 ? '(−' + -a + ')' : String(a); return { html: A + (sub ? ' − ' : ' + ') + b, ok: v < 0, why: 'wynik to ' + String(v).replace('-', '−') }; })],
+    alg: [() => memDef('k6_mem_alg', 'Memory wyrażeń', 'Para to wyrażenie dla podanego x i jego wartość.', () => { const x = rnd(2, 5); return uniqPairs(() => { const a = rnd(2, 6), b = rnd(1, 9), t = rnd(0, 2); return t === 0 ? [a + 'x + ' + b, String(a * x + b)] : t === 1 ? [a + 'x − ' + b, String(a * x - b)] : ['x · ' + a + ' · 2', String(2 * a * x)]; }, 6).map(p => [p[0] + ' <small>(x = ' + x + ')</small>', p[1]]); })],
+    proc: [() => memDef('k6_mem_proc', 'Memory procentów', 'Para to procent i ten sam ułamek.', () => uniqPairs(() => { const P = [[50, '1/2'], [25, '1/4'], [75, '3/4'], [20, '1/5'], [10, '1/10'], [40, '2/5'], [60, '3/5'], [5, '1/20'], [30, '3/10'], [80, '4/5'], [1, '1/100'], [100, '1']]; const p = P[rnd(0, P.length - 1)]; return [p[0] + '%', p[1].includes('/') ? fr(...p[1].split('/')) : p[1]]; }, 6))],
+    kat: [() => catchDef('k6_katy', 'Łap kąty rozwarte', 'Łap kąty <b>rozwarte</b> – większe niż 90°, ale mniejsze niż 180°.', 'kąty rozwarte', () => { const ok = Math.random() < 0.5; const v = ok ? rnd(91, 179) : [rnd(5, 89), 90, 180][rnd(0, 2)]; return { html: v + '°', ok, why: v + '° to kąt ' + (v === 90 ? 'prosty' : v === 180 ? 'półpełny' : 'ostry') }; })],
+    wiel: [() => catchDef('k6_trojk', 'Łap trójkąty', 'Łap trójki boków, z których <b>da się</b> zbudować trójkąt.', 'da się zbudować trójkąt', () => { let a = rnd(2, 9), b = rnd(2, 9), c = rnd(2, 15); const ok = a + b > c && a + c > b && b + c > a; return { html: a + ', ' + b + ', ' + c, ok, why: ok ? '' : 'najdłuższy bok jest za długi' }; })],
+    pole: [() => memDef('k6_mem_pole', 'Memory pól', 'Para to figura i jej pole.', () => uniqPairs(() => { const t = rnd(0, 2), a = rnd(2, 12), h = rnd(2, 10); return t === 0 ? ['prostokąt ' + a + ' × ' + h, a * h + ' cm²'] : t === 1 ? ['trójkąt: a = ' + 2 * a + ', h = ' + h, a * h + ' cm²'] : ['równoległobok: a = ' + a + ', h = ' + h, a * h + ' cm²']; }, 6))],
+    bryl: [() => memDef('k6_mem_bryly', 'Memory brył', 'Para to bryła i liczba jej wierzchołków.', () => sh([['sześcian', '8 wierzchołków'], ['ostrosłup trójkątny', '4 wierzchołki'], ['graniastosłup trójkątny', '6 wierzchołków'], ['ostrosłup czworokątny', '5 wierzchołków'], ['graniastosłup sześciokątny', '12 wierzchołków'], ['ostrosłup sześciokątny', '7 wierzchołków']]))],
+    miary: [() => memDef('k6_mem_jedn', 'Memory jednostek', 'Para to dwie takie same wielkości.', () => uniqPairs(() => { const P = [() => { const k = rnd(2, 9); return [k + ' km', k * 1000 + ' m']; }, () => { const k = rnd(2, 9); return [k + ' m', k * 100 + ' cm']; }, () => { const k = rnd(2, 9); return [k + ' kg', k * 1000 + ' g']; }, () => { const k = rnd(2, 5); return [k + ' h', k * 60 + ' min']; }, () => { const k = rnd(2, 9); return [k + ' l', k * 1000 + ' ml']; }]; return P[rnd(0, P.length - 1)](); }, 6))],
+    pred: [() => memDef('k6_mem_pred', 'Memory podróży', 'Para to jazda i przejechana droga.', () => uniqPairs(() => { const v = [40, 50, 60, 80, 90, 100][rnd(0, 5)], t = rnd(2, 4); return [v + ' km/h przez ' + t + ' h', v * t + ' km']; }, 6))],
+    stat: [() => memDef('k6_mem_sr', 'Memory średnich', 'Para to liczby i ich średnia.', () => uniqPairs(() => { const m = rnd(3, 12), d = rnd(1, 3); return [(m - d) + ', ' + m + ', ' + (m + d), 'średnia ' + m]; }, 6))],
+    tekst: [() => comboDef('k6_kombo2', 'Kombo', 'Dotykaj kafelków, które razem dają <b>wynik z góry</b>.', { tiles: () => rnd(5, 60), target: () => rnd(40, 150) })],
+  };
+  // ---------- silniki ----------
+  // wspólna „rama” gry: wstęp, pasek czasu, wynik, pomijanie; eng = { start(area, api), stop() }
+  function shell(el, def, opt, eng) {
+    opt = opt || {}; const dur = def.dur || MP.games.DURATION; const best = opt.best || 0;
+    let started = false, score = 0, t = 0, last = 0, raf = 0, running = false, ended = false;
+    const how = def.engine === 'memory' ? 'Odkryj wszystkie pary albo graj, aż skończy się czas (' + dur + ' s).' : def.engine === 'axis' ? 'Wskaźnik jeździ po osi – naciśnij STOP, gdy jest przy celu. Im bliżej, tym więcej punktów. Gra trwa ' + dur + ' s.' : def.engine === 'combo' ? 'Za każdy trafiony wynik dostajesz punkt. Pomyłki nic nie odbierają. Gra trwa ' + dur + ' s.' : 'Dotykaj tylko tego, co pasuje. Pomyłki nie odbierają punktów. Gra trwa ' + dur + ' sekund.';
+    el.innerHTML = '<div class="game g-' + (def.engine || 'catch') + '" role="region" aria-label="Minigra: ' + def.name + '"><div class="ghead"><b>' + def.name + '</b><button class="btn sm ghost" data-g="skip">Pomiń grę</button></div>' +
+      '<div class="gintro"><p class="ggoal">' + def.goal + '</p><p class="small muted">' + how + '</p><div class="bar2"><button class="btn pri" data-g="go">Start!</button><button class="btn ghost" data-g="skip">Nie teraz</button></div></div>' +
+      '<div class="gplay" hidden><div class="gbar"><span class="gsc" aria-live="polite">0</span><span class="gtgt">' + def.short + '</span><span class="gtime"><i></i></span></div><div class="garea"></div><p class="gwhy" aria-live="polite"></p></div>' +
+      '<div class="gend" hidden></div></div>';
+    const root = el.querySelector('.game'), area = el.querySelector('.garea'), sc = el.querySelector('.gsc'), tm = el.querySelector('.gtime i'), why = el.querySelector('.gwhy');
+    const api = { add(n) { score += n; sc.textContent = score; }, why(tx) { why.innerHTML = tx || ''; }, finish() { end(false); }, get running() { return running; } };
+    const end = (skipped) => {
+      if (ended) return; ended = true; running = false; cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', vis); eng.stop && eng.stop();
+      if (skipped) { opt.onEnd && opt.onEnd({ score, skipped: true, gid: def.id }); return; }
+      el.querySelector('.gplay').hidden = true; const ge = el.querySelector('.gend'); ge.hidden = false;
+      const rec = score > best && best > 0; const lbl = def.engine === 'memory' ? 'Pary' : def.engine === 'catch' || !def.engine ? 'Złapane' : 'Punkty';
+      ge.innerHTML = '<p class="gbig">' + (score >= 10 ? '🎉' : score >= 5 ? '👏' : '🙂') + ' ' + lbl + ': <b>' + score + '</b></p>' + (rec ? '<p><b>Nowy rekord!</b> Poprzednio: ' + best + '.</p>' : best ? '<p class="small muted">Twój rekord: ' + Math.max(best, score) + '</p>' : '') + '<div class="bar2"><button class="btn pri" data-g="done">Wracam do nauki →</button></div>';
+      ge.querySelector('[data-g=done]').focus();
+    };
+    const vis = () => { if (document.hidden) { running = false; cancelAnimationFrame(raf); } else if (!ended && started) { running = true; last = performance.now(); raf = requestAnimationFrame(loop); } };
+    function loop(ts) {
+      if (!running) return; const dt = Math.min(0.1, (ts - last) / 1000); last = ts; t += dt;
+      eng.tick && eng.tick(dt);
+      tm.style.width = Math.max(0, 100 - t / dur * 100) + '%';
+      if (t >= dur) return end(false);
+      if (!ended) raf = requestAnimationFrame(loop);
+    }
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-g]'); if (!b) return;
+      if (b.dataset.g === 'skip') return end(!started);
+      if (b.dataset.g === 'done') return opt.onEnd && opt.onEnd({ score, skipped: false, gid: def.id });
+      if (b.dataset.g === 'go') { started = true; el.querySelector('.gintro').hidden = true; el.querySelector('.gplay').hidden = false; el.querySelectorAll('.ghead [data-g=skip]').forEach(x => x.textContent = 'Zakończ'); eng.start(area, api); running = true; last = performance.now(); document.addEventListener('visibilitychange', vis); raf = requestAnimationFrame(loop); }
+    });
+    return { end, state: () => ({ score, t, running, ended }), _tick: (sec) => { t += sec; } };
+  }
+  // ŁAPANIE
+  function engCatch(def, grade) {
+    const fall = grade <= 3 ? 6.5 : grade <= 6 ? 5.2 : 4.6, every = grade <= 3 ? 1.15 : 0.95; let spawnT = 0.3, area, api; const items = [];
+    const tap = (o) => { if (o.hit || !api.running) return; o.hit = true;
+      if (o.it.ok) { api.add(1); o.el.classList.add('gok'); o.el.innerHTML += ' <small>+1</small>'; api.why(''); }
+      else { o.el.classList.add('gno'); api.why('Nie ta' + (o.it.why ? ': ' + o.it.why.replace(/<[^>]+>/g, '') : '') + '. Szukamy: ' + def.short.replace(/<[^>]+>/g, '') + '.'); }
+      setTimeout(() => o.el.remove(), 380); };
+    return {
+      start(a, p) { area = a; api = p; },
+      tick(dt) { const H = area.clientHeight || 360; spawnT -= dt;
+        if (spawnT <= 0) { const it = def.item(); const b = document.createElement('button'); b.type = 'button'; b.className = 'gitem'; b.innerHTML = it.html; const W = area.clientWidth || 320; b.style.left = (8 + Math.random() * Math.max(10, W - 110)) + 'px'; const o = { el: b, it, y: -60, hit: false }; items.push(o); area.appendChild(b); b.addEventListener('pointerdown', (e) => { e.preventDefault(); tap(o); }); b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(o); } }); spawnT = every * (0.8 + Math.random() * 0.4); }
+        for (let i = items.length - 1; i >= 0; i--) { const o = items[i]; if (o.hit) { items.splice(i, 1); continue; } o.y += (H + 60) / fall * dt; o.el.style.transform = 'translateY(' + o.y + 'px)'; if (o.y > H) { o.el.remove(); items.splice(i, 1); } } },
+      stop() { }
+    };
+  }
+  // MEMORY: 6 par, odkrywamy po dwie karty
+  function engMemory(def) {
+    let api, area, open = [], lock = false, found = 0, cards = [];
+    return {
+      start(a, p) { area = a; api = p; const pairs = def.pairs().slice(0, 6);
+        cards = sh(pairs.flatMap((pr, k) => [{ k, html: pr[0] }, { k, html: pr[1] }]));
+        area.innerHTML = '<div class="gmem">' + cards.map((c, i) => '<button type="button" class="mcard" data-i="' + i + '" data-k="' + c.k + '" aria-label="Karta ' + (i + 1) + '"><span class="mb">?</span><span class="mf">' + c.html + '</span></button>').join('') + '</div>';
+        area.querySelectorAll('.mcard').forEach(b => b.addEventListener('click', () => {
+          if (lock || !api.running || b.classList.contains('up') || b.classList.contains('done')) return;
+          b.classList.add('up'); open.push(b);
+          if (open.length === 2) { const [x, y] = open; open = [];
+            if (x.dataset.k === y.dataset.k) { x.classList.add('done'); y.classList.add('done'); api.add(1); found++; api.why('Para! 👍'); if (found === pairs.length) setTimeout(() => api.finish(), 500); }
+            else { lock = true; api.why('To nie para – zapamiętaj, gdzie były.'); setTimeout(() => { x.classList.remove('up'); y.classList.remove('up'); lock = false; }, 800); } }
+        })); },
+      stop() { }
+    };
+  }
+  // STOP NA OSI: wskaźnik jeździ; STOP – punkty za bliskość (3/2/1/0), 6 rund
+  function engAxis(def, grade) {
+    let api, area, pos = 0, dir = 1, target = null, round = 0, wait = 0; const A = def.axis; const speed = grade <= 3 ? 0.28 : 0.38; // długości osi na sekundę
+    const X = (v) => 6 + (v - A.lo) / (A.hi - A.lo) * 88; // % szerokości
+    const next = () => { round++; if (round > 6) return api.finish(); target = A.target(); pos = Math.random() < 0.5 ? 0 : 1; dir = pos ? -1 : 1;
+      area.querySelector('.atgt').innerHTML = 'Zatrzymaj na: <b>' + target.label + '</b> <span class="small muted">(' + round + '/6)</span>'; area.querySelector('.aflag').style.display = 'none'; area.querySelector('[data-stop]').disabled = false; };
+    return {
+      start(a, p) { area = a; api = p;
+        const ticks = Array.from({ length: A.ticks + 1 }, (_, i) => A.lo + (A.hi - A.lo) * i / A.ticks);
+        const lab = (v) => { const r = Math.round(v * 100) / 100; return String(r).replace('.', ',').replace('-', '−'); };
+        area.innerHTML = '<div class="gaxis"><p class="atgt"></p><div class="aline">' + ticks.map((v, i) => '<i class="tk" style="left:' + X(v) + '%"></i>' + ((i === 0 || i === A.ticks || (A.ticks <= 10 && A.ticks % 2 === 0 && i === A.ticks / 2)) ? '<span class="tl" style="left:' + X(v) + '%">' + lab(v) + '</span>' : '')).join('') + '<b class="amark"></b><b class="aflag"></b></div><button type="button" class="btn pri astop" data-stop>STOP</button></div>';
+        area.querySelector('[data-stop]').addEventListener('click', () => {
+          if (!api.running || !target || wait > 0) return; const v = A.lo + pos * (A.hi - A.lo); const err = Math.abs(v - target.v) / (A.hi - A.lo);
+          const pts = err <= 0.02 ? 3 : err <= 0.05 ? 2 : err <= 0.1 ? 1 : 0; api.add(pts);
+          const fl = area.querySelector('.aflag'); fl.style.display = 'block'; fl.style.left = X(target.v) + '%';
+          api.why(pts === 3 ? 'Idealnie! +3' : pts === 2 ? 'Bardzo blisko! +2' : pts === 1 ? 'Blisko, +1' : 'Za daleko – zielona flaga pokazuje cel.'); area.querySelector('[data-stop]').disabled = true; wait = 1.1;
+        });
+        next(); },
+      tick(dt) { if (wait > 0) { wait -= dt; if (wait <= 0) next(); return; } pos += dir * speed * dt; if (pos >= 1) { pos = 1; dir = -1; } if (pos <= 0) { pos = 0; dir = 1; } const m = area.querySelector('.amark'); if (m) m.style.left = (6 + pos * 88) + '%'; },
+      stop() { }
+    };
+  }
+  // KOMBO: 9 kafelków; suma (2–3 kafelki) albo iloczyn (2 kafelki) = cel; plansza zawsze ma rozwiązanie
+  function engCombo(def) {
+    const C = def.combo; let api, area, tiles = [], sel = [], target = 0;
+    const lab = (v) => C.coins ? '<span class="coin c' + v + '">' + v + ' ' + C.unit + '</span>' : String(v);
+    const newRound = () => {
+      let plant; let g = 0;
+      do { if (C.mul) { const a = rnd(2, 12), b = rnd(2, 12); target = a * b; plant = [a, b]; } else { const k = Math.random() < 0.5 ? 2 : 3; plant = Array.from({ length: k }, C.tiles); target = plant.reduce((x, y) => x + y, 0); } } while (++g < 50 && (C.coins ? target > 95 : false));
+      const vals = plant.concat(Array.from({ length: 9 - plant.length }, C.tiles)); tiles = sh(vals); sel = [];
+      area.querySelector('.ctgt').innerHTML = (C.coins ? 'Cena: <b>' + target + ' ' + C.unit + '</b>' : C.mul ? 'Iloczyn: <b>' + target + '</b>' : 'Wynik: <b>' + target + '</b>');
+      area.querySelector('.cgrid').innerHTML = tiles.map((v, i) => '<button type="button" class="ctile" data-i="' + i + '" data-v="' + v + '">' + lab(v) + '</button>').join('');
+      area.querySelector('.csum').textContent = '';
+    };
+    return {
+      start(a, p) { area = a; api = p; area.innerHTML = '<div class="gcombo"><p class="ctgt"></p><div class="cgrid"></div><p class="csum small muted"></p></div>';
+        area.querySelector('.cgrid').addEventListener('click', (e) => {
+          const b = e.target.closest('.ctile'); if (!b || !api.running) return; const i = +b.dataset.i;
+          if (sel.includes(i)) { sel = sel.filter(x => x !== i); b.classList.remove('sel'); } else { sel.push(i); b.classList.add('sel'); }
+          const vals = sel.map(j => tiles[j]); const v = C.mul ? vals.reduce((x, y) => x * y, 1) : vals.reduce((x, y) => x + y, 0);
+          area.querySelector('.csum').textContent = sel.length ? (C.mul ? vals.join(' · ') : vals.join(' + ')) + ' = ' + v + (C.coins ? ' ' + C.unit : '') : '';
+          if (sel.length && v === target && (!C.mul || sel.length === 2)) { api.add(1); api.why('Brawo! +1'); setTimeout(newRound, 350); }
+          else if ((C.mul && sel.length >= 2) || (!C.mul && (v > target || sel.length >= 4))) { api.why(C.mul ? 'To nie ten iloczyn – spróbuj innej pary.' : v > target ? 'Za dużo – zacznij od nowa.' : 'Spróbuj mniejszej liczby kafelków.'); sel = []; setTimeout(() => area.querySelectorAll('.ctile.sel').forEach(x => x.classList.remove('sel')), 250); }
+        });
+        newRound(); },
+      stop() { }
+    };
+  }
   MP.games = {
-    pick(grade) { const f = DEFS[grade] || DEFS[6]; return f(); },
     DURATION: 40,
-    // wyświetla grę w kontenerze el; onEnd({score, skipped, gid})
+    // gra dla działu (gdy jest), inaczej gra klasy; i – która z gier działu (losowo)
+    pick(grade, dzId) { const L = dzId && DZ[dzId]; if (L && L.length) return L[Math.floor(Math.random() * L.length)](); const f = DEFS[grade] || DEFS[6]; return f(); },
+    forDz(dzId) { return (DZ[dzId] || []).length; },
+    _dz: DZ,
     mount(el, def, opt) {
-      opt = opt || {}; const grade = opt.grade || 6;
-      const fall = grade <= 3 ? 6.5 : grade <= 6 ? 5.2 : 4.6; // sekundy na przelot
-      const every = grade <= 3 ? 1.15 : 0.95;
-      const best = opt.best || 0;
-      let started = false, score = 0, miss = 0, t = 0, spawnT = 0.3, last = 0, raf = 0, running = false, ended = false;
-      const items = [];
-      el.innerHTML = '<div class="game" role="region" aria-label="Minigra: ' + def.name + '"><div class="ghead"><b>' + def.name + '</b><button class="btn sm ghost" data-g="skip">Pomiń grę</button></div>' +
-        '<div class="gintro"><p class="ggoal">' + def.goal + '</p><p class="small muted">Dotykaj tylko tego, co pasuje. Pomyłki nie odbierają punktów. Gra trwa ' + MP.games.DURATION + ' sekund.</p><div class="bar2"><button class="btn pri" data-g="go">Start!</button><button class="btn ghost" data-g="skip">Nie teraz</button></div></div>' +
-        '<div class="gplay" hidden><div class="gbar"><span class="gsc" aria-live="polite">0</span><span class="gtgt">' + def.short + '</span><span class="gtime"><i></i></span></div><div class="garea"></div><p class="gwhy" aria-live="polite"></p></div>' +
-        '<div class="gend" hidden></div></div>';
-      const root = el.querySelector('.game'), area = el.querySelector('.garea'), sc = el.querySelector('.gsc'), tm = el.querySelector('.gtime i'), why = el.querySelector('.gwhy');
-      const end = (skipped) => {
-        if (ended) return; ended = true; running = false; cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', vis);
-        if (skipped) { opt.onEnd && opt.onEnd({ score, skipped: true, gid: def.id }); return; }
-        el.querySelector('.gplay').hidden = true; const ge = el.querySelector('.gend'); ge.hidden = false;
-        const rec = score > best && best > 0;
-        ge.innerHTML = '<p class="gbig">' + (score >= 10 ? '🎉' : score >= 5 ? '👏' : '🙂') + ' Złapane: <b>' + score + '</b></p>' + (rec ? '<p><b>Nowy rekord!</b> Poprzednio: ' + best + '.</p>' : best ? '<p class="small muted">Twój rekord: ' + Math.max(best, score) + '</p>' : '') + '<div class="bar2"><button class="btn pri" data-g="done">Wracam do nauki →</button></div>';
-        ge.querySelector('[data-g=done]').focus();
-      };
-      const vis = () => { if (document.hidden) { running = false; cancelAnimationFrame(raf); } else if (!ended && !el.querySelector('.gplay').hidden) { running = true; last = performance.now(); raf = requestAnimationFrame(loop); } };
-      function spawn() {
-        const it = def.item(); const b = document.createElement('button'); b.type = 'button'; b.className = 'gitem'; b.innerHTML = it.html;
-        const W = area.clientWidth || 320; const x = 8 + Math.random() * Math.max(10, W - 110);
-        b.style.left = x + 'px'; const o = { el: b, it, y: -60, hit: false }; items.push(o); area.appendChild(b);
-        b.addEventListener('pointerdown', (e) => { e.preventDefault(); tap(o); });
-        b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(o); } });
-      }
-      function tap(o) {
-        if (o.hit || ended) return; o.hit = true;
-        if (o.it.ok) { score++; sc.textContent = score; o.el.classList.add('gok'); o.el.innerHTML += ' <small>+1</small>'; why.textContent = ''; }
-        else { miss++; o.el.classList.add('gno'); why.textContent = 'Nie ta' + (o.it.why ? ': ' + o.it.why.replace(/<[^>]+>/g, '') : '') + '. Szukamy: ' + def.short.replace(/<[^>]+>/g, '') + '.'; }
-        setTimeout(() => { o.el.remove(); }, 380);
-      }
-      function loop(ts) {
-        if (!running) return; const dt = Math.min(0.1, (ts - last) / 1000); last = ts; t += dt;
-        const H = area.clientHeight || 360;
-        spawnT -= dt; if (spawnT <= 0) { spawn(); spawnT = every * (0.8 + Math.random() * 0.4); }
-        for (let i = items.length - 1; i >= 0; i--) { const o = items[i]; if (o.hit) { items.splice(i, 1); continue; } o.y += (H + 60) / fall * dt; o.el.style.transform = 'translateY(' + o.y + 'px)'; if (o.y > H) { o.el.remove(); items.splice(i, 1); } }
-        tm.style.width = Math.max(0, 100 - t / MP.games.DURATION * 100) + '%';
-        if (t >= MP.games.DURATION) return end(false);
-        raf = requestAnimationFrame(loop);
-      }
-      root.addEventListener('click', (e) => {
-        const b = e.target.closest('[data-g]'); if (!b) return;
-        if (b.dataset.g === 'skip') return end(!started);
-        if (b.dataset.g === 'done') return opt.onEnd && opt.onEnd({ score, skipped: false, gid: def.id });
-        if (b.dataset.g === 'go') { started = true; el.querySelector('.gintro').hidden = true; el.querySelector('.gplay').hidden = false; el.querySelectorAll('.ghead [data-g=skip]').forEach(x => x.textContent = 'Zakończ'); running = true; last = performance.now(); document.addEventListener('visibilitychange', vis); raf = requestAnimationFrame(loop); }
-      });
-      // test/podgląd: przyspieszenie czasu
-      return { end, state: () => ({ score, miss, t, running, ended, items: items.length }), _tick: (sec) => { t += sec; } };
+      opt = opt || {}; const g = opt.grade || 6; const e = def.engine || 'catch';
+      const eng = e === 'memory' ? engMemory(def) : e === 'axis' ? engAxis(def, g) : e === 'combo' ? engCombo(def) : engCatch(def, g);
+      return shell(el, def, opt, eng);
     }
   };
 })();
@@ -7328,9 +7907,9 @@ var MP = window.MP;
         cells.push('<button class="cell l' + sl + (s && (s.needsReview || E.isDue(s, t)) ? ' rv' : '') + (ks.k === 'locked' ? ' lk' : ks.k === 'stuck' ? ' st' : '') + '" data-topic="' + tp.id + '" data-tip="' + esc(tip + '\n' + SIMPLE[sl] + (ks.k === 'locked' ? '\n🔒 najpierw: ' + skName(ks.root) : ks.k === 'stuck' ? '\nćwiczymy to inaczej' : '') + (s && (s.needsReview || E.isDue(s, t)) ? ' · czeka na powtórkę' : '')) + '" aria-label="' + esc(dz.name + ', ' + skName(id) + ', ' + SIMPLE[sl]) + '"></button>');
       }));
       const dt = E.dzialTest(S, dz);
-      h += '<div class="drow"><button type="button" class="dn" data-dzial="' + dz.id + '" aria-label="Otwórz dział: ' + esc(dz.name) + ' (opanowane ' + dOk + ' z ' + dAll + ')"><span class="dnw"><span class="dnt">' + esc(dz.name) + '</span>' + (dt.passed ? '<span class="dzbadge ok">✓ zaliczony</span>' : dt.ready ? '<span class="dzbadge rd">gotowy do testu</span>' : '') + '</span><span class="arr" aria-hidden="true">›</span><small>' + dOk + '/' + dAll + '</small></button><div class="sq">' + cells.join('') + '</div></div>';
+      h += '<div class="drow"><button type="button" class="dn" data-dzial="' + dz.id + '" aria-label="Otwórz dział: ' + esc(dz.name) + ' (opanowane ' + dOk + ' z ' + dAll + ')"><span class="dnw"><span class="dnt">' + esc(dz.name) + '</span>' + (dt.passed ? '<span class="dzbadge ok">✓ zaliczony</span>' : dt.ready ? '<span class="dzbadge rd">gotowy do testu</span>' : '') + '</span><span class="arr" aria-hidden="true">›</span><small>' + dOk + '/' + dAll + '</small></button><div class="sq">' + cells.join('') + dzGameBtn(dz, dt) + '</div></div>';
     });
-    h += '</div><div class="legend"><span><i style="background:var(--l0)"></i>nowe</span><span><i style="background:var(--l3)"></i>ćwiczę</span><span><i style="background:var(--l5)"></i>opanowane</span><span><i style="outline:2px solid var(--coral)"></i>czeka na powtórkę</span><span><i class="lkl"></i>zablokowane – najpierw podstawy</span></div></section>';
+    h += '</div><div class="legend"><span><i style="background:var(--l0)"></i>nowe</span><span><i style="background:var(--l3)"></i>ćwiczę</span><span><i style="background:var(--l5)"></i>opanowane</span><span><i style="outline:2px solid var(--coral)"></i>czeka na powtórkę</span><span><i class="lkl"></i>zablokowane – najpierw podstawy</span></div>' + dzGamesCount() + '</section>';
     // tydzień jak w kalendarzu: od poniedziałku do niedzieli
     const DN = ['pn', 'wt', 'śr', 'cz', 'pt', 'sb', 'nd'], dow = (new Date(t).getDay() + 6) % 7;
     const cw = DN.map((nm, i) => { const tt = t + (i - dow) * E.DAY, k = E.dayKey(tt); return { nm, k, n: (S.days[k] || {}).n || 0, today: i === dow, fut: i > dow }; });
@@ -7338,7 +7917,7 @@ var MP = window.MP;
     h += '<section class="grid3" style="margin-top:16px">';
     h += '<div class="card stat"><b>' + todayN + '</b><span>' + U.pl(todayN, 'zadanie', 'zadania', 'zadań') + ' dzisiaj</span><span class="small">' + (todayUp ? 'dziś opanowane: ' + todayUp + ' 🎉' : todayN ? 'każde zadanie się liczy' : 'zaczniemy?') + '</span></div>';
     h += '<div class="card stat"><b>' + masteredN + '</b><span>' + U.pl(masteredN, 'umiejętność opanowana', 'umiejętności opanowane', 'umiejętności opanowanych') + '</span><span class="small">' + (prog ? 'w trakcie: ' + prog : '') + (due.length ? (prog ? ' · ' : '') + 'do powtórki: ' + due.length : '') + '</span></div>';
-    h += '<div class="card stat"><b>' + st.current + ' ' + U.pl(st.current, 'dzień', 'dni', 'dni') + '</b><span>seria nauki' + (st.best > st.current ? ' (najdłuższa: ' + st.best + ')' : '') + '</span><div class="week2" aria-label="ten tydzień">' + cw.map(d => '<i class="' + (d.n ? 'on ' : '') + (d.today ? 'today ' : '') + (d.fut ? 'fut' : '') + '" title="' + (d.today ? 'dziś' : d.k) + ': ' + d.n + ' ' + U.pl(d.n, 'zadanie', 'zadania', 'zadań') + '">' + d.nm + '</i>').join('') + '</div><span class="small muted">Cel: 3 dni nauki w tygodniu (' + Math.min(3, cw.filter(d => d.n).length) + '/3)</span></div>';
+    h += '<div class="card stat wk"><b>' + st.current + ' ' + U.pl(st.current, 'dzień', 'dni', 'dni') + '</b><span>seria nauki' + (st.best > st.current ? ' (najdłuższa: ' + st.best + ')' : '') + '</span><div class="week2" aria-label="ten tydzień">' + cw.map(d => '<i class="' + (d.n ? 'on ' : '') + (d.today ? 'today ' : '') + (d.fut ? 'fut' : '') + '" title="' + (d.today ? 'dziś' : d.k) + ': ' + d.n + ' ' + U.pl(d.n, 'zadanie', 'zadania', 'zadań') + '">' + d.nm + '</i>').join('') + '</div><span class="small muted">Cel: 3 dni nauki w tygodniu (' + Math.min(3, cw.filter(d => d.n).length) + '/3)</span></div>';
     h += '</section>';
     // do pracy – te same dane co przycisk „następny krok”
     const needWork = ready.filter(id => { const s = S.skills[id]; return s && (s.stuck || s.needsReview || (s.n >= 3 && s.lvl <= 2)); }).sort((a, b) => (S.skills[b].stuck ? 1 : 0) - (S.skills[a].stuck ? 1 : 0)).slice(0, 5);
@@ -7456,18 +8035,34 @@ var MP = window.MP;
   // minigra jako nagroda: po opanowaniu całego tematu albo zaliczeniu testu działu (rodzic może wyłączyć)
   function gameOffer(sum, mode) {
     if (!S.settings || S.settings.games === false || !MP.games) return null;
-    if (mode === 'chtest') return sum.ch && sum.ch.pass ? { why: 'Dział zaliczony' } : null;
+    if (mode === 'chtest') return sum.ch && sum.ch.pass ? { why: 'Dział zaliczony', dz: sum.dz } : null;
     if (!['learn', 'prep', 'review', 'mixed', 'repair'].includes(mode)) return null;
     const ok = (id) => { const x = S.skills[id] || {}; return (x.lvl || 0) >= 4 || !!x.mastery || !!x.l4At; };
     for (const id of Object.keys(sum.levels || {})) { const l = sum.levels[id]; if (!(l.to >= 4 && l.from < 4)) continue;
       const tp = topicOf(id); if (!tp) continue; const sk = tp.skills.filter(MP.isReady);
-      if (sk.length && sk.every(ok)) return { why: 'Temat opanowany', topic: tp.name }; }
+      if (sk.length && sk.every(ok)) { const dz = MP.DZIALY.find(d => d.topics.includes(tp)); return { why: 'Temat opanowany', topic: tp.name, dz: dz && dz.id }; } }
     return null;
+  }
+  // gry odblokowane na mapie działów: po zdaniu testu działu; domyślnie dostępne po jednej serii zadań danego dnia
+  const gamesOn = () => !!(MP.games && S.settings && S.settings.games !== false);
+  const gameBest = () => { const b = (S.games && S.games.best) || {}; return Math.max(0, ...Object.keys(b).filter(k => k.indexOf('g' + MP.grade + '_') === 0).map(k => b[k])); };
+  const gameAllowedToday = () => S.settings.gameFree || (((S.days || {})[E.dayKey(now())] || {}).n || 0) >= (S.settings.seriesLen || 5);
+  const dzBest = (dzId) => { const b = (S.games && S.games.best) || {}; const L = (MP.games._dz[dzId] || []).map(f => f().id); return L.length ? Math.max(0, ...L.map(id => b[id] || 0)) : gameBest(); };
+  function dzGameBtn(dz, dt) {
+    if (!gamesOn() || !dz.topics.some(tp => tp.skills.some(MP.isReady))) return '';
+    if (!dt.passed) return '<span class="dzgame lk" title="Zdaj test działu, żeby odblokować grę" aria-label="Gra zablokowana – zdaj test działu">🔒🎮</span>';
+    const b = dzBest(dz.id);
+    return '<button type="button" class="dzgame" data-act="dzgame" data-dz="' + dz.id + '" aria-label="Zagraj w grę z działu ' + esc(dz.name) + '">🎮' + (b ? ' <small>' + b + '</small>' : '') + '</button>';
+  }
+  function dzGamesCount() {
+    if (!gamesOn()) return '';
+    const all = MP.DZIALY.filter(dz => dz.topics.some(tp => tp.skills.some(MP.isReady))); const un = all.filter(dz => E.dzialTest(S, dz).passed).length;
+    return '<p class="small muted" style="margin:8px 0 0">🎮 Odblokowane gry: <b>' + un + ' z ' + all.length + '</b>' + (un ? ' – kliknij 🎮 przy dziale' + (S.settings.gameFree ? '' : ' (po jednej serii zadań dziennie)') : ' – zdaj test działu, żeby odblokować pierwszą') + '</p>';
   }
   function vGame() { return '<div class="lesson"><section class="bigcard" id="gamebox"></section></div>'; }
   function afterGameRender() {
     const box = document.getElementById('gamebox'); if (!box) return;
-    const g = S.games || (S.games = { n: 0, best: {} }); const def = MP.games.pick(MP.grade);
+    const g = S.games || (S.games = { n: 0, best: {} }); const dzId = view.dz || (view.sum && view.sum.game && view.sum.game.dz); const def = MP.games.pick(MP.grade, dzId);
     MP.games.mount(box, def, { grade: MP.grade, best: g.best[def.id] || 0, onEnd: (r) => {
       if (!r.skipped) { g.n = (g.n || 0) + 1; g.best[r.gid] = Math.max(g.best[r.gid] || 0, r.score); }
       if (view.sum) view.sum.gameDone = true; save();
@@ -7522,7 +8117,7 @@ var MP = window.MP;
   function lessonButtons(it, c, s) {
     if (c.done) return '<button class="btn pri" data-act="next" id="nextbtn">Dalej →</button>';
     let b = '';
-    const needCheck = ['input', 'fill', 'multi', 'choice', 'why', 'error'].includes(it.type) || MP.ix.has(it.type);
+    const needCheck = ['input', 'fill', 'multi', 'choice', 'why', 'error', 'pf', 'ab', 'tn'].includes(it.type) || MP.ix.has(it.type);
     if (needCheck) b += '<button class="btn pri" data-act="checkans">Sprawdź</button>';
     if (s.hintsAllowed) {
       if (c.hints < 3) b += '<button class="btn" data-act="hint">Wskazówka ' + (c.hints + 1) + ' z 3</button>';
@@ -7544,7 +8139,7 @@ var MP = window.MP;
         let cls = 'opt'; if (examMode && +val === i) cls += ' sel';
         if (!examMode && c && !c.done && c.sel === i) cls += ' sel';
         if (fx && c && c.picked && c.picked.includes(i)) cls += ' sel';
-        else if (!examMode && c && c.picked) { if (c.picked.includes(i)) cls += i === it.answer.correct ? ' right' : ' wrong'; if (c.done && i === it.answer.correct) cls += ' right'; }
+        else if (!fx && !examMode && c && c.picked) { if (c.picked.includes(i)) cls += i === it.answer.correct ? ' right' : ' wrong'; if (c.done && i === it.answer.correct) cls += ' right'; }
         return '<button class="' + cls + '" data-opt="' + i + '" aria-pressed="' + (!examMode && c ? c.sel === i : +val === i) + '"' + (!examMode && c && (c.done || (c.picked || []).includes(i)) ? ' disabled' : '') + '>' + M(o.label) + '</button>';
       }).join('') + '</div>';
     }
@@ -7555,6 +8150,13 @@ var MP = window.MP;
     if (it.type === 'order') {
       const seq = val || [];
       return '<p class="small muted">Dotknij po kolei. Aby cofnąć, dotknij elementu w ramce.</p><div class="seq" id="seq">' + (seq.length ? seq.map((k, j) => '<button data-unseq="' + j + '"' + disabled + '>' + M(it.items[k]) + '</button>').join('<span class="muted">→</span>') : '<span class="muted small">tu pojawi się Twoja kolejność</span>') + '</div><div class="ord">' + it.items.map((x, k) => '<button data-seq="' + k + '" class="' + (seq.includes(k) ? 'used' : '') + '"' + (seq.includes(k) ? ' disabled' : disabled) + '>' + M(x) + '</button>').join('') + '</div>';
+    }
+    if (ROWS.includes(it.type)) { // P/F, „dokończ zdanie” (A/B, C/D), TAK/NIE z uzasadnieniem
+      const v = Array.isArray(val) ? val : []; const showMarks = !examMode && c && c.done && !fx; const A = it.answer.correct;
+      return '<div class="rows r-' + it.type + '">' + it.rows.map((rw, i) => {
+        const mk = showMarks ? (v[i] === A[i] ? ' rok' : ' rno') : '';
+        return '<div class="rrow' + mk + '"><div class="rq">' + M(rw.q) + '</div><div class="ropts" role="group" aria-label="' + esc(U.plain(rw.q)) + '">' + rw.opts.map((o, j) => '<button type="button" class="ropt' + (v[i] === j ? ' sel' : '') + (showMarks && j === A[i] && v[i] !== j ? ' right' : '') + '" data-rsel="' + i + ':' + j + '" aria-pressed="' + (v[i] === j) + '"' + disabled + '>' + M(o) + '</button>').join('') + '</div></div>';
+      }).join('') + '</div>';
     }
     if (it.type === 'match') {
       const m = val || {};
@@ -7581,7 +8183,9 @@ var MP = window.MP;
       keys: { frac: g >= 4 || fracNeed, mixed: g >= 4 || fracNeed, comma: g >= 5 || dec || !!(v && !Number.isInteger(v.n)), neg: g >= 6 || !!(v && v.n < 0) || !!it.allowNeg }
     };
   }
+  const ROWS = ['pf', 'ab', 'tn'];
   function readResp(it) {
+    if (ROWS.includes(it.type)) { const s = S.session && S.session.cur; return s && Array.isArray(s.resp) ? s.resp.slice() : []; }
     if (it.type === 'input' || it.type === 'fill') return MP.mf.read($app);
     if (MP.ix.has(it.type)) { const s = S.session && S.session.cur; return s ? (s.draft != null ? s.draft : s.resp) : null; }
     if (it.type === 'match') { const o = {}; $app.querySelectorAll('[data-match]').forEach(sel => { if (sel.value !== '') o[+sel.dataset.match] = +sel.value; }); return o; }
@@ -7644,8 +8248,9 @@ var MP = window.MP;
       const er = MP.err(card.code || 'unknown');
       let h = '<section class="bigcard remed"><h2>Zatrzymajmy się na chwilę</h2>';
       if (card.reason === 'probe') h += '<p>Ten temat korzysta z umiejętności <b>' + esc(skName(card.skill)) + '</b>. Zróbmy kilka zadań na rozgrzewkę – to ułatwi resztę lekcji.</p>';
+      else if (!card.code || card.code === 'unknown' || card.code === 'calc') h += '<p>' + (NM() ? esc(NM()) + ', w' : 'W') + 'idzę, że ' + esc(skName(card.skill)) + ' sprawia teraz trochę kłopotu. Nic nie szkodzi – zatrzymajmy się i zobaczmy przykład krok po kroku.</p>'; // nieznany błąd: nie nazywamy go „częstą pomyłką”
       else h += '<p>' + (NM() ? esc(NM()) + ', w' : 'W') + 'idzę, że kilka razy pojawił się ten sam kłopot: <b>' + esc(er.title.toLowerCase()) + '</b>. To bardzo częsta pomyłka – spróbujmy spojrzeć na to inaczej.</p>';
-      const altTxt = er.alt || (card.reason === 'probe' && tp ? null : er.kid);
+      const altTxt = (card.code === 'unknown' || !card.code) && card.reason !== 'probe' ? 'Rozpisz zadanie na mniejsze kroki i poproś o wskazówkę, jeśli utkniesz. Poniżej jest przykład.' : er.alt || (card.reason === 'probe' && tp ? null : er.kid);
       if (altTxt) h += '<div class="fb info"><b>Inaczej:</b> ' + M(altTxt) + '</div>';
       if (card.reason === 'probe' && tp) h += '<div class="ex">' + M(tp.explain) + '</div>';
       // przykład krok po kroku wygenerowany na nowo (łatwy)
@@ -7691,6 +8296,7 @@ var MP = window.MP;
       if (ii.via) resp = ii.raw;
     }
     if (MP.ix.has(it.type) && optIdx === undefined) { const msg = MP.ix.incomplete(it, resp); if (msg) { c.fb = '<div class="fb info">' + msg + ' Potem kliknij „Sprawdź".</div>'; return rerenderLesson(); } c.draft = null; }
+    if (ROWS.includes(it.type) && (resp.length < it.rows.length || it.rows.some((_, i) => resp[i] === undefined || resp[i] === null))) { c.fb = '<div class="fb info">Zaznacz odpowiedź w ' + (it.rows.length > 1 ? 'każdym wierszu' : 'wierszu') + ', a potem kliknij „Sprawdź”.</div>'; return rerenderLesson(); }
     if (it.type === 'multi' && resp.some(x => !String(x).trim())) { c.resp = resp; c.fb = '<div class="fb info">Uzupełnij wszystkie pola.</div>'; return rerenderLesson(); }
     const res = I.check(it, resp);
     c.resp = optIdx !== undefined ? c.resp : resp;
@@ -7740,7 +8346,7 @@ var MP = window.MP;
         if (it.expl) fb += '<p>' + M(it.expl) + '</p>';
         if (conceptual && level >= 2) { const vz = MP.viz.forItem(it, code); if (vz) fb += '<div class="fbviz"><b>Zobacz to na rysunku</b>' + vz.html + '</div>'; }
         if (conceptual && level >= 3) fb += '<p><b>Ten sam kłopot pojawia się już kolejny raz.</b> Za chwilę pokażę rozwiązany przykład krok po kroku i kilka łatwiejszych zadań.</p>';
-        if (queued) fb += '<p class="small"><b>Następne zadanie będzie podobne</b> – z innymi liczbami. Spróbuj tym samym sposobem.</p>';
+        if (queued) fb += '<p class="small">Za chwilę <b>podobne zadanie</b> – spróbuj tak samo.</p>';
       } else if (c.attempts >= 3 || twoOpt || s.mode === 'check' || s.mode === 'mastery') {
         c.done = true; c.solShown = s.mode !== 'mastery';
         if (it.type === 'error' && it.errorWhy) fb += '<p><b>Błąd był w kroku ' + (it.answer.correct + 1) + ':</b> ' + M(it.errorWhy) + '</p>';
@@ -7798,6 +8404,7 @@ var MP = window.MP;
     if (sum.mode === 'repair' && sum.repair) h += '<p>' + (sum.repair.good ? 'Ostatnie zadania poszły samodzielnie i bezbłędnie. Możesz iść dalej.' : 'Ostatnie zadania jeszcze sprawiały kłopot. Zrobimy kolejną rundę – z innym wyjaśnieniem.') + '</p>';
     if (sum.badges && sum.badges.length) h += '<p class="newbadge"><span class="ico">★</span> Nowa odznaka: <b>' + sum.badges.map(esc).join(', ') + '</b></p>';
     if (sum.game && !sum.gameDone && MP.games) h += '<div class="goffer"><p><b>' + esc(sum.game.why) + '! 🎉</b>' + (sum.game.topic ? ' (' + esc(sum.game.topic) + ')' : '') + '<br>W nagrodę możesz zagrać w krótką minigrę – ' + MP.games.DURATION + ' sekund.</p><div class="bar2"><button class="btn pri" data-act="game">Zagram! 🎮</button><button class="btn ghost" data-act="nogame">Nie teraz</button></div></div>';
+    else if (!isTest && gamesOn() && gameAllowedToday() && MP.DZIALY.some(dz => E.dzialTest(S, dz).passed)) h += '<p class="small" style="margin:10px 0">🎮 Seria zrobiona – możesz zagrać w odblokowane gry. Znajdziesz je na mapie działów przy zaliczonych działach.</p>';
     if (isTest) h += answersList(sum.results);
     else {
       h += '<p>Zrobione zadania: <b>' + sum.n + '</b></p>';
@@ -7841,7 +8448,8 @@ var MP = window.MP;
   }
 
   // ---------- SPRAWDZIAN ----------
-  function vPrep() {
+  function vPrep() { return e8CardHTML() + vPrep0(); }
+  function vPrep0() {
     const P = S.prep;
     if (!P) {
       let h = '<h1>Przygotuj się do sprawdzianu</h1><p>Wybierz tematy, z których masz sprawdzian. Najpierw zrobimy krótki test diagnostyczny, potem ułożę plan powtórki, a na koniec próbny sprawdzian z limitem czasu.</p><form id="prepform" class="stack">';
@@ -7875,23 +8483,24 @@ var MP = window.MP;
     h += '<p style="margin-top:16px"><button class="btn ghost" data-act="prepcancel">Zakończ przygotowania</button></p>';
     return h;
   }
+  const EX = () => (S.e8 && S.e8.exam) || (S.prep && S.prep.exam) || null; // trwający sprawdzian albo próbny egzamin
   const nearest = (m) => [10, 15, 20, 25, 30, 40, 45, 60].reduce((a, b) => Math.abs(b - m) < Math.abs(a - m) ? b : a, 10);
   function vExam() {
-    const X = S.prep && S.prep.exam; if (!X) return '<p>Brak sprawdzianu.</p>';
+    const X = EX(); if (!X) return '<p>Brak sprawdzianu.</p>';
     const i = X.cur || 0; const it = E.buildItem(X.specs[i]);
     let h = '<div class="lesson"><div class="lhead"><span class="timer" id="timer">--:--</span><div class="qnav" style="flex:1">' + X.specs.map((sp, j) => '<button data-qn="' + j + '" class="' + (X.answers[j] !== undefined && X.answers[j] !== '' ? 'a ' : '') + (j === i ? 'c' : '') + '">' + (j + 1) + '</button>').join('') + '</div></div>';
-    h += '<section class="card task"><div class="tag"><span class="chip">Zadanie ' + (i + 1) + ' z ' + X.specs.length + '</span><span>' + X.specs[i].d + ' ' + U.pl(X.specs[i].d, 'punkt', 'punkty', 'punktów') + '</span></div><div class="q">' + M(it.prompt) + '</div>' + (it.visual || '');
+    h += '<section class="card task"><div class="tag"><span class="chip">Zadanie ' + (i + 1) + ' z ' + X.specs.length + '</span><span>' + (X.specs[i].pts || X.specs[i].d) + ' ' + U.pl(X.specs[i].pts || X.specs[i].d, 'punkt', 'punkty', 'punktów') + '</span></div><div class="q">' + M(it.prompt) + '</div>' + (it.visual || '');
     if (it.type === 'error') h += '<ol class="steps">' + it.steps.map(x => '<li>' + M(x) + '</li>').join('') + '</ol>';
     h += '<div class="answer" id="ans">' + answerWidget(it, null, true, X.answers[i]) + '</div><div class="bar2">' + (i > 0 ? '<button class="btn" data-act="exprev">← Poprzednie</button>' : '') + (i < X.specs.length - 1 ? '<button class="btn pri" data-act="exnext">Następne →</button>' : '') + '<button class="btn ' + (i === X.specs.length - 1 ? 'pri' : 'ghost') + '" data-act="exfinish">Zakończ i sprawdź</button></div></section></div>';
     return h;
   }
   function examSaveCur() {
-    const X = S.prep.exam; const i = X.cur || 0; const it = E.buildItem(X.specs[i]);
+    const X = EX(); const i = X.cur || 0; const it = E.buildItem(X.specs[i]);
     if (it.type === 'input' || it.type === 'fill' || it.type === 'multi') X.answers[i] = readResp(it);
     save();
   }
   function afterExamRender() {
-    const X = S.prep.exam; const tEl = document.getElementById('timer');
+    const X = EX(); const tEl = document.getElementById('timer');
     const tick = () => { const left = X.start + X.limit * 60000 - now(); if (left <= 0) { clearInterval(examTimer); examSaveCur(); finishExam(true); return; } const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60; tEl.textContent = m + ':' + String(s).padStart(2, '0'); tEl.className = 'timer' + (left < 120000 ? ' low' : ''); };
     tick(); examTimer = setInterval(tick, 1000);
     const inp = document.getElementById('inp'); if (inp) { const pv = document.getElementById('pv'); MP.mf.bind($app, (v) => { X.answers[X.cur || 0] = v; }, null, (v) => { if (pv) pv.innerHTML = previewHTML(v); }); }
@@ -7899,6 +8508,7 @@ var MP = window.MP;
     const xi = E.buildItem(X.specs[X.cur || 0]); if (MP.ix.has(xi.type)) MP.ix.bind($app, xi, () => X.answers[X.cur || 0], (v) => { X.answers[X.cur || 0] = v; });
   }
   function finishExam(auto) {
+    if (S.e8 && S.e8.exam) return finishE8(auto);
     const P = S.prep, X = P.exam; clearInterval(examTimer);
     const items = X.specs.map(E.buildItem);
     const sc = E.scoreExam(items, X.specs.map((_, i) => X.answers[i]));
@@ -7910,12 +8520,31 @@ var MP = window.MP;
     save(); badgesCheck();
     go('examres', { idx: S.exams.length - 1 });
   }
+  // ---------- PRÓBNY EGZAMIN ÓSMOKLASISTY (kl. 7–8) ----------
+  function finishE8(auto) {
+    clearInterval(examTimer); const X = S.e8.exam; const items = X.specs.map(E.buildItem);
+    const sc = E.scoreExam(items, X.specs.map((_, i) => X.answers[i]), X.specs.map(sp => sp.pts || 1)); const t = now();
+    sc.detail.forEach((d, i) => { d.cat = X.specs[i].cat; d.open = !!X.specs[i].open; });
+    const res = { t, e8: true, grade: MP.grade, topics: ['Egzamin ósmoklasisty'], pct: sc.pct, pts: sc.pts, max: sc.max, dur: Math.round((t - X.start) / 1000), limit: X.limit, auto: !!auto, specs: X.specs, answers: X.answers, detail: sc.detail };
+    S.exams.push(res); if (S.exams.length > 20) S.exams.shift(); S.e8.exam = null; save(); badgesCheck();
+    go('examres', { idx: S.exams.length - 1 });
+  }
+  function e8CardHTML() {
+    if (!MP.E8 || MP.grade < 7) return '';
+    const past = S.exams.map((x, i) => [x, i]).filter(([x]) => x.e8).slice(-5);
+    let h = '<section class="card e8card" style="margin-bottom:18px"><h2>🎓 Próbny egzamin ósmoklasisty</h2><p>21 zadań w układzie arkusza CKE: 15 zamkniętych (wybór A–D, prawda/fałsz, „dokończ zdanie”, TAK/NIE z uzasadnieniem) i 6 otwartych. Razem 30 punktów. Materiał z klas 4–' + MP.grade + '; za każdym razem inne zadania.</p>';
+    if (S.e8 && S.e8.exam) h += '<div class="bar2"><button class="btn pri" data-act="e8resume">Wróć do egzaminu →</button></div>';
+    else h += '<div class="row" style="gap:10px;flex-wrap:wrap;align-items:center"><label class="row">Czas: <select id="e8tl" class="btn sm"><option value="125">125 min (standardowo)</option><option value="170">170 min (czas wydłużony)</option></select></label><button class="btn pri" data-act="e8start">Rozpocznij egzamin</button></div><p class="small muted" style="margin-top:8px">W zadaniach otwartych wpisujesz wynik – na prawdziwym egzaminie trzeba też zapisać obliczenia, więc licz na kartce.</p>';
+    if (past.length) h += '<p class="small" style="margin-top:10px">Twoje wyniki: ' + past.map(([x, i]) => '<button class="btn sm ghost" data-examres="' + i + '">' + new Date(x.t).toLocaleDateString('pl-PL') + ': ' + x.pts + '/' + x.max + ' pkt</button>').join(' ') + '</p>';
+    return h + '</section>';
+  }
   function respLabel(it, a) {
     if (a === undefined || a === null || a === '' || (Array.isArray(a) && !a.length)) return '<i class="muted">brak odpowiedzi</i>';
     if (it.type === 'choice' || it.type === 'why' || it.type === 'error') return M(it.options[+a] ? it.options[+a].label : '?');
     if (it.type === 'order') return a.map(k => M(it.items[k])).join(' → ');
+    if (ROWS.includes(it.type)) return it.rows.map((rw, i) => a[i] != null ? M(rw.opts[a[i]]) : '?').join(' · ');
     if (it.type === 'match') return it.left.map((l, i) => M(l) + ' = ' + (a[i] !== undefined ? M(it.right[a[i]]) : '?')).join('; ');
-    if (it.type === 'multi') return a.map(esc).join(' · ');
+    if (it.type === 'multi') return it.labels && it.labels.length === a.length ? it.labels.map((l, i) => esc(l) + ': ' + esc(a[i] || '?')).join(', ') : a.map(esc).join(', ');
     if (typeof a === 'object') return 'odpowiedź na rysunku';
     return M(esc(a));
   }
@@ -7924,8 +8553,9 @@ var MP = window.MP;
     if (A.kind === 'num') return M(it.fmt ? it.fmt(A.value) : (it.dec || A.form === 'decimal') ? U.fmtNum(A.value) : U.fmtF(A.value));
     if (A.kind === 'choice') return M(it.options[A.correct].label);
     if (A.kind === 'order') return A.seq.map(k => M(it.items[k])).join(' → ');
+    if (A.kind === 'rows') return it.rows.map((rw, i) => M(rw.opts[A.correct[i]])).join(' · ');
     if (A.kind === 'match') return it.left.map((l, i) => M(l) + ' = ' + M(it.right[A.pairs[i]])).join('; ');
-    if (A.kind === 'multi') return A.values.map(v => M(U.fmtNum(v))).join(' · ');
+    if (A.kind === 'multi') return it.labels && it.labels.length === A.values.length ? it.labels.map((l, i) => esc(l) + ': ' + M(U.fmtNum(A.values[i]))).join(', ') : A.values.map(v => M(U.fmtNum(v))).join(', '); // „1 · 1” wyglądało jak mnożenie
     const sg = (v) => v < 0 ? '−' + -v : String(v);
     if (A.kind === 'pos') return M(it.axis && it.axis.labelFn === 'frac' ? U.fmtF(A.value) : U.fmtNum(A.value)) + ' (znacznik w tym miejscu osi)';
     if (A.kind === 'point') return '(' + sg(A.x) + ', ' + sg(A.y) + ')';
@@ -7940,11 +8570,17 @@ var MP = window.MP;
   function vExamRes(idx) {
     const x = S.exams[idx]; if (!x) return '<p>Brak wyniku.</p>';
     const items = x.specs.map(E.buildItem);
-    let h = '<div class="crumbs"><button data-go2="sprawdzian">Sprawdzian</button> ›</div><h1>Wynik próbnego sprawdzianu</h1>';
-    h += '<section class="grid3"><div class="card stat"><b>' + x.pts + ' / ' + x.max + ' pkt</b><span>' + x.pct + '%</span></div><div class="card stat"><b>' + fmtMin(x.dur) + '</b><span>czas (limit ' + x.limit + ' min)' + (x.auto ? ' – czas minął' : '') + '</span></div>' + (S.settings.showGrade ? '<div class="card stat"><b style="font-size:20px">' + E.gradeFor(x.pct) + '</b><span>orientacyjnie, wg progów: 30% / 50% / 75% / 90% / 98%. Twoja szkoła może mieć inne progi.</span></div>' : '') + '</section>';
+    let h = '<div class="crumbs"><button data-go2="sprawdzian">Sprawdzian</button> ›</div><h1>' + (x.e8 ? 'Wynik próbnego egzaminu ósmoklasisty' : 'Wynik próbnego sprawdzianu') + '</h1>';
+    h += '<section class="grid3"><div class="card stat"><b>' + x.pts + ' / ' + x.max + ' pkt</b><span>' + x.pct + '%</span></div><div class="card stat"><b>' + fmtMin(x.dur) + '</b><span>czas (limit ' + x.limit + ' min)' + (x.auto ? ' – czas minął' : '') + '</span></div>' + (S.settings.showGrade && !x.e8 ? '<div class="card stat"><b style="font-size:20px">' + E.gradeFor(x.pct) + '</b><span>orientacyjnie, wg progów: 30% / 50% / 75% / 90% / 98%. Twoja szkoła może mieć inne progi.</span></div>' : '') + '</section>';
     const bySkill = {}; x.detail.forEach((d, i) => { const k = d.skill; bySkill[k] = bySkill[k] || { got: 0, max: 0, codes: [] }; bySkill[k].got += d.got; bySkill[k].max += d.max; if (!d.ok && d.code && d.code !== 'empty') bySkill[k].codes.push(d.code); });
     const weak = Object.keys(bySkill).filter(k => bySkill[k].got < bySkill[k].max);
-    h += '<section class="card" style="margin-top:16px"><h2>Co jeszcze warto powtórzyć</h2>' + (weak.length ? '<div class="list">' + weak.map(k => '<div class="li" style="cursor:default"><span class="t"><b>' + esc(skName(k)) + '</b><small>' + bySkill[k].got + ' z ' + bySkill[k].max + ' pkt' + (bySkill[k].codes.length ? ' · ' + bySkill[k].codes.map(c => MP.err(c).title).filter((v, i, a) => a.indexOf(v) === i).join(', ') : '') + '</small></span></div>').join('') + '</div><div class="bar2"><button class="btn pri" data-act="reviewweak" data-skills="' + weak.join(',') + '">Powtórz te umiejętności →</button></div>' : '<p>Wszystko na maksa – możesz iść na sprawdzian spokojnie!</p>') + '</section>';
+    if (x.e8) { // wynik w działach egzaminu + zadania zamknięte/otwarte
+      const C = {}; x.detail.forEach(d => { const c = d.cat || 'Inne'; C[c] = C[c] || { got: 0, max: 0 }; C[c].got += d.got; C[c].max += d.max; });
+      const cl = x.detail.filter(d => !d.open), op = x.detail.filter(d => d.open);
+      h += '<section class="card" style="margin-top:16px"><h2>Wynik w działach</h2><p class="small muted">Zadania zamknięte: ' + cl.reduce((a, d) => a + d.got, 0) + '/' + cl.reduce((a, d) => a + d.max, 0) + ' pkt · otwarte: ' + op.reduce((a, d) => a + d.got, 0) + '/' + op.reduce((a, d) => a + d.max, 0) + ' pkt</p><div class="list">' + Object.keys(C).sort((a, b) => C[a].got / C[a].max - C[b].got / C[b].max).map(c => { const pc = Math.round(C[c].got / C[c].max * 100); return '<div class="li" style="cursor:default"><span class="t"><b>' + esc(c) + '</b><small>' + C[c].got + ' z ' + C[c].max + ' pkt</small></span><span class="chip ' + (pc >= 75 ? 'done' : pc >= 50 ? 'progress' : 'review') + '">' + pc + '%</span></div>'; }).join('') + '</div></section>';
+    }
+    const weakIn = x.e8 ? weak.filter(k => MP.SKILL_ORDER.includes(k) && MP.isReady(k)) : weak;
+    h += '<section class="card" style="margin-top:16px"><h2>Co jeszcze warto powtórzyć</h2>' + (weak.length ? '<div class="list">' + weak.map(k => '<div class="li" style="cursor:default"><span class="t"><b>' + esc(skName(k)) + '</b><small>' + bySkill[k].got + ' z ' + bySkill[k].max + ' pkt' + (bySkill[k].codes.length ? ' · ' + bySkill[k].codes.map(c => MP.err(c).title).filter((v, i, a) => a.indexOf(v) === i).join(', ') : '') + '</small></span></div>').join('') + '</div>' + (weakIn.length ? '<div class="bar2"><button class="btn pri" data-act="reviewweak" data-skills="' + weakIn.join(',') + '">Powtórz te umiejętności →</button></div>' : x.e8 ? '<p class="small muted">Te umiejętności są z wcześniejszych klas – powtórz je w wersji z odpowiedniej klasy albo poproś o pomoc nauczyciela.</p>' : '') : '<p>' + (x.e8 ? 'Wszystko na maksa – świetny wynik!' : 'Wszystko na maksa – możesz iść na sprawdzian spokojnie!') + '</p>') + '</section>';
     h += '<section class="card" style="margin-top:16px"><h2>Analiza zadań</h2><div class="list">';
     items.forEach((it, i) => { const d = x.detail[i]; h += '<details' + (d.ok ? '' : ' open') + '><summary>Zadanie ' + (i + 1) + ': ' + d.got + '/' + d.max + ' pkt ' + (d.ok ? '✓' : '') + '</summary><div class="q" style="font-size:18px">' + M(it.prompt) + '</div>' + (it.visual || '') + '<p>Twoja odpowiedź: ' + respLabel(it, x.answers[i]) + '<br>Poprawna odpowiedź: <b>' + correctLabel(it) + '</b></p>' + (!d.ok && d.code && d.code !== 'empty' ? '<div class="fb no"><b>' + esc(MP.err(d.code).title) + '.</b> ' + M(MP.err(d.code).kid) + '</div>' : '') + '<div class="sol"><ol>' + it.sol.map(s => '<li>' + M(s) + '</li>').join('') + '</ol></div></details>'; });
     h += '</div></section>';
@@ -7956,7 +8592,7 @@ var MP = window.MP;
   const linkForm = (pr) => '<form id="linkform" data-id="' + pr.id + '" class="card" style="margin:6px 0 10px;background:var(--paper2,#f6f7fb)"><label for="lem"><b>Adres Gmail / konta Google dziecka (' + esc(pr.name) + ')</b></label><p class="small muted" style="margin:4px 0 8px">Dziecko zaloguje się tym kontem na tej stronie i zobaczy tylko swoje lekcje – bez panelu rodzica i bez innych dzieci. Postępy będą widoczne tutaj.</p><div class="row"><input id="lem" type="email" autocomplete="off" value="' + esc(pr.email || '') + '" placeholder="np. kuba.nowak@gmail.com" style="flex:1;min-width:200px"><button class="btn sm pri" type="submit">Zapisz</button>' + (pr.email ? '<button class="btn sm ghost" type="button" data-punlink="' + pr.id + '">Odłącz konto</button>' : '') + '<button class="btn sm ghost" type="button" data-act="linkcancel">Anuluj</button></div><p class="small" id="lemmsg" role="status"></p></form>';
   function kidSettingsLearnHTML() {
     let h = '';
-    h += '<section class="card" style="margin-top:16px"><h2>Nauka i dane</h2><div class="stack"><label class="row">Zadań w jednej serii: <select id="slen" class="btn sm">' + [3, 5, 8, 10].map(n => '<option' + ((S.settings.seriesLen || 5) === n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label><p class="small muted" style="margin:-6px 0 0">Po serii dziecko wybiera: jeszcze jedna seria albo koniec. Ile serii potrzeba do opanowania, zależy od tego, jak dziecku idzie.</p><label class="check"><input type="checkbox" id="sgames"' + (S.settings.games !== false ? ' checked' : '') + '><span>Minigra w nagrodę po opanowaniu tematu (40 s, zawsze można pominąć)</span></label><p class="small muted" style="margin:-6px 0 0">Gra ćwiczy materiał z klasy dziecka. <button class="btn sm ghost" data-act="gamedemo">Wypróbuj grę</button></p><label class="check"><input type="checkbox" id="sgrade"' + (S.settings.showGrade ? ' checked' : '') + '><span>Pokazuj orientacyjną ocenę szkolną po próbnym sprawdzianie</span></label>';
+    h += '<section class="card" style="margin-top:16px"><h2>Nauka i dane</h2><div class="stack"><label class="row">Zadań w jednej serii: <select id="slen" class="btn sm">' + [3, 5, 8, 10].map(n => '<option' + ((S.settings.seriesLen || 5) === n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label><p class="small muted" style="margin:-6px 0 0">Po serii dziecko wybiera: jeszcze jedna seria albo koniec. Ile serii potrzeba do opanowania, zależy od tego, jak dziecku idzie.</p><label class="check"><input type="checkbox" id="sgames"' + (S.settings.games !== false ? ' checked' : '') + '><span>Minigra w nagrodę po opanowaniu tematu (40 s, zawsze można pominąć)</span></label><label class="check"><input type="checkbox" id="sgamefree"' + (S.settings.gameFree ? ' checked' : '') + '><span>Odblokowane gry na mapie działów bez limitu (domyślnie: dostępne po jednej serii zadań danego dnia)</span></label><p class="small muted" style="margin:-6px 0 0">Gra ćwiczy materiał z klasy dziecka. <button class="btn sm ghost" data-act="gamedemo">Wypróbuj grę</button></p><label class="check"><input type="checkbox" id="sgrade"' + (S.settings.showGrade ? ' checked' : '') + '><span>Pokazuj orientacyjną ocenę szkolną po próbnym sprawdzianie</span></label>';
     h += '<details><summary>Kod postępów (kopia zapasowa / przeniesienie na inne urządzenie)</summary><p class="small muted">Skopiuj kod i zachowaj go. Na innym urządzeniu wklej go poniżej i kliknij „Wczytaj". Kod zawiera tylko postępy w nauce.</p><textarea id="code" readonly></textarea><div class="bar2"><button class="btn sm" data-act="mkcode">Pokaż kod</button><button class="btn sm" data-act="copycode">Kopiuj</button></div><textarea id="incode" placeholder="Wklej tu kod postępów"></textarea><div class="bar2"><button class="btn sm" data-act="loadcode">Wczytaj kod</button></div><p id="codemsg" class="small"></p></details>';
     h += '<div><button class="btn sm ghost" data-act="reset">Wyczyść wszystkie postępy…</button></div></div></section>';
     return h;
@@ -8231,6 +8867,7 @@ var MP = window.MP;
   $app.addEventListener('change', (e) => {
     if (e.target.id === 'slen') { S.settings.seriesLen = +e.target.value; save(); }
     if (e.target.id === 'sgames') { S.settings.games = !!e.target.checked; save(); }
+    if (e.target.id === 'sgamefree') { S.settings.gameFree = !!e.target.checked; save(); }
     if (e.target.classList && e.target.classList.contains('alldz')) { const dd = e.target.closest('details'); dd.open = true; dd.querySelectorAll('input[name=t]').forEach(x => { x.checked = e.target.checked; }); }
     if (e.target.id === 'sgrade') { S.settings.showGrade = e.target.checked; save(); }
     if (e.target.id === 'tl' && S.prep) { S.prep.timeLimit = +e.target.value; save(); }
@@ -8283,17 +8920,22 @@ var MP = window.MP;
     if (d.examres !== undefined) return go('examres', { idx: +d.examres });
     // (stare przyciski znaków zastąpione klawiaturą matematyczną – mathinput.js)
     if (d.opt !== undefined) {
-      if (view.name === 'exam') { S.prep.exam.answers[S.prep.exam.cur || 0] = +d.opt; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
+      if (view.name === 'exam') { EX().answers[EX().cur || 0] = +d.opt; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
       { const c = S.session && S.session.cur; if (!c || c.done) return; c.sel = +d.opt; if (c.fb && /fb info/.test(c.fb)) c.fb = null; rerenderLesson(); const cb = $app.querySelector('[data-act=checkans]'); if (cb) cb.focus({ preventScroll: true }); return; }
     }
+    if (d.rsel !== undefined) {
+      const [ri, rj] = d.rsel.split(':').map(Number);
+      if (view.name === 'exam') { const X = EX(); const ei = X.cur || 0; const a = Array.isArray(X.answers[ei]) ? X.answers[ei].slice() : []; a[ri] = rj; X.answers[ei] = a; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
+      const c = S.session && S.session.cur; if (!c || c.done) return; const a = Array.isArray(c.resp) ? c.resp.slice() : []; a[ri] = rj; c.resp = a; if (c.fb && /fb (info|no)/.test(c.fb)) c.fb = null; rerenderLesson(); return;
+    }
     if (d.seq !== undefined || d.unseq !== undefined) {
-      const tgt = view.name === 'exam' ? S.prep.exam.answers : null; const ei = view.name === 'exam' ? (S.prep.exam.cur || 0) : null;
+      const tgt = view.name === 'exam' ? EX().answers : null; const ei = view.name === 'exam' ? (EX().cur || 0) : null;
       let seq = (view.name === 'exam' ? tgt[ei] : S.session.cur.resp) || [];
       seq = seq.slice(); if (d.seq !== undefined) seq.push(+d.seq); else seq.splice(+d.unseq, 1);
       if (view.name === 'exam') { tgt[ei] = seq; save(); $app.innerHTML = vExam(); afterExamRender(); } else { S.session.cur.resp = seq; S.session.cur.fb = null; rerenderLesson(); }
       return;
     }
-    if (d.qn !== undefined) { examSaveCur(); S.prep.exam.cur = +d.qn; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
+    if (d.qn !== undefined) { examSaveCur(); EX().cur = +d.qn; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
     const act = d.act; if (!act) return;
     if (act === 'rec') { const r = E.recommend(S, now()); if (r.kind === 'resume') { return go('lesson', { from: 'start' }); } if (r.kind === 'review') return startLesson({ mode: 'review', skills: r.skills }, 'start'); if (r.kind === 'learn') return startLesson({ mode: 'learn', skill: r.skill }, 'start'); if (r.kind === 'chtest') return startChtest(r.dz); if (r.kind === 'repair') return startLesson({ mode: 'repair', skill: r.skill }, 'start'); return; }
     if (act === 'chtest') return startChtest(d.dz);
@@ -8308,7 +8950,8 @@ var MP = window.MP;
     if (act === 'cardnext') { advance(); save(); return rerenderLesson(); }
     if (act === 'game') { view = { name: 'game', from: view.from, sum: view.sum, back: view }; render(); window.scrollTo(0, 0); return; }
     if (act === 'nogame') { if (view.sum) view.sum.gameDone = true; return render(); }
-    if (act === 'gamedemo') { view = { name: 'game', back: view }; render(); window.scrollTo(0, 0); return; }
+    if (act === 'dzgame') { if (!gameAllowedToday()) { toast('Najpierw zrób dziś jedną serię zadań – potem gra! 💪'); return; } view = { name: 'game', dz: d.dz, back: { name: 'start' } }; render(); window.scrollTo(0, 0); return; }
+    if (act === 'gamedemo') { const L = MP.DZIALY.filter(z => MP.games.forDz(z.id)); view = { name: 'game', dz: L.length ? L[Math.floor(Math.random() * L.length)].id : null, back: view }; render(); window.scrollTo(0, 0); return; }
     if (act === 'next') { advance(); save(); if (view.name === 'summary') return render(); return rerenderLesson(); }
     if (act === 'checkans') return onCheck();
     if (act === 'hint') { const c = S.session.cur; const it = curItem(); if (it.type === 'input' || it.type === 'fill' || it.type === 'multi' || it.type === 'match') c.resp = readResp(it); c.hints++; save(); return rerenderLesson(); }
@@ -8332,9 +8975,11 @@ var MP = window.MP;
     if (act === 'prepdiag') return startLesson({ mode: 'diag', fixed: S.prep.diagSpecs, title: 'Test diagnostyczny' }, 'sprawdzian');
     if (act === 'prepcancel') return modal('Zakończyć przygotowania? Plan zostanie usunięty, wyniki próbnych sprawdzianów zostaną zachowane.', () => { S.prep = null; save(); render(); });
     if (act === 'prepcheck') { const ids = S.prep.plan.map(p => p.skill); startLesson({ mode: 'check', skills: ids, max: 6 }, 'sprawdzian'); S.session.prepCheck = true; save(); return; }
+    if (act === 'e8start') { if (S.prep && S.prep.exam) return toast('Najpierw dokończ próbny sprawdzian.'); const tl = +(document.getElementById('e8tl') || {}).value || 125; S.e8 = S.e8 || {}; S.e8.exam = { specs: MP.E8.examSpecs(MP.grade), answers: {}, start: now(), limit: tl, cur: 0 }; save(); return go('exam'); }
+    if (act === 'e8resume') return go('exam');
     if (act === 'examstart') { const tl = +(document.getElementById('tl') || {}).value || S.prep.timeLimit; S.prep.exam = { specs: E.examSpecs(S), answers: {}, start: now(), limit: tl, cur: 0 }; S.prep.phase = 'exam'; save(); return go('exam'); }
-    if (act === 'exnext' || act === 'exprev') { examSaveCur(); S.prep.exam.cur += act === 'exnext' ? 1 : -1; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
-    if (act === 'exfinish') { examSaveCur(); const X = S.prep.exam; const empty = X.specs.filter((_, i) => X.answers[i] === undefined || X.answers[i] === '').length; return modal(empty ? 'Masz ' + empty + ' ' + U.pl(empty, 'zadanie', 'zadania', 'zadań') + ' bez odpowiedzi. Zakończyć sprawdzian?' : 'Zakończyć sprawdzian i zobaczyć wynik?', () => finishExam(false)); }
+    if (act === 'exnext' || act === 'exprev') { examSaveCur(); EX().cur += act === 'exnext' ? 1 : -1; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
+    if (act === 'exfinish') { examSaveCur(); const X = EX(); const empty = X.specs.filter((_, i) => X.answers[i] === undefined || X.answers[i] === '').length; return modal(empty ? 'Masz ' + empty + ' ' + U.pl(empty, 'zadanie', 'zadania', 'zadań') + ' bez odpowiedzi. Zakończyć sprawdzian?' : 'Zakończyć sprawdzian i zobaczyć wynik?', () => finishExam(false)); }
     if (act === 'reviewweak') { const ids = d.skills.split(',').filter(MP.isReady); return startLesson({ mode: 'mixed', skills: ids, max: Math.min(10, ids.length * 3) }, 'sprawdzian'); }
     if (act === 'setpin') { const v = document.getElementById('newpin').value.trim(); if (!/^\d{4,8}$/.test(v)) return toast('PIN: 4–8 cyfr.'); IDX.pin = hash(v); parentOpen = true; MP.store.saveIndex(IDX); toast('PIN ustawiony.'); return render(); }
     if (act === 'delpin') { IDX.pin = null; MP.store.saveIndex(IDX); return render(); }
@@ -8351,7 +8996,7 @@ var MP = window.MP;
 
   // ---------- start ----------
   const h0 = location.hash.slice(1); if (TOP[h0]) view = { name: h0 };
-  if (S && S.prep && S.prep.exam && view.name === 'sprawdzian') view = { name: 'exam' };
+  if (S && ((S.prep && S.prep.exam) || (S.e8 && S.e8.exam)) && view.name === 'sprawdzian') view = { name: 'exam' };
   render();
   function onMerged(merged) {
     IDX = merged;

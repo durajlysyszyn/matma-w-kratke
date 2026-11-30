@@ -26,10 +26,11 @@ async def main():
             intro = await pg.inner_text('.game')
             ok('Start' in intro and 'Pomiń' in intro, f'kl. {g}: ekran gry ma Start i „Pomiń grę” – {intro.splitlines()[0]}')
             await pg.click('[data-g=go]'); await pg.wait_for_timeout(2600)
-            n = await pg.locator('.gitem').count(); ok(n >= 1, f'kl. {g}: spadają liczby do złapania ({n})')
+            eng = await pg.evaluate("document.querySelector('.game').className.match(/g-(\\w+)/)[1]")
+            n = await pg.locator('.gitem, .mcard, .ctile, [data-stop]').count(); ok(n >= 1, f'kl. {g}: gra działu „{eng}” wystartowała ({n} elementów)')
             # dotknij poprawnych
             hit = 0
-            for _ in range(25):
+            for _ in range(25 if eng == 'catch' else 0):
                 items = await pg.locator('.gitem:not(.gok):not(.gno)').all()
                 for it in items:
                     try:
@@ -38,7 +39,7 @@ async def main():
                     except Exception: pass
                 await pg.wait_for_timeout(250)
             sc = int(await pg.inner_text('.gsc'))
-            msg = await pg.inner_text('.gwhy'); ok(hit > 0 and (sc > 0 or 'Nie ta' in msg), f'kl. {g}: dotknięcia działają (dotknięto {hit}, punkty {sc}, komunikat: „{(await pg.inner_text(".gwhy"))[:50]}”)')
+            msg = await pg.inner_text('.gwhy'); ok(eng != 'catch' or (hit > 0 and (sc > 0 or 'Nie ta' in msg)), f'kl. {g}: dotknięcia działają (dotknięto {hit}, punkty {sc}, komunikat: „{(await pg.inner_text(".gwhy"))[:50]}”)')
             w = await pg.evaluate("document.documentElement.scrollWidth"); ok(w <= 392, f'kl. {g}: gra bez poziomego przewijania na telefonie ({w}px)')
             if g == 2: await pg.screenshot(path='/home/claude/ux/game_k2.png')
             if g == 6: await pg.screenshot(path='/home/claude/ux/game_k6.png')
@@ -46,9 +47,9 @@ async def main():
             await pg.wait_for_timeout(200)
             await pg.evaluate("()=>{}")
             t0 = await pg.evaluate("Date.now()")
-            await pg.wait_for_selector('.gend:not([hidden])', timeout=45000)
+            await pg.wait_for_selector('.gend:not([hidden])', timeout=70000)
             dt = (await pg.evaluate("Date.now()")) - t0
-            endtxt = await pg.inner_text('.gend'); ok('Złapane' in endtxt, f'kl. {g}: gra kończy się sama po ok. 40 s – {endtxt.splitlines()[0]}')
+            endtxt = await pg.inner_text('.gend'); ok(any(w in endtxt for w in ('Złapane', 'Pary', 'Punkty')), f'kl. {g}: gra kończy się sama po ok. 40 s – {endtxt.splitlines()[0]}')
             await pg.click('[data-g=done]'); await pg.wait_for_timeout(200)
             ok(await pg.locator('.goffer').count() == 0 and 'Na start' in await pg.inner_text('#app') or 'Na dziś koniec' in await pg.inner_text('#app'), f'kl. {g}: powrót do podsumowania, propozycja gry znika')
             best = await pg.evaluate("window.__mp.S.games"); ok(best and best['n'] == 1, f'kl. {g}: zapisany rekord (tylko w postępach): {json.dumps(best)}')

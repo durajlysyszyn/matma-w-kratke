@@ -241,9 +241,9 @@
         cells.push('<button class="cell l' + sl + (s && (s.needsReview || E.isDue(s, t)) ? ' rv' : '') + (ks.k === 'locked' ? ' lk' : ks.k === 'stuck' ? ' st' : '') + '" data-topic="' + tp.id + '" data-tip="' + esc(tip + '\n' + SIMPLE[sl] + (ks.k === 'locked' ? '\n🔒 najpierw: ' + skName(ks.root) : ks.k === 'stuck' ? '\nćwiczymy to inaczej' : '') + (s && (s.needsReview || E.isDue(s, t)) ? ' · czeka na powtórkę' : '')) + '" aria-label="' + esc(dz.name + ', ' + skName(id) + ', ' + SIMPLE[sl]) + '"></button>');
       }));
       const dt = E.dzialTest(S, dz);
-      h += '<div class="drow"><button type="button" class="dn" data-dzial="' + dz.id + '" aria-label="Otwórz dział: ' + esc(dz.name) + ' (opanowane ' + dOk + ' z ' + dAll + ')"><span class="dnw"><span class="dnt">' + esc(dz.name) + '</span>' + (dt.passed ? '<span class="dzbadge ok">✓ zaliczony</span>' : dt.ready ? '<span class="dzbadge rd">gotowy do testu</span>' : '') + '</span><span class="arr" aria-hidden="true">›</span><small>' + dOk + '/' + dAll + '</small></button><div class="sq">' + cells.join('') + '</div></div>';
+      h += '<div class="drow"><button type="button" class="dn" data-dzial="' + dz.id + '" aria-label="Otwórz dział: ' + esc(dz.name) + ' (opanowane ' + dOk + ' z ' + dAll + ')"><span class="dnw"><span class="dnt">' + esc(dz.name) + '</span>' + (dt.passed ? '<span class="dzbadge ok">✓ zaliczony</span>' : dt.ready ? '<span class="dzbadge rd">gotowy do testu</span>' : '') + '</span><span class="arr" aria-hidden="true">›</span><small>' + dOk + '/' + dAll + '</small></button><div class="sq">' + cells.join('') + dzGameBtn(dz, dt) + '</div></div>';
     });
-    h += '</div><div class="legend"><span><i style="background:var(--l0)"></i>nowe</span><span><i style="background:var(--l3)"></i>ćwiczę</span><span><i style="background:var(--l5)"></i>opanowane</span><span><i style="outline:2px solid var(--coral)"></i>czeka na powtórkę</span><span><i class="lkl"></i>zablokowane – najpierw podstawy</span></div></section>';
+    h += '</div><div class="legend"><span><i style="background:var(--l0)"></i>nowe</span><span><i style="background:var(--l3)"></i>ćwiczę</span><span><i style="background:var(--l5)"></i>opanowane</span><span><i style="outline:2px solid var(--coral)"></i>czeka na powtórkę</span><span><i class="lkl"></i>zablokowane – najpierw podstawy</span></div>' + dzGamesCount() + '</section>';
     // tydzień jak w kalendarzu: od poniedziałku do niedzieli
     const DN = ['pn', 'wt', 'śr', 'cz', 'pt', 'sb', 'nd'], dow = (new Date(t).getDay() + 6) % 7;
     const cw = DN.map((nm, i) => { const tt = t + (i - dow) * E.DAY, k = E.dayKey(tt); return { nm, k, n: (S.days[k] || {}).n || 0, today: i === dow, fut: i > dow }; });
@@ -251,7 +251,7 @@
     h += '<section class="grid3" style="margin-top:16px">';
     h += '<div class="card stat"><b>' + todayN + '</b><span>' + U.pl(todayN, 'zadanie', 'zadania', 'zadań') + ' dzisiaj</span><span class="small">' + (todayUp ? 'dziś opanowane: ' + todayUp + ' 🎉' : todayN ? 'każde zadanie się liczy' : 'zaczniemy?') + '</span></div>';
     h += '<div class="card stat"><b>' + masteredN + '</b><span>' + U.pl(masteredN, 'umiejętność opanowana', 'umiejętności opanowane', 'umiejętności opanowanych') + '</span><span class="small">' + (prog ? 'w trakcie: ' + prog : '') + (due.length ? (prog ? ' · ' : '') + 'do powtórki: ' + due.length : '') + '</span></div>';
-    h += '<div class="card stat"><b>' + st.current + ' ' + U.pl(st.current, 'dzień', 'dni', 'dni') + '</b><span>seria nauki' + (st.best > st.current ? ' (najdłuższa: ' + st.best + ')' : '') + '</span><div class="week2" aria-label="ten tydzień">' + cw.map(d => '<i class="' + (d.n ? 'on ' : '') + (d.today ? 'today ' : '') + (d.fut ? 'fut' : '') + '" title="' + (d.today ? 'dziś' : d.k) + ': ' + d.n + ' ' + U.pl(d.n, 'zadanie', 'zadania', 'zadań') + '">' + d.nm + '</i>').join('') + '</div><span class="small muted">Cel: 3 dni nauki w tygodniu (' + Math.min(3, cw.filter(d => d.n).length) + '/3)</span></div>';
+    h += '<div class="card stat wk"><b>' + st.current + ' ' + U.pl(st.current, 'dzień', 'dni', 'dni') + '</b><span>seria nauki' + (st.best > st.current ? ' (najdłuższa: ' + st.best + ')' : '') + '</span><div class="week2" aria-label="ten tydzień">' + cw.map(d => '<i class="' + (d.n ? 'on ' : '') + (d.today ? 'today ' : '') + (d.fut ? 'fut' : '') + '" title="' + (d.today ? 'dziś' : d.k) + ': ' + d.n + ' ' + U.pl(d.n, 'zadanie', 'zadania', 'zadań') + '">' + d.nm + '</i>').join('') + '</div><span class="small muted">Cel: 3 dni nauki w tygodniu (' + Math.min(3, cw.filter(d => d.n).length) + '/3)</span></div>';
     h += '</section>';
     // do pracy – te same dane co przycisk „następny krok”
     const needWork = ready.filter(id => { const s = S.skills[id]; return s && (s.stuck || s.needsReview || (s.n >= 3 && s.lvl <= 2)); }).sort((a, b) => (S.skills[b].stuck ? 1 : 0) - (S.skills[a].stuck ? 1 : 0)).slice(0, 5);
@@ -369,18 +369,34 @@
   // minigra jako nagroda: po opanowaniu całego tematu albo zaliczeniu testu działu (rodzic może wyłączyć)
   function gameOffer(sum, mode) {
     if (!S.settings || S.settings.games === false || !MP.games) return null;
-    if (mode === 'chtest') return sum.ch && sum.ch.pass ? { why: 'Dział zaliczony' } : null;
+    if (mode === 'chtest') return sum.ch && sum.ch.pass ? { why: 'Dział zaliczony', dz: sum.dz } : null;
     if (!['learn', 'prep', 'review', 'mixed', 'repair'].includes(mode)) return null;
     const ok = (id) => { const x = S.skills[id] || {}; return (x.lvl || 0) >= 4 || !!x.mastery || !!x.l4At; };
     for (const id of Object.keys(sum.levels || {})) { const l = sum.levels[id]; if (!(l.to >= 4 && l.from < 4)) continue;
       const tp = topicOf(id); if (!tp) continue; const sk = tp.skills.filter(MP.isReady);
-      if (sk.length && sk.every(ok)) return { why: 'Temat opanowany', topic: tp.name }; }
+      if (sk.length && sk.every(ok)) { const dz = MP.DZIALY.find(d => d.topics.includes(tp)); return { why: 'Temat opanowany', topic: tp.name, dz: dz && dz.id }; } }
     return null;
+  }
+  // gry odblokowane na mapie działów: po zdaniu testu działu; domyślnie dostępne po jednej serii zadań danego dnia
+  const gamesOn = () => !!(MP.games && S.settings && S.settings.games !== false);
+  const gameBest = () => { const b = (S.games && S.games.best) || {}; return Math.max(0, ...Object.keys(b).filter(k => k.indexOf('g' + MP.grade + '_') === 0).map(k => b[k])); };
+  const gameAllowedToday = () => S.settings.gameFree || (((S.days || {})[E.dayKey(now())] || {}).n || 0) >= (S.settings.seriesLen || 5);
+  const dzBest = (dzId) => { const b = (S.games && S.games.best) || {}; const L = (MP.games._dz[dzId] || []).map(f => f().id); return L.length ? Math.max(0, ...L.map(id => b[id] || 0)) : gameBest(); };
+  function dzGameBtn(dz, dt) {
+    if (!gamesOn() || !dz.topics.some(tp => tp.skills.some(MP.isReady))) return '';
+    if (!dt.passed) return '<span class="dzgame lk" title="Zdaj test działu, żeby odblokować grę" aria-label="Gra zablokowana – zdaj test działu">🔒🎮</span>';
+    const b = dzBest(dz.id);
+    return '<button type="button" class="dzgame" data-act="dzgame" data-dz="' + dz.id + '" aria-label="Zagraj w grę z działu ' + esc(dz.name) + '">🎮' + (b ? ' <small>' + b + '</small>' : '') + '</button>';
+  }
+  function dzGamesCount() {
+    if (!gamesOn()) return '';
+    const all = MP.DZIALY.filter(dz => dz.topics.some(tp => tp.skills.some(MP.isReady))); const un = all.filter(dz => E.dzialTest(S, dz).passed).length;
+    return '<p class="small muted" style="margin:8px 0 0">🎮 Odblokowane gry: <b>' + un + ' z ' + all.length + '</b>' + (un ? ' – kliknij 🎮 przy dziale' + (S.settings.gameFree ? '' : ' (po jednej serii zadań dziennie)') : ' – zdaj test działu, żeby odblokować pierwszą') + '</p>';
   }
   function vGame() { return '<div class="lesson"><section class="bigcard" id="gamebox"></section></div>'; }
   function afterGameRender() {
     const box = document.getElementById('gamebox'); if (!box) return;
-    const g = S.games || (S.games = { n: 0, best: {} }); const def = MP.games.pick(MP.grade);
+    const g = S.games || (S.games = { n: 0, best: {} }); const dzId = view.dz || (view.sum && view.sum.game && view.sum.game.dz); const def = MP.games.pick(MP.grade, dzId);
     MP.games.mount(box, def, { grade: MP.grade, best: g.best[def.id] || 0, onEnd: (r) => {
       if (!r.skipped) { g.n = (g.n || 0) + 1; g.best[r.gid] = Math.max(g.best[r.gid] || 0, r.score); }
       if (view.sum) view.sum.gameDone = true; save();
@@ -435,7 +451,7 @@
   function lessonButtons(it, c, s) {
     if (c.done) return '<button class="btn pri" data-act="next" id="nextbtn">Dalej →</button>';
     let b = '';
-    const needCheck = ['input', 'fill', 'multi', 'choice', 'why', 'error'].includes(it.type) || MP.ix.has(it.type);
+    const needCheck = ['input', 'fill', 'multi', 'choice', 'why', 'error', 'pf', 'ab', 'tn'].includes(it.type) || MP.ix.has(it.type);
     if (needCheck) b += '<button class="btn pri" data-act="checkans">Sprawdź</button>';
     if (s.hintsAllowed) {
       if (c.hints < 3) b += '<button class="btn" data-act="hint">Wskazówka ' + (c.hints + 1) + ' z 3</button>';
@@ -457,7 +473,7 @@
         let cls = 'opt'; if (examMode && +val === i) cls += ' sel';
         if (!examMode && c && !c.done && c.sel === i) cls += ' sel';
         if (fx && c && c.picked && c.picked.includes(i)) cls += ' sel';
-        else if (!examMode && c && c.picked) { if (c.picked.includes(i)) cls += i === it.answer.correct ? ' right' : ' wrong'; if (c.done && i === it.answer.correct) cls += ' right'; }
+        else if (!fx && !examMode && c && c.picked) { if (c.picked.includes(i)) cls += i === it.answer.correct ? ' right' : ' wrong'; if (c.done && i === it.answer.correct) cls += ' right'; }
         return '<button class="' + cls + '" data-opt="' + i + '" aria-pressed="' + (!examMode && c ? c.sel === i : +val === i) + '"' + (!examMode && c && (c.done || (c.picked || []).includes(i)) ? ' disabled' : '') + '>' + M(o.label) + '</button>';
       }).join('') + '</div>';
     }
@@ -468,6 +484,13 @@
     if (it.type === 'order') {
       const seq = val || [];
       return '<p class="small muted">Dotknij po kolei. Aby cofnąć, dotknij elementu w ramce.</p><div class="seq" id="seq">' + (seq.length ? seq.map((k, j) => '<button data-unseq="' + j + '"' + disabled + '>' + M(it.items[k]) + '</button>').join('<span class="muted">→</span>') : '<span class="muted small">tu pojawi się Twoja kolejność</span>') + '</div><div class="ord">' + it.items.map((x, k) => '<button data-seq="' + k + '" class="' + (seq.includes(k) ? 'used' : '') + '"' + (seq.includes(k) ? ' disabled' : disabled) + '>' + M(x) + '</button>').join('') + '</div>';
+    }
+    if (ROWS.includes(it.type)) { // P/F, „dokończ zdanie” (A/B, C/D), TAK/NIE z uzasadnieniem
+      const v = Array.isArray(val) ? val : []; const showMarks = !examMode && c && c.done && !fx; const A = it.answer.correct;
+      return '<div class="rows r-' + it.type + '">' + it.rows.map((rw, i) => {
+        const mk = showMarks ? (v[i] === A[i] ? ' rok' : ' rno') : '';
+        return '<div class="rrow' + mk + '"><div class="rq">' + M(rw.q) + '</div><div class="ropts" role="group" aria-label="' + esc(U.plain(rw.q)) + '">' + rw.opts.map((o, j) => '<button type="button" class="ropt' + (v[i] === j ? ' sel' : '') + (showMarks && j === A[i] && v[i] !== j ? ' right' : '') + '" data-rsel="' + i + ':' + j + '" aria-pressed="' + (v[i] === j) + '"' + disabled + '>' + M(o) + '</button>').join('') + '</div></div>';
+      }).join('') + '</div>';
     }
     if (it.type === 'match') {
       const m = val || {};
@@ -494,7 +517,9 @@
       keys: { frac: g >= 4 || fracNeed, mixed: g >= 4 || fracNeed, comma: g >= 5 || dec || !!(v && !Number.isInteger(v.n)), neg: g >= 6 || !!(v && v.n < 0) || !!it.allowNeg }
     };
   }
+  const ROWS = ['pf', 'ab', 'tn'];
   function readResp(it) {
+    if (ROWS.includes(it.type)) { const s = S.session && S.session.cur; return s && Array.isArray(s.resp) ? s.resp.slice() : []; }
     if (it.type === 'input' || it.type === 'fill') return MP.mf.read($app);
     if (MP.ix.has(it.type)) { const s = S.session && S.session.cur; return s ? (s.draft != null ? s.draft : s.resp) : null; }
     if (it.type === 'match') { const o = {}; $app.querySelectorAll('[data-match]').forEach(sel => { if (sel.value !== '') o[+sel.dataset.match] = +sel.value; }); return o; }
@@ -557,8 +582,9 @@
       const er = MP.err(card.code || 'unknown');
       let h = '<section class="bigcard remed"><h2>Zatrzymajmy się na chwilę</h2>';
       if (card.reason === 'probe') h += '<p>Ten temat korzysta z umiejętności <b>' + esc(skName(card.skill)) + '</b>. Zróbmy kilka zadań na rozgrzewkę – to ułatwi resztę lekcji.</p>';
+      else if (!card.code || card.code === 'unknown' || card.code === 'calc') h += '<p>' + (NM() ? esc(NM()) + ', w' : 'W') + 'idzę, że ' + esc(skName(card.skill)) + ' sprawia teraz trochę kłopotu. Nic nie szkodzi – zatrzymajmy się i zobaczmy przykład krok po kroku.</p>'; // nieznany błąd: nie nazywamy go „częstą pomyłką”
       else h += '<p>' + (NM() ? esc(NM()) + ', w' : 'W') + 'idzę, że kilka razy pojawił się ten sam kłopot: <b>' + esc(er.title.toLowerCase()) + '</b>. To bardzo częsta pomyłka – spróbujmy spojrzeć na to inaczej.</p>';
-      const altTxt = er.alt || (card.reason === 'probe' && tp ? null : er.kid);
+      const altTxt = (card.code === 'unknown' || !card.code) && card.reason !== 'probe' ? 'Rozpisz zadanie na mniejsze kroki i poproś o wskazówkę, jeśli utkniesz. Poniżej jest przykład.' : er.alt || (card.reason === 'probe' && tp ? null : er.kid);
       if (altTxt) h += '<div class="fb info"><b>Inaczej:</b> ' + M(altTxt) + '</div>';
       if (card.reason === 'probe' && tp) h += '<div class="ex">' + M(tp.explain) + '</div>';
       // przykład krok po kroku wygenerowany na nowo (łatwy)
@@ -604,6 +630,7 @@
       if (ii.via) resp = ii.raw;
     }
     if (MP.ix.has(it.type) && optIdx === undefined) { const msg = MP.ix.incomplete(it, resp); if (msg) { c.fb = '<div class="fb info">' + msg + ' Potem kliknij „Sprawdź".</div>'; return rerenderLesson(); } c.draft = null; }
+    if (ROWS.includes(it.type) && (resp.length < it.rows.length || it.rows.some((_, i) => resp[i] === undefined || resp[i] === null))) { c.fb = '<div class="fb info">Zaznacz odpowiedź w ' + (it.rows.length > 1 ? 'każdym wierszu' : 'wierszu') + ', a potem kliknij „Sprawdź”.</div>'; return rerenderLesson(); }
     if (it.type === 'multi' && resp.some(x => !String(x).trim())) { c.resp = resp; c.fb = '<div class="fb info">Uzupełnij wszystkie pola.</div>'; return rerenderLesson(); }
     const res = I.check(it, resp);
     c.resp = optIdx !== undefined ? c.resp : resp;
@@ -653,7 +680,7 @@
         if (it.expl) fb += '<p>' + M(it.expl) + '</p>';
         if (conceptual && level >= 2) { const vz = MP.viz.forItem(it, code); if (vz) fb += '<div class="fbviz"><b>Zobacz to na rysunku</b>' + vz.html + '</div>'; }
         if (conceptual && level >= 3) fb += '<p><b>Ten sam kłopot pojawia się już kolejny raz.</b> Za chwilę pokażę rozwiązany przykład krok po kroku i kilka łatwiejszych zadań.</p>';
-        if (queued) fb += '<p class="small"><b>Następne zadanie będzie podobne</b> – z innymi liczbami. Spróbuj tym samym sposobem.</p>';
+        if (queued) fb += '<p class="small">Za chwilę <b>podobne zadanie</b> – spróbuj tak samo.</p>';
       } else if (c.attempts >= 3 || twoOpt || s.mode === 'check' || s.mode === 'mastery') {
         c.done = true; c.solShown = s.mode !== 'mastery';
         if (it.type === 'error' && it.errorWhy) fb += '<p><b>Błąd był w kroku ' + (it.answer.correct + 1) + ':</b> ' + M(it.errorWhy) + '</p>';
@@ -711,6 +738,7 @@
     if (sum.mode === 'repair' && sum.repair) h += '<p>' + (sum.repair.good ? 'Ostatnie zadania poszły samodzielnie i bezbłędnie. Możesz iść dalej.' : 'Ostatnie zadania jeszcze sprawiały kłopot. Zrobimy kolejną rundę – z innym wyjaśnieniem.') + '</p>';
     if (sum.badges && sum.badges.length) h += '<p class="newbadge"><span class="ico">★</span> Nowa odznaka: <b>' + sum.badges.map(esc).join(', ') + '</b></p>';
     if (sum.game && !sum.gameDone && MP.games) h += '<div class="goffer"><p><b>' + esc(sum.game.why) + '! 🎉</b>' + (sum.game.topic ? ' (' + esc(sum.game.topic) + ')' : '') + '<br>W nagrodę możesz zagrać w krótką minigrę – ' + MP.games.DURATION + ' sekund.</p><div class="bar2"><button class="btn pri" data-act="game">Zagram! 🎮</button><button class="btn ghost" data-act="nogame">Nie teraz</button></div></div>';
+    else if (!isTest && gamesOn() && gameAllowedToday() && MP.DZIALY.some(dz => E.dzialTest(S, dz).passed)) h += '<p class="small" style="margin:10px 0">🎮 Seria zrobiona – możesz zagrać w odblokowane gry. Znajdziesz je na mapie działów przy zaliczonych działach.</p>';
     if (isTest) h += answersList(sum.results);
     else {
       h += '<p>Zrobione zadania: <b>' + sum.n + '</b></p>';
@@ -754,7 +782,8 @@
   }
 
   // ---------- SPRAWDZIAN ----------
-  function vPrep() {
+  function vPrep() { return e8CardHTML() + vPrep0(); }
+  function vPrep0() {
     const P = S.prep;
     if (!P) {
       let h = '<h1>Przygotuj się do sprawdzianu</h1><p>Wybierz tematy, z których masz sprawdzian. Najpierw zrobimy krótki test diagnostyczny, potem ułożę plan powtórki, a na koniec próbny sprawdzian z limitem czasu.</p><form id="prepform" class="stack">';
@@ -788,23 +817,24 @@
     h += '<p style="margin-top:16px"><button class="btn ghost" data-act="prepcancel">Zakończ przygotowania</button></p>';
     return h;
   }
+  const EX = () => (S.e8 && S.e8.exam) || (S.prep && S.prep.exam) || null; // trwający sprawdzian albo próbny egzamin
   const nearest = (m) => [10, 15, 20, 25, 30, 40, 45, 60].reduce((a, b) => Math.abs(b - m) < Math.abs(a - m) ? b : a, 10);
   function vExam() {
-    const X = S.prep && S.prep.exam; if (!X) return '<p>Brak sprawdzianu.</p>';
+    const X = EX(); if (!X) return '<p>Brak sprawdzianu.</p>';
     const i = X.cur || 0; const it = E.buildItem(X.specs[i]);
     let h = '<div class="lesson"><div class="lhead"><span class="timer" id="timer">--:--</span><div class="qnav" style="flex:1">' + X.specs.map((sp, j) => '<button data-qn="' + j + '" class="' + (X.answers[j] !== undefined && X.answers[j] !== '' ? 'a ' : '') + (j === i ? 'c' : '') + '">' + (j + 1) + '</button>').join('') + '</div></div>';
-    h += '<section class="card task"><div class="tag"><span class="chip">Zadanie ' + (i + 1) + ' z ' + X.specs.length + '</span><span>' + X.specs[i].d + ' ' + U.pl(X.specs[i].d, 'punkt', 'punkty', 'punktów') + '</span></div><div class="q">' + M(it.prompt) + '</div>' + (it.visual || '');
+    h += '<section class="card task"><div class="tag"><span class="chip">Zadanie ' + (i + 1) + ' z ' + X.specs.length + '</span><span>' + (X.specs[i].pts || X.specs[i].d) + ' ' + U.pl(X.specs[i].pts || X.specs[i].d, 'punkt', 'punkty', 'punktów') + '</span></div><div class="q">' + M(it.prompt) + '</div>' + (it.visual || '');
     if (it.type === 'error') h += '<ol class="steps">' + it.steps.map(x => '<li>' + M(x) + '</li>').join('') + '</ol>';
     h += '<div class="answer" id="ans">' + answerWidget(it, null, true, X.answers[i]) + '</div><div class="bar2">' + (i > 0 ? '<button class="btn" data-act="exprev">← Poprzednie</button>' : '') + (i < X.specs.length - 1 ? '<button class="btn pri" data-act="exnext">Następne →</button>' : '') + '<button class="btn ' + (i === X.specs.length - 1 ? 'pri' : 'ghost') + '" data-act="exfinish">Zakończ i sprawdź</button></div></section></div>';
     return h;
   }
   function examSaveCur() {
-    const X = S.prep.exam; const i = X.cur || 0; const it = E.buildItem(X.specs[i]);
+    const X = EX(); const i = X.cur || 0; const it = E.buildItem(X.specs[i]);
     if (it.type === 'input' || it.type === 'fill' || it.type === 'multi') X.answers[i] = readResp(it);
     save();
   }
   function afterExamRender() {
-    const X = S.prep.exam; const tEl = document.getElementById('timer');
+    const X = EX(); const tEl = document.getElementById('timer');
     const tick = () => { const left = X.start + X.limit * 60000 - now(); if (left <= 0) { clearInterval(examTimer); examSaveCur(); finishExam(true); return; } const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60; tEl.textContent = m + ':' + String(s).padStart(2, '0'); tEl.className = 'timer' + (left < 120000 ? ' low' : ''); };
     tick(); examTimer = setInterval(tick, 1000);
     const inp = document.getElementById('inp'); if (inp) { const pv = document.getElementById('pv'); MP.mf.bind($app, (v) => { X.answers[X.cur || 0] = v; }, null, (v) => { if (pv) pv.innerHTML = previewHTML(v); }); }
@@ -812,6 +842,7 @@
     const xi = E.buildItem(X.specs[X.cur || 0]); if (MP.ix.has(xi.type)) MP.ix.bind($app, xi, () => X.answers[X.cur || 0], (v) => { X.answers[X.cur || 0] = v; });
   }
   function finishExam(auto) {
+    if (S.e8 && S.e8.exam) return finishE8(auto);
     const P = S.prep, X = P.exam; clearInterval(examTimer);
     const items = X.specs.map(E.buildItem);
     const sc = E.scoreExam(items, X.specs.map((_, i) => X.answers[i]));
@@ -823,12 +854,31 @@
     save(); badgesCheck();
     go('examres', { idx: S.exams.length - 1 });
   }
+  // ---------- PRÓBNY EGZAMIN ÓSMOKLASISTY (kl. 7–8) ----------
+  function finishE8(auto) {
+    clearInterval(examTimer); const X = S.e8.exam; const items = X.specs.map(E.buildItem);
+    const sc = E.scoreExam(items, X.specs.map((_, i) => X.answers[i]), X.specs.map(sp => sp.pts || 1)); const t = now();
+    sc.detail.forEach((d, i) => { d.cat = X.specs[i].cat; d.open = !!X.specs[i].open; });
+    const res = { t, e8: true, grade: MP.grade, topics: ['Egzamin ósmoklasisty'], pct: sc.pct, pts: sc.pts, max: sc.max, dur: Math.round((t - X.start) / 1000), limit: X.limit, auto: !!auto, specs: X.specs, answers: X.answers, detail: sc.detail };
+    S.exams.push(res); if (S.exams.length > 20) S.exams.shift(); S.e8.exam = null; save(); badgesCheck();
+    go('examres', { idx: S.exams.length - 1 });
+  }
+  function e8CardHTML() {
+    if (!MP.E8 || MP.grade < 7) return '';
+    const past = S.exams.map((x, i) => [x, i]).filter(([x]) => x.e8).slice(-5);
+    let h = '<section class="card e8card" style="margin-bottom:18px"><h2>🎓 Próbny egzamin ósmoklasisty</h2><p>21 zadań w układzie arkusza CKE: 15 zamkniętych (wybór A–D, prawda/fałsz, „dokończ zdanie”, TAK/NIE z uzasadnieniem) i 6 otwartych. Razem 30 punktów. Materiał z klas 4–' + MP.grade + '; za każdym razem inne zadania.</p>';
+    if (S.e8 && S.e8.exam) h += '<div class="bar2"><button class="btn pri" data-act="e8resume">Wróć do egzaminu →</button></div>';
+    else h += '<div class="row" style="gap:10px;flex-wrap:wrap;align-items:center"><label class="row">Czas: <select id="e8tl" class="btn sm"><option value="125">125 min (standardowo)</option><option value="170">170 min (czas wydłużony)</option></select></label><button class="btn pri" data-act="e8start">Rozpocznij egzamin</button></div><p class="small muted" style="margin-top:8px">W zadaniach otwartych wpisujesz wynik – na prawdziwym egzaminie trzeba też zapisać obliczenia, więc licz na kartce.</p>';
+    if (past.length) h += '<p class="small" style="margin-top:10px">Twoje wyniki: ' + past.map(([x, i]) => '<button class="btn sm ghost" data-examres="' + i + '">' + new Date(x.t).toLocaleDateString('pl-PL') + ': ' + x.pts + '/' + x.max + ' pkt</button>').join(' ') + '</p>';
+    return h + '</section>';
+  }
   function respLabel(it, a) {
     if (a === undefined || a === null || a === '' || (Array.isArray(a) && !a.length)) return '<i class="muted">brak odpowiedzi</i>';
     if (it.type === 'choice' || it.type === 'why' || it.type === 'error') return M(it.options[+a] ? it.options[+a].label : '?');
     if (it.type === 'order') return a.map(k => M(it.items[k])).join(' → ');
+    if (ROWS.includes(it.type)) return it.rows.map((rw, i) => a[i] != null ? M(rw.opts[a[i]]) : '?').join(' · ');
     if (it.type === 'match') return it.left.map((l, i) => M(l) + ' = ' + (a[i] !== undefined ? M(it.right[a[i]]) : '?')).join('; ');
-    if (it.type === 'multi') return a.map(esc).join(' · ');
+    if (it.type === 'multi') return it.labels && it.labels.length === a.length ? it.labels.map((l, i) => esc(l) + ': ' + esc(a[i] || '?')).join(', ') : a.map(esc).join(', ');
     if (typeof a === 'object') return 'odpowiedź na rysunku';
     return M(esc(a));
   }
@@ -837,8 +887,9 @@
     if (A.kind === 'num') return M(it.fmt ? it.fmt(A.value) : (it.dec || A.form === 'decimal') ? U.fmtNum(A.value) : U.fmtF(A.value));
     if (A.kind === 'choice') return M(it.options[A.correct].label);
     if (A.kind === 'order') return A.seq.map(k => M(it.items[k])).join(' → ');
+    if (A.kind === 'rows') return it.rows.map((rw, i) => M(rw.opts[A.correct[i]])).join(' · ');
     if (A.kind === 'match') return it.left.map((l, i) => M(l) + ' = ' + M(it.right[A.pairs[i]])).join('; ');
-    if (A.kind === 'multi') return A.values.map(v => M(U.fmtNum(v))).join(' · ');
+    if (A.kind === 'multi') return it.labels && it.labels.length === A.values.length ? it.labels.map((l, i) => esc(l) + ': ' + M(U.fmtNum(A.values[i]))).join(', ') : A.values.map(v => M(U.fmtNum(v))).join(', '); // „1 · 1” wyglądało jak mnożenie
     const sg = (v) => v < 0 ? '−' + -v : String(v);
     if (A.kind === 'pos') return M(it.axis && it.axis.labelFn === 'frac' ? U.fmtF(A.value) : U.fmtNum(A.value)) + ' (znacznik w tym miejscu osi)';
     if (A.kind === 'point') return '(' + sg(A.x) + ', ' + sg(A.y) + ')';
@@ -853,11 +904,17 @@
   function vExamRes(idx) {
     const x = S.exams[idx]; if (!x) return '<p>Brak wyniku.</p>';
     const items = x.specs.map(E.buildItem);
-    let h = '<div class="crumbs"><button data-go2="sprawdzian">Sprawdzian</button> ›</div><h1>Wynik próbnego sprawdzianu</h1>';
-    h += '<section class="grid3"><div class="card stat"><b>' + x.pts + ' / ' + x.max + ' pkt</b><span>' + x.pct + '%</span></div><div class="card stat"><b>' + fmtMin(x.dur) + '</b><span>czas (limit ' + x.limit + ' min)' + (x.auto ? ' – czas minął' : '') + '</span></div>' + (S.settings.showGrade ? '<div class="card stat"><b style="font-size:20px">' + E.gradeFor(x.pct) + '</b><span>orientacyjnie, wg progów: 30% / 50% / 75% / 90% / 98%. Twoja szkoła może mieć inne progi.</span></div>' : '') + '</section>';
+    let h = '<div class="crumbs"><button data-go2="sprawdzian">Sprawdzian</button> ›</div><h1>' + (x.e8 ? 'Wynik próbnego egzaminu ósmoklasisty' : 'Wynik próbnego sprawdzianu') + '</h1>';
+    h += '<section class="grid3"><div class="card stat"><b>' + x.pts + ' / ' + x.max + ' pkt</b><span>' + x.pct + '%</span></div><div class="card stat"><b>' + fmtMin(x.dur) + '</b><span>czas (limit ' + x.limit + ' min)' + (x.auto ? ' – czas minął' : '') + '</span></div>' + (S.settings.showGrade && !x.e8 ? '<div class="card stat"><b style="font-size:20px">' + E.gradeFor(x.pct) + '</b><span>orientacyjnie, wg progów: 30% / 50% / 75% / 90% / 98%. Twoja szkoła może mieć inne progi.</span></div>' : '') + '</section>';
     const bySkill = {}; x.detail.forEach((d, i) => { const k = d.skill; bySkill[k] = bySkill[k] || { got: 0, max: 0, codes: [] }; bySkill[k].got += d.got; bySkill[k].max += d.max; if (!d.ok && d.code && d.code !== 'empty') bySkill[k].codes.push(d.code); });
     const weak = Object.keys(bySkill).filter(k => bySkill[k].got < bySkill[k].max);
-    h += '<section class="card" style="margin-top:16px"><h2>Co jeszcze warto powtórzyć</h2>' + (weak.length ? '<div class="list">' + weak.map(k => '<div class="li" style="cursor:default"><span class="t"><b>' + esc(skName(k)) + '</b><small>' + bySkill[k].got + ' z ' + bySkill[k].max + ' pkt' + (bySkill[k].codes.length ? ' · ' + bySkill[k].codes.map(c => MP.err(c).title).filter((v, i, a) => a.indexOf(v) === i).join(', ') : '') + '</small></span></div>').join('') + '</div><div class="bar2"><button class="btn pri" data-act="reviewweak" data-skills="' + weak.join(',') + '">Powtórz te umiejętności →</button></div>' : '<p>Wszystko na maksa – możesz iść na sprawdzian spokojnie!</p>') + '</section>';
+    if (x.e8) { // wynik w działach egzaminu + zadania zamknięte/otwarte
+      const C = {}; x.detail.forEach(d => { const c = d.cat || 'Inne'; C[c] = C[c] || { got: 0, max: 0 }; C[c].got += d.got; C[c].max += d.max; });
+      const cl = x.detail.filter(d => !d.open), op = x.detail.filter(d => d.open);
+      h += '<section class="card" style="margin-top:16px"><h2>Wynik w działach</h2><p class="small muted">Zadania zamknięte: ' + cl.reduce((a, d) => a + d.got, 0) + '/' + cl.reduce((a, d) => a + d.max, 0) + ' pkt · otwarte: ' + op.reduce((a, d) => a + d.got, 0) + '/' + op.reduce((a, d) => a + d.max, 0) + ' pkt</p><div class="list">' + Object.keys(C).sort((a, b) => C[a].got / C[a].max - C[b].got / C[b].max).map(c => { const pc = Math.round(C[c].got / C[c].max * 100); return '<div class="li" style="cursor:default"><span class="t"><b>' + esc(c) + '</b><small>' + C[c].got + ' z ' + C[c].max + ' pkt</small></span><span class="chip ' + (pc >= 75 ? 'done' : pc >= 50 ? 'progress' : 'review') + '">' + pc + '%</span></div>'; }).join('') + '</div></section>';
+    }
+    const weakIn = x.e8 ? weak.filter(k => MP.SKILL_ORDER.includes(k) && MP.isReady(k)) : weak;
+    h += '<section class="card" style="margin-top:16px"><h2>Co jeszcze warto powtórzyć</h2>' + (weak.length ? '<div class="list">' + weak.map(k => '<div class="li" style="cursor:default"><span class="t"><b>' + esc(skName(k)) + '</b><small>' + bySkill[k].got + ' z ' + bySkill[k].max + ' pkt' + (bySkill[k].codes.length ? ' · ' + bySkill[k].codes.map(c => MP.err(c).title).filter((v, i, a) => a.indexOf(v) === i).join(', ') : '') + '</small></span></div>').join('') + '</div>' + (weakIn.length ? '<div class="bar2"><button class="btn pri" data-act="reviewweak" data-skills="' + weakIn.join(',') + '">Powtórz te umiejętności →</button></div>' : x.e8 ? '<p class="small muted">Te umiejętności są z wcześniejszych klas – powtórz je w wersji z odpowiedniej klasy albo poproś o pomoc nauczyciela.</p>' : '') : '<p>' + (x.e8 ? 'Wszystko na maksa – świetny wynik!' : 'Wszystko na maksa – możesz iść na sprawdzian spokojnie!') + '</p>') + '</section>';
     h += '<section class="card" style="margin-top:16px"><h2>Analiza zadań</h2><div class="list">';
     items.forEach((it, i) => { const d = x.detail[i]; h += '<details' + (d.ok ? '' : ' open') + '><summary>Zadanie ' + (i + 1) + ': ' + d.got + '/' + d.max + ' pkt ' + (d.ok ? '✓' : '') + '</summary><div class="q" style="font-size:18px">' + M(it.prompt) + '</div>' + (it.visual || '') + '<p>Twoja odpowiedź: ' + respLabel(it, x.answers[i]) + '<br>Poprawna odpowiedź: <b>' + correctLabel(it) + '</b></p>' + (!d.ok && d.code && d.code !== 'empty' ? '<div class="fb no"><b>' + esc(MP.err(d.code).title) + '.</b> ' + M(MP.err(d.code).kid) + '</div>' : '') + '<div class="sol"><ol>' + it.sol.map(s => '<li>' + M(s) + '</li>').join('') + '</ol></div></details>'; });
     h += '</div></section>';
@@ -869,7 +926,7 @@
   const linkForm = (pr) => '<form id="linkform" data-id="' + pr.id + '" class="card" style="margin:6px 0 10px;background:var(--paper2,#f6f7fb)"><label for="lem"><b>Adres Gmail / konta Google dziecka (' + esc(pr.name) + ')</b></label><p class="small muted" style="margin:4px 0 8px">Dziecko zaloguje się tym kontem na tej stronie i zobaczy tylko swoje lekcje – bez panelu rodzica i bez innych dzieci. Postępy będą widoczne tutaj.</p><div class="row"><input id="lem" type="email" autocomplete="off" value="' + esc(pr.email || '') + '" placeholder="np. kuba.nowak@gmail.com" style="flex:1;min-width:200px"><button class="btn sm pri" type="submit">Zapisz</button>' + (pr.email ? '<button class="btn sm ghost" type="button" data-punlink="' + pr.id + '">Odłącz konto</button>' : '') + '<button class="btn sm ghost" type="button" data-act="linkcancel">Anuluj</button></div><p class="small" id="lemmsg" role="status"></p></form>';
   function kidSettingsLearnHTML() {
     let h = '';
-    h += '<section class="card" style="margin-top:16px"><h2>Nauka i dane</h2><div class="stack"><label class="row">Zadań w jednej serii: <select id="slen" class="btn sm">' + [3, 5, 8, 10].map(n => '<option' + ((S.settings.seriesLen || 5) === n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label><p class="small muted" style="margin:-6px 0 0">Po serii dziecko wybiera: jeszcze jedna seria albo koniec. Ile serii potrzeba do opanowania, zależy od tego, jak dziecku idzie.</p><label class="check"><input type="checkbox" id="sgames"' + (S.settings.games !== false ? ' checked' : '') + '><span>Minigra w nagrodę po opanowaniu tematu (40 s, zawsze można pominąć)</span></label><p class="small muted" style="margin:-6px 0 0">Gra ćwiczy materiał z klasy dziecka. <button class="btn sm ghost" data-act="gamedemo">Wypróbuj grę</button></p><label class="check"><input type="checkbox" id="sgrade"' + (S.settings.showGrade ? ' checked' : '') + '><span>Pokazuj orientacyjną ocenę szkolną po próbnym sprawdzianie</span></label>';
+    h += '<section class="card" style="margin-top:16px"><h2>Nauka i dane</h2><div class="stack"><label class="row">Zadań w jednej serii: <select id="slen" class="btn sm">' + [3, 5, 8, 10].map(n => '<option' + ((S.settings.seriesLen || 5) === n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label><p class="small muted" style="margin:-6px 0 0">Po serii dziecko wybiera: jeszcze jedna seria albo koniec. Ile serii potrzeba do opanowania, zależy od tego, jak dziecku idzie.</p><label class="check"><input type="checkbox" id="sgames"' + (S.settings.games !== false ? ' checked' : '') + '><span>Minigra w nagrodę po opanowaniu tematu (40 s, zawsze można pominąć)</span></label><label class="check"><input type="checkbox" id="sgamefree"' + (S.settings.gameFree ? ' checked' : '') + '><span>Odblokowane gry na mapie działów bez limitu (domyślnie: dostępne po jednej serii zadań danego dnia)</span></label><p class="small muted" style="margin:-6px 0 0">Gra ćwiczy materiał z klasy dziecka. <button class="btn sm ghost" data-act="gamedemo">Wypróbuj grę</button></p><label class="check"><input type="checkbox" id="sgrade"' + (S.settings.showGrade ? ' checked' : '') + '><span>Pokazuj orientacyjną ocenę szkolną po próbnym sprawdzianie</span></label>';
     h += '<details><summary>Kod postępów (kopia zapasowa / przeniesienie na inne urządzenie)</summary><p class="small muted">Skopiuj kod i zachowaj go. Na innym urządzeniu wklej go poniżej i kliknij „Wczytaj". Kod zawiera tylko postępy w nauce.</p><textarea id="code" readonly></textarea><div class="bar2"><button class="btn sm" data-act="mkcode">Pokaż kod</button><button class="btn sm" data-act="copycode">Kopiuj</button></div><textarea id="incode" placeholder="Wklej tu kod postępów"></textarea><div class="bar2"><button class="btn sm" data-act="loadcode">Wczytaj kod</button></div><p id="codemsg" class="small"></p></details>';
     h += '<div><button class="btn sm ghost" data-act="reset">Wyczyść wszystkie postępy…</button></div></div></section>';
     return h;
@@ -1144,6 +1201,7 @@
   $app.addEventListener('change', (e) => {
     if (e.target.id === 'slen') { S.settings.seriesLen = +e.target.value; save(); }
     if (e.target.id === 'sgames') { S.settings.games = !!e.target.checked; save(); }
+    if (e.target.id === 'sgamefree') { S.settings.gameFree = !!e.target.checked; save(); }
     if (e.target.classList && e.target.classList.contains('alldz')) { const dd = e.target.closest('details'); dd.open = true; dd.querySelectorAll('input[name=t]').forEach(x => { x.checked = e.target.checked; }); }
     if (e.target.id === 'sgrade') { S.settings.showGrade = e.target.checked; save(); }
     if (e.target.id === 'tl' && S.prep) { S.prep.timeLimit = +e.target.value; save(); }
@@ -1196,17 +1254,22 @@
     if (d.examres !== undefined) return go('examres', { idx: +d.examres });
     // (stare przyciski znaków zastąpione klawiaturą matematyczną – mathinput.js)
     if (d.opt !== undefined) {
-      if (view.name === 'exam') { S.prep.exam.answers[S.prep.exam.cur || 0] = +d.opt; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
+      if (view.name === 'exam') { EX().answers[EX().cur || 0] = +d.opt; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
       { const c = S.session && S.session.cur; if (!c || c.done) return; c.sel = +d.opt; if (c.fb && /fb info/.test(c.fb)) c.fb = null; rerenderLesson(); const cb = $app.querySelector('[data-act=checkans]'); if (cb) cb.focus({ preventScroll: true }); return; }
     }
+    if (d.rsel !== undefined) {
+      const [ri, rj] = d.rsel.split(':').map(Number);
+      if (view.name === 'exam') { const X = EX(); const ei = X.cur || 0; const a = Array.isArray(X.answers[ei]) ? X.answers[ei].slice() : []; a[ri] = rj; X.answers[ei] = a; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
+      const c = S.session && S.session.cur; if (!c || c.done) return; const a = Array.isArray(c.resp) ? c.resp.slice() : []; a[ri] = rj; c.resp = a; if (c.fb && /fb (info|no)/.test(c.fb)) c.fb = null; rerenderLesson(); return;
+    }
     if (d.seq !== undefined || d.unseq !== undefined) {
-      const tgt = view.name === 'exam' ? S.prep.exam.answers : null; const ei = view.name === 'exam' ? (S.prep.exam.cur || 0) : null;
+      const tgt = view.name === 'exam' ? EX().answers : null; const ei = view.name === 'exam' ? (EX().cur || 0) : null;
       let seq = (view.name === 'exam' ? tgt[ei] : S.session.cur.resp) || [];
       seq = seq.slice(); if (d.seq !== undefined) seq.push(+d.seq); else seq.splice(+d.unseq, 1);
       if (view.name === 'exam') { tgt[ei] = seq; save(); $app.innerHTML = vExam(); afterExamRender(); } else { S.session.cur.resp = seq; S.session.cur.fb = null; rerenderLesson(); }
       return;
     }
-    if (d.qn !== undefined) { examSaveCur(); S.prep.exam.cur = +d.qn; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
+    if (d.qn !== undefined) { examSaveCur(); EX().cur = +d.qn; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
     const act = d.act; if (!act) return;
     if (act === 'rec') { const r = E.recommend(S, now()); if (r.kind === 'resume') { return go('lesson', { from: 'start' }); } if (r.kind === 'review') return startLesson({ mode: 'review', skills: r.skills }, 'start'); if (r.kind === 'learn') return startLesson({ mode: 'learn', skill: r.skill }, 'start'); if (r.kind === 'chtest') return startChtest(r.dz); if (r.kind === 'repair') return startLesson({ mode: 'repair', skill: r.skill }, 'start'); return; }
     if (act === 'chtest') return startChtest(d.dz);
@@ -1221,7 +1284,8 @@
     if (act === 'cardnext') { advance(); save(); return rerenderLesson(); }
     if (act === 'game') { view = { name: 'game', from: view.from, sum: view.sum, back: view }; render(); window.scrollTo(0, 0); return; }
     if (act === 'nogame') { if (view.sum) view.sum.gameDone = true; return render(); }
-    if (act === 'gamedemo') { view = { name: 'game', back: view }; render(); window.scrollTo(0, 0); return; }
+    if (act === 'dzgame') { if (!gameAllowedToday()) { toast('Najpierw zrób dziś jedną serię zadań – potem gra! 💪'); return; } view = { name: 'game', dz: d.dz, back: { name: 'start' } }; render(); window.scrollTo(0, 0); return; }
+    if (act === 'gamedemo') { const L = MP.DZIALY.filter(z => MP.games.forDz(z.id)); view = { name: 'game', dz: L.length ? L[Math.floor(Math.random() * L.length)].id : null, back: view }; render(); window.scrollTo(0, 0); return; }
     if (act === 'next') { advance(); save(); if (view.name === 'summary') return render(); return rerenderLesson(); }
     if (act === 'checkans') return onCheck();
     if (act === 'hint') { const c = S.session.cur; const it = curItem(); if (it.type === 'input' || it.type === 'fill' || it.type === 'multi' || it.type === 'match') c.resp = readResp(it); c.hints++; save(); return rerenderLesson(); }
@@ -1245,9 +1309,11 @@
     if (act === 'prepdiag') return startLesson({ mode: 'diag', fixed: S.prep.diagSpecs, title: 'Test diagnostyczny' }, 'sprawdzian');
     if (act === 'prepcancel') return modal('Zakończyć przygotowania? Plan zostanie usunięty, wyniki próbnych sprawdzianów zostaną zachowane.', () => { S.prep = null; save(); render(); });
     if (act === 'prepcheck') { const ids = S.prep.plan.map(p => p.skill); startLesson({ mode: 'check', skills: ids, max: 6 }, 'sprawdzian'); S.session.prepCheck = true; save(); return; }
+    if (act === 'e8start') { if (S.prep && S.prep.exam) return toast('Najpierw dokończ próbny sprawdzian.'); const tl = +(document.getElementById('e8tl') || {}).value || 125; S.e8 = S.e8 || {}; S.e8.exam = { specs: MP.E8.examSpecs(MP.grade), answers: {}, start: now(), limit: tl, cur: 0 }; save(); return go('exam'); }
+    if (act === 'e8resume') return go('exam');
     if (act === 'examstart') { const tl = +(document.getElementById('tl') || {}).value || S.prep.timeLimit; S.prep.exam = { specs: E.examSpecs(S), answers: {}, start: now(), limit: tl, cur: 0 }; S.prep.phase = 'exam'; save(); return go('exam'); }
-    if (act === 'exnext' || act === 'exprev') { examSaveCur(); S.prep.exam.cur += act === 'exnext' ? 1 : -1; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
-    if (act === 'exfinish') { examSaveCur(); const X = S.prep.exam; const empty = X.specs.filter((_, i) => X.answers[i] === undefined || X.answers[i] === '').length; return modal(empty ? 'Masz ' + empty + ' ' + U.pl(empty, 'zadanie', 'zadania', 'zadań') + ' bez odpowiedzi. Zakończyć sprawdzian?' : 'Zakończyć sprawdzian i zobaczyć wynik?', () => finishExam(false)); }
+    if (act === 'exnext' || act === 'exprev') { examSaveCur(); EX().cur += act === 'exnext' ? 1 : -1; save(); $app.innerHTML = vExam(); afterExamRender(); return; }
+    if (act === 'exfinish') { examSaveCur(); const X = EX(); const empty = X.specs.filter((_, i) => X.answers[i] === undefined || X.answers[i] === '').length; return modal(empty ? 'Masz ' + empty + ' ' + U.pl(empty, 'zadanie', 'zadania', 'zadań') + ' bez odpowiedzi. Zakończyć sprawdzian?' : 'Zakończyć sprawdzian i zobaczyć wynik?', () => finishExam(false)); }
     if (act === 'reviewweak') { const ids = d.skills.split(',').filter(MP.isReady); return startLesson({ mode: 'mixed', skills: ids, max: Math.min(10, ids.length * 3) }, 'sprawdzian'); }
     if (act === 'setpin') { const v = document.getElementById('newpin').value.trim(); if (!/^\d{4,8}$/.test(v)) return toast('PIN: 4–8 cyfr.'); IDX.pin = hash(v); parentOpen = true; MP.store.saveIndex(IDX); toast('PIN ustawiony.'); return render(); }
     if (act === 'delpin') { IDX.pin = null; MP.store.saveIndex(IDX); return render(); }
@@ -1264,7 +1330,7 @@
 
   // ---------- start ----------
   const h0 = location.hash.slice(1); if (TOP[h0]) view = { name: h0 };
-  if (S && S.prep && S.prep.exam && view.name === 'sprawdzian') view = { name: 'exam' };
+  if (S && ((S.prep && S.prep.exam) || (S.e8 && S.e8.exam)) && view.name === 'sprawdzian') view = { name: 'exam' };
   render();
   function onMerged(merged) {
     IDX = merged;

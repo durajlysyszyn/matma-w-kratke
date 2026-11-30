@@ -441,7 +441,7 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
       const a = r.int(2, 9), b = r.int(2, 9), k = r.int(2, 6); const c = a * k, x = b * k;
       if (d < 3) { const form = d === 1 ? a + ' : ' + b + ' = ' + c + ' : x' : '[[' + a + '/' + b + ']] = [[' + c + '/x]]';
         return { prompt: 'Rozwiąż proporcję: ' + form, value: N(x), wrong: [{ v: F(a * c, b), code: 'prop' }, { v: N(c + b - a), code: 'prop' }].filter(w => !U.eq(w.v, N(x)) && U.val(w.v) > 0), hints: ['Iloczyn wyrazów skrajnych = iloczyn wyrazów środkowych.', a + ' · x = ' + b + ' · ' + c + '.', 'x = ' + b * c + ' : ' + a + '.'], sol: [a + 'x = ' + b * c, 'x = ' + x] }; }
-      const m = r.int(2, 5) * 100, sugar = r.int(1, 4) * 50, nm = m * r.pick([2, 3]) / 2; const xs = sugar * nm / m;
+      const m = r.int(2, 5) * 100, sugar = r.int(1, 4) * 50, nm = m * r.pick([3, 4, 5]) / 2; // 1,5 · 2 · 2,5 raza więcej (wcześniej czasem ta sama ilość) const xs = sugar * nm / m;
       return { prompt: 'Na ciasto z ' + m + ' g mąki potrzeba ' + sugar + ' g cukru. Ile gramów cukru potrzeba na ' + nm + ' g mąki (przy tych samych proporcjach)?', value: F(sugar * nm, m), form: 'any', dec: true, unit: 'g', wrong: [{ v: N(sugar + nm - m), code: 'prop' }, { v: F(m * nm, sugar), code: 'prop' }].filter(w => !U.eq(w.v, F(sugar * nm, m))), hints: ['Ułóż proporcję: ' + m + ' : ' + sugar + ' = ' + nm + ' : x.', m + ' · x = ' + sugar + ' · ' + nm + '.', 'x = ' + sugar * nm + ' : ' + m + '.'], sol: [m + 'x = ' + sugar * nm, 'x = ' + dec(F(sugar * nm, m)) + ' g'] };
     }
   });
