@@ -150,6 +150,7 @@
     document.querySelectorAll('.chipx.ghost').forEach(g => g.remove());
     clearInterval(examTimer); examTimer = null;
     setNav();
+    document.body.classList.toggle('focusv', ['lesson', 'game', 'exam'].includes(view.name));
     document.body.classList.toggle('authmode', ['role', 'plogin', 'slogin', 'pwelcome', 'plink', 'plinked', 'auth'].includes(view.name));
     const AV = MP.authViews;
     if (view.name === 'auth') { $app.innerHTML = AV.loading(view.text || 'Sprawdzam konto…'); return; }
