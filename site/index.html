@@ -442,8 +442,13 @@ details.more summary{cursor:pointer;color:var(--pen);font-size:14px;margin:-4px 
 .ctile{min-height:60px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:22px;cursor:pointer;touch-action:manipulation}.ctile.sel{border-color:var(--pen);background:var(--pen-soft)}
 .coin{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:40px;padding:0 6px;border-radius:999px;background:#e6d28a;color:#3b2f00;font-size:16px}.coin.c10,.coin.c20,.coin.c50{border-radius:6px;background:#b7c9e8;color:#13233f}
 .csum{text-align:center;min-height:1.4em;margin:10px 0 0}
-/* menu na telefonie: nic nie chowa się za krawędzią (także przy powiększonej czcionce) – zawija się do drugiego wiersza */
-@media(max-width:600px){.top .in{flex-wrap:wrap}header.top nav{flex:1 1 auto;flex-wrap:wrap;overflow:visible;justify-content:flex-end;row-gap:4px}}
+/* menu na telefonie: logo i menu w jednym pasku; przyciski zawijają się (nic nie chowa się za krawędzią),
+   a w lekcji, grze i sprawdzianie nagłówek nie jest przyklejony, żeby nie zasłaniał zadania */
+@media(max-width:600px){.top .in{flex-wrap:nowrap;align-items:flex-start}header.top nav{flex:1 1 0;min-width:0;flex-wrap:wrap;overflow:visible;justify-content:flex-end;row-gap:2px}
+  body.focusv header.top{position:static}
+  .g-catch .garea,.garea{height:min(380px,calc(100svh - 280px));min-height:200px}
+  .crumbs button{min-height:36px}#pdate{min-height:40px;font-size:16px}
+  details summary .alldz,input.alldz{width:20px;height:20px}details summary label{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -7818,6 +7823,7 @@ var MP = window.MP;
     document.querySelectorAll('.chipx.ghost').forEach(g => g.remove());
     clearInterval(examTimer); examTimer = null;
     setNav();
+    document.body.classList.toggle('focusv', ['lesson', 'game', 'exam'].includes(view.name));
     document.body.classList.toggle('authmode', ['role', 'plogin', 'slogin', 'pwelcome', 'plink', 'plinked', 'auth'].includes(view.name));
     const AV = MP.authViews;
     if (view.name === 'auth') { $app.innerHTML = AV.loading(view.text || 'Sprawdzam konto…'); return; }
