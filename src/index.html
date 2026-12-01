@@ -442,6 +442,8 @@ details.more summary{cursor:pointer;color:var(--pen);font-size:14px;margin:-4px 
 .ctile{min-height:60px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:22px;cursor:pointer;touch-action:manipulation}.ctile.sel{border-color:var(--pen);background:var(--pen-soft)}
 .coin{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:40px;padding:0 6px;border-radius:999px;background:#e6d28a;color:#3b2f00;font-size:16px}.coin.c10,.coin.c20,.coin.c50{border-radius:6px;background:#b7c9e8;color:#13233f}
 .csum{text-align:center;min-height:1.4em;margin:10px 0 0}
+/* menu na telefonie: nic nie chowa się za krawędzią (także przy powiększonej czcionce) – zawija się do drugiego wiersza */
+@media(max-width:600px){.top .in{flex-wrap:wrap}header.top nav{flex:1 1 auto;flex-wrap:wrap;overflow:visible;justify-content:flex-end;row-gap:4px}}
 </style>
 </head>
 <body>
