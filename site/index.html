@@ -442,6 +442,8 @@ details.more summary{cursor:pointer;color:var(--pen);font-size:14px;margin:-4px 
 .ctile{min-height:60px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:22px;cursor:pointer;touch-action:manipulation}.ctile.sel{border-color:var(--pen);background:var(--pen-soft)}
 .coin{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:40px;padding:0 6px;border-radius:999px;background:#e6d28a;color:#3b2f00;font-size:16px}.coin.c10,.coin.c20,.coin.c50{border-radius:6px;background:#b7c9e8;color:#13233f}
 .csum{text-align:center;min-height:1.4em;margin:10px 0 0}
+/* menu na telefonie: nic nie chowa się za krawędzią (także przy powiększonej czcionce) – zawija się do drugiego wiersza */
+@media(max-width:600px){.top .in{flex-wrap:wrap}header.top nav{flex:1 1 auto;flex-wrap:wrap;overflow:visible;justify-content:flex-end;row-gap:4px}}
 </style>
 </head>
 <body>
@@ -8646,7 +8648,7 @@ var MP = window.MP;
     if (tab === 'og') {
       const who = MP.store.who(), viaG = MP.store.auth.viaGoogle();
       body = '<h1>Ustawienia ogólne</h1><p class="muted">Dotyczą całego konta rodzica i wszystkich dzieci.</p>';
-      if (MP.store.auth.configured()) body += '<section class="card sset"><h2>Konto rodzica</h2>' + (who ? '<div class="srow"><div class="st">' + esc(who) + '<small>' + (viaG ? 'Logowanie kontem Google' : 'Logowanie e-mailem i hasłem' + (MP.store.auth.verified() ? ' · adres potwierdzony' : ' · adres niepotwierdzony')) + '</small></div></div>' + (viaG ? '' : '<div class="srow"><div class="st">Hasło<small>Wyślemy link do ustawienia nowego hasła na ' + esc(who) + '.</small></div><button class="btn sm" data-act="pwreset">Zmień hasło</button></div>') + '<div class="srow"><div class="st">Wyloguj z tego urządzenia<small>Postępy zostaną na koncie.</small></div><button class="btn sm" data-act="glogout">Wyloguj</button></div>' : '<div class="srow"><div class="st">Nie zalogowano – postępy są tylko w tej przeglądarce.</div><button class="btn sm pri" data-act="gloginp">Zaloguj się jako rodzic</button></div>') + '</section>';
+      if (MP.store.auth.configured()) body += '<section class="card sset"><h2>Konto rodzica</h2>' + (who ? '<div class="srow"><div class="st">' + esc(who) + '<small>' + (viaG ? 'Logowanie kontem Google' : 'Logowanie e-mailem i hasłem' + (MP.store.auth.verified() ? ' · adres potwierdzony' : ' · adres niepotwierdzony')) + '</small></div></div>' + (viaG ? '' : '<div class="srow"><div class="st">Hasło<small>Wyślemy link do ustawienia nowego hasła na ' + esc(who) + '.</small></div><button class="btn sm" data-act="pwreset">Zmień hasło</button></div>') + '<div class="srow"><div class="st">Wyloguj z tego urządzenia<small>Postępy zostaną na koncie.</small></div><button class="btn sm" data-act="glogout">Wyloguj</button></div>' : '<div class="srow"><div class="st">Nie zalogowano – postępy są tylko w tej przeglądarce.</div><button class="btn sm pri" data-act="gloginp">Zaloguj się jako rodzic</button></div><div class="srow"><div class="st">Wyjdź z trybu bez konta<small>Wrócisz do ekranu startowego. Profile i postępy zostają na tym urządzeniu.</small></div><button class="btn sm danger" data-act="leavelocal">Wyjdź</button></div>') + '</section>';
       body += '<section class="card sset"><h2>PIN rodzica</h2><p class="small muted">PIN chroni panel rodzica, gdy dziecko ćwiczy na Twoim urządzeniu (przycisk „Zakończ naukę” wymaga wtedy PIN-u).</p>' + '<div class="row"><input id="newpin" class="inp" style="max-width:200px;font-size:18px" inputmode="numeric" maxlength="8" placeholder="nowy PIN"><button class="btn sm" data-act="setpin">' + (IDX.pin ? 'Zmień PIN' : 'Ustaw PIN') + '</button>' + (IDX.pin ? '<button class="btn sm ghost" data-act="delpin">Usuń PIN</button>' : '') + '</div>' + '</section>';
       body += '<section class="card sset"><h2>Prywatność</h2><p>Aplikacja zapisuje tylko imię lub ksywkę dziecka, klasę, awatar, zainteresowania, imiona bliskich osób do zadań (jeśli je wpiszecie – bez nazwisk) i postępy w nauce. Bez reklam, bez śledzenia, bez danych osobowych.</p></section>';
       body += aboutHTML();
@@ -8782,7 +8784,8 @@ var MP = window.MP;
     let acct = '';
     if (child) acct = '<div class="srow"><div class="st">Zalogowano: ' + esc(who) + '<small>Twoje postępy zapisują się na Twoim koncie.</small></div><button class="btn sm danger" data-act="glogout">Wyloguj</button></div>';
     else if (who) acct = '<div class="srow"><div class="st">Ćwiczysz na urządzeniu rodzica<small>Gdy skończysz, oddaj urządzenie rodzicowi.</small></div><button class="btn sm" data-nact2="endpractice">Zakończ naukę</button></div>';
-    else acct = '<div class="srow"><div class="st">Profil na tym urządzeniu<small>Inna osoba chce poćwiczyć? Zmień profil.</small></div><button class="btn sm" data-act="switchchild">Zmień osobę</button></div>';
+    else acct = '<div class="srow"><div class="st">Profil na tym urządzeniu<small>Inna osoba chce poćwiczyć? Zmień profil.</small></div><button class="btn sm" data-act="switchchild">Zmień osobę</button></div>' +
+      (MP.store.auth.configured() ? '<div class="srow"><div class="st">Wyjdź z nauki bez konta<small>Wrócisz do ekranu „Kim jesteś?” – tam można zalogować się jako rodzic albo uczeń. Postępy zostają na tym urządzeniu.</small></div><button class="btn sm danger" data-act="leavelocal">Wyjdź</button></div>' : '');
     return '<div class="lesson"><h1 style="margin:0 0 4px">Ustawienia</h1><p class="muted" style="margin-top:0">Twój profil w Matmie w kratkę.</p>' +
       '<section class="card sset"><h2>Awatar</h2>' + avatarBlock() + '</section>' +
       '<section class="card sset"><h2>Imię lub ksywka</h2>' + nameBlock() + '</section>' +
@@ -8881,6 +8884,7 @@ var MP = window.MP;
     if (d.act === 'glogin') { b.disabled = true; return MP.store.auth.signIn().catch(er => { b.disabled = false; toast('Nie udało się zalogować' + (er && er.code ? ' (' + er.code + ')' : '') + '.', 5000); }); }
     if (d.act === 'skiplogin') { try { localStorage.setItem('mp_skip_login', '1'); } catch (er) { } view = S ? { name: 'start' } : IDX.profiles.length ? { name: 'who' } : { name: 'onboard', step: 0, isNew: true }; return render(); }
     if (d.act === 'glogout') return doLogout();
+    if (d.act === 'leavelocal') return modal('Wyjść z nauki bez konta? Postępy zostaną na tym urządzeniu – wrócisz do nich przyciskiem „Kontynuuj bez logowania”.', () => { try { localStorage.removeItem('mp_skip_login'); } catch (er) { } parentOpen = false; view = { name: 'role' }; render(); window.scrollTo(0, 0); });
     if (d.act === 'gloginp') { try { localStorage.removeItem('mp_skip_login'); } catch (er) { } view = { name: 'plogin', mode: 'login' }; return render(); }
     if (d.nact2) return navAct(d.nact2);
     if (d.auth !== undefined) return authAction(d.auth, b);
