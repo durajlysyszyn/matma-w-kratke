@@ -553,13 +553,91 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
   }
 
   // ---------- przygotowanie do sprawdzianu ----------
+  // ---------- KLASÓWKA jak w szkole ----------
+  // Układ jak w szkolnych sprawdzianach (np. zbiory sprawdzianów wydawnictw): część I – zadania zamknięte
+  // (wybór A–D, prawda/fałsz; po 1 pkt), część II – zadania otwarte (wpisz wynik, zaznacz na osi…; 2–3 pkt,
+  // rosnąca trudność), na końcu „zadanie dla mistrza” (dodatkowe, nie wlicza się do maksimum).
+  // Kl. 1–3: krótszy, więcej zadań otwartych, „zadanie dla chętnych”. Gdy umiejętności jest więcej niż zadań
+  // (np. sprawdzian semestralny), zadania rozkładają się po równo na działy, a w działach – na tematy,
+  // z pierwszeństwem dla rzeczy słabszych albo dawno niećwiczonych.
+  const CLOSED = ['choice', 'pf', 'ab', 'tn', 'multisel'];
+  const NOT_OPEN = ['choice', 'why', 'error', 'e8'];
+  function tryClosed(id, d) { // zadanie zamknięte, które naprawdę da się zbudować dla tej umiejętności
+    const sk2 = MP.SK[id];
+    for (let k = 0; k < 4; k++) { const sp = makeSpec(id, d, 'choice'); try { if (CLOSED.includes(buildItem(sp).type)) return sp; } catch (e) { } }
+    if (MP.E8 && (MP.grade || 0) >= 4 && MP.E8.has(id)) for (let k = 0; k < 6; k++) { const sp = makeSpec(id, Math.max(2, d), 'e8'); try { const it = buildItem(sp); if (CLOSED.includes(it.type)) return sp; } catch (e) { } }
+    return null;
+  }
+  function openSpec(id, d) { // zadanie otwarte; jeśli na tym poziomie są tylko formy wyboru, bierze sąsiedni poziom
+    const sk2 = MP.SK[id], op = (dd) => (sk2.types[dd] || []).filter(t => !NOT_OPEN.includes(t));
+    const dd = [d, d + 1, d - 1, d + 2, d - 2].find(x => x >= 1 && x <= 3 && op(x).length) || d;
+    const ts = op(dd); const t = ts.length ? ts[Math.floor(Math.random() * ts.length)] : 'input';
+    for (let k = 0; k < 3; k++) { const sp = makeSpec(id, dd, t); try { if (!CLOSED.includes(buildItem(sp).type)) return sp; } catch (e) { } }
+    return makeSpec(id, dd, t);
+  }
+  function testPriority(state, id) { const st = state.skills[id]; if (!st || !st.n) return 3 + Math.random(); return (5 - (st.lvl || 0)) / 2 + (st.needsReview ? 1 : 0) + Math.random(); }
+  function pickSkills(state, skills, n, extraWeight) { // n umiejętności z listy: po równo na działy i tematy
+    if (skills.length <= n) return skills.slice();
+    const pr = (id) => testPriority(state, id) + ((extraWeight && extraWeight[id]) || 0);
+    const groups = []; MP.DZIALY.forEach(dz => { const tps = dz.topics.map(t => t.skills.filter(x => skills.includes(x))).filter(a => a.length); if (tps.length) groups.push(tps); });
+    const total = groups.reduce((a, g) => a + g.reduce((b, t) => b + t.length, 0), 0);
+    if (groups.length > n) { // więcej działów niż zadań (np. cały rok kl. 6): po jednym zadaniu z losowo wybranych działów
+      for (let i = groups.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [groups[i], groups[j]] = [groups[j], groups[i]]; }
+      groups.length = n;
+    }
+    let quota = groups.map(g => Math.max(1, Math.round(n * g.reduce((b, t) => b + t.length, 0) / total)));
+    while (quota.reduce((a, b) => a + b, 0) > n) { const i = quota.indexOf(Math.max(...quota)); quota[i]--; }
+    while (quota.reduce((a, b) => a + b, 0) < n) { const i = quota.map((q, j) => groups[j].flat().length - q).indexOf(Math.max(...quota.map((q, j) => groups[j].flat().length - q))); quota[i]++; }
+    const out = [];
+    groups.forEach((g, gi) => { const tps = g.map(t => t.slice().sort((a, b) => pr(b) - pr(a))); const order = tps.map((t, i) => i).sort((a, b) => pr(tps[b][0]) - pr(tps[a][0]));
+      let q = Math.min(quota[gi], g.flat().length), r = 0; while (q > 0) { for (const ti of order) { if (q <= 0) break; const x = tps[ti][r]; if (x) { out.push(x); q--; } } r++; } });
+    return out.sort((a, b) => MP.SKILL_ORDER.indexOf(a) - MP.SKILL_ORDER.indexOf(b));
+  }
+  function klasowka(state, skills, opts) {
+    opts = opts || {}; const young = (MP.grade || 4) <= 3;
+    const ord = (id) => MP.SKILL_ORDER.indexOf(id);
+    skills = skills.filter(ready).slice().sort((a, b) => ord(a) - ord(b));
+    const total = Math.max(young ? 6 : 9, Math.min(young ? 10 : 14, skills.length * 3));
+    let nClosed = Math.round(total * (young ? 0.3 : 0.65)), nOpen = total - nClosed;
+    let picks = pickSkills(state, skills, total, opts.weight);
+    if (picks.length < total) { const extra = skills.slice().sort((a, b) => testPriority(state, b) + ((opts.weight || {})[b] || 0) - testPriority(state, a) - ((opts.weight || {})[a] || 0)); let k = 0; while (picks.length < total) picks.push(extra[k++ % extra.length]); }
+    // kto dostaje zadanie zamknięte: najpierw drugie wystąpienia tej samej umiejętności, potem podstawy (wcześniejsze w materiale)
+    const seen = {}; const tagged = picks.sort((a, b) => ord(a) - ord(b)).map(id => ({ id, rep: (seen[id] = (seen[id] || 0) + 1) }));
+    const closed = [], open = [];
+    const cand = tagged.slice().sort((a, b) => (b.rep > 1) - (a.rep > 1) || ord(a.id) - ord(b.id));
+    for (const t of cand) {
+      if (closed.length < nClosed && !(t.rep === 1 && tagged.filter(x => x.id === t.id).length > 1 && closed.some(c => c.skill === t.id))) {
+        const sp = tryClosed(t.id, t.rep > 1 || young ? 1 : 2); if (sp) { sp.pts = 1; sp.part = 1; closed.push(sp); continue; }
+      }
+      open.push(t);
+    }
+    const openSpecs = [];
+    open.forEach((t, i) => { const d = young ? (i < open.length / 2 ? 1 : 2) : (i < open.length / 2 ? 2 : 3); const sp = openSpec(t.id, t.rep > 1 ? Math.max(1, d - 1) : d);
+      let ty = null; try { ty = buildItem(sp).type; } catch (e) { }
+      if (CLOSED.includes(ty)) { sp.pts = 1; sp.part = 1; closed.push(sp); return; } // umiejętność ma tylko formę wyboru (np. porównywanie)
+      sp.pts = young ? (sp.d >= 2 ? 2 : 1) : (sp.d >= 3 ? 3 : 2); sp.part = 2; openSpecs.push(sp); });
+    closed.sort((a, b) => ord(a.skill) - ord(b.skill));
+    openSpecs.sort((a, b) => a.d - b.d || ord(a.skill) - ord(b.skill));
+    const hard = skills.filter(id => MP.SK[id].types[3]).sort((a, b) => ord(b) - ord(a));
+    const bId = hard.length ? hard[Math.floor(Math.random() * Math.min(3, hard.length))] : skills[skills.length - 1];
+    const hard2 = hard.filter(id => (MP.SK[id].types[3] || []).some(t => !NOT_OPEN.includes(t)));
+    const bId2 = hard2.length ? hard2[Math.floor(Math.random() * Math.min(3, hard2.length))] : bId;
+    const bonus = openSpec(bId2, young ? 2 : 3); bonus.pts = young ? 1 : 2; bonus.part = 3; bonus.bonus = true;
+    return closed.concat(openSpecs, [bonus]);
+  }
+  function scoreKlasowka(items, specs, answers) {
+    const main = specs.map((sp, i) => i).filter(i => !specs[i].bonus), b = specs.findIndex(sp => sp.bonus);
+    const sc = scoreExam(main.map(i => items[i]), main.map(i => answers[i]), main.map(i => specs[i].pts || 1));
+    const detail = specs.map(() => null); main.forEach((i, k) => { detail[i] = Object.assign(sc.detail[k], { part: specs[i].part }); });
+    let bonus = null; if (b >= 0) { const s2 = scoreExam([items[b]], [answers[b]], [specs[b].pts || 2]); bonus = s2.detail[0]; bonus.part = 3; bonus.bonus = true; detail[b] = bonus; }
+    let grade = gradeFor(sc.pct); if (bonus && bonus.ok && sc.pct >= 90) grade = GRADES[0][1];
+    return { pts: sc.pts, max: sc.max, pct: sc.pct, detail, bonusOk: !!(bonus && bonus.ok), grade };
+  }
+  const testMinutes = () => (MP.grade || 4) <= 3 ? 40 : 45; // jedna lekcja
   function prepCreate(state, topicIds, now) {
     const skills = []; topicIds.forEach(t => MP.TOPICS[t].skills.filter(ready).forEach(id => { if (!skills.includes(id)) skills.push(id); }));
-    const per = skills.length > 8 ? 1 : skills.length <= 2 ? 3 : 2; // co najmniej ok. 6 zadań, żeby było z czego wnioskować
-    const fixed = [];
-    skills.forEach(id => { const sk2 = MP.SK[id]; for (let i = 0; i < per; i++) { const d = i === 0 ? 2 : i === 1 ? (sk2.types[3] ? 3 : 2) : 1; const t = sk2.types[d] || sk2.types[1]; fixed.push(makeSpec(id, d, t.includes('input') ? 'input' : t[0])); } });
-    state.prep = { id: now.toString(36), created: now, topics: topicIds, skills, phase: 'diag', diag: null, plan: [], checks: [], exam: null, timeLimit: Math.max(10, Math.min(45, Math.round(skills.length * 3))) };
-    return fixed;
+    state.prep = { id: now.toString(36), created: now, topics: topicIds, skills, phase: 'diag', diag: null, plan: [], checks: [], exam: null, timeLimit: testMinutes() };
+    return null;
   }
   function prepMakePlan(state, diagResults) {
     const P = state.prep; P.diag = diagResults.map(r => ({ skill: r.skill, ok: r.ok, code: r.code }));
@@ -570,7 +648,11 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
       bad[id].forEach(c => { const rem = MP.err(c).remedy; if (rem && ready(rem) && rem !== id && !P.skills.includes(rem) && sk(state, rem).lvl < 3 && !plan.some(p => p.skill === rem)) plan.push({ skill: rem, status: 'todo', reason: 'Podstawa potrzebna do: ' + MP.SK[id].name, extra: true }); });
       plan.push({ skill: id, status: 'todo', reason: bad[id].map(c => MP.err(c).title).filter((v, i, a) => a.indexOf(v) === i).join(', ') });
     });
-    P.skills.forEach(id => { if (!bad[id]) plan.push({ skill: id, status: 'ok', reason: 'Poszło dobrze w teście diagnostycznym' }); });
+    const tested = {}; diagResults.forEach(r => { tested[r.skill] = true; });
+    P.skills.forEach(id => { if (bad[id]) return; const st = state.skills[id];
+      if (tested[id]) plan.push({ skill: id, status: 'ok', reason: 'Poszło dobrze w teście diagnostycznym' });
+      else if (st && st.n && (st.lvl || 0) >= 2) plan.push({ skill: id, status: 'ok', reason: 'Nie było w teście – ćwiczone wcześniej' });
+      else plan.push({ skill: id, status: 'todo', reason: 'Nie było w teście – przećwicz, żeby mieć pewność' }); });
     const ord = (id) => MP.SKILL_ORDER.indexOf(id);
     plan.sort((a, b) => (a.status === 'ok') - (b.status === 'ok') || ord(a.skill) - ord(b.skill));
     P.plan = plan; P.phase = 'practice';
@@ -586,16 +668,9 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     if (acc >= 0.7 && tail.length === 3 && tail.filter(r => r.ok).length >= 2) item.status = 'ok';
     else item.status = 'work';
   }
-  function examSpecs(state) {
-    const P = state.prep; const fixed = [];
-    const skills = P.skills; const n = Math.max(8, Math.min(16, skills.length * 2));
-    for (let i = 0; i < n; i++) {
-      const id = skills[i % skills.length]; const sk2 = MP.SK[id];
-      const d = i % 4 === 0 ? 1 : i % 4 === 3 ? 3 : 2;
-      const types = (sk2.types[d] || sk2.types[1]).filter(t => t !== 'why');
-      fixed.push(makeSpec(id, d, types[i % types.length], { pts: d }));
-    }
-    return fixed.sort((a, b) => a.d - b.d);
+  function examSpecs(state) { // próbny sprawdzian: ta sama budowa co test diagnostyczny, inne zadania (jak grupa B); więcej miejsca dla rzeczy z planu powtórki
+    const P = state.prep, w = {}; (P.plan || []).forEach(p => { if (p.status !== 'ok') w[p.skill] = 2; });
+    return klasowka(state, P.skills, { weight: w });
   }
   function scoreExam(items, answers, ptsList) {
     let pts = 0, max = 0; const detail = [];
@@ -661,5 +736,5 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     return { topErrors, cats, hard, weeks, totalSec, due: dueSkills(state, now) };
   }
 
-  MP.engine = { dzialTest, chtestSpecs, chtestResult, migrate, dzSkills, ASPECTS, ASPECT_NAMES, aspectOf, aspectState, gateBlockers, gateRoot, masteryOk, masterySpecs, masteryResult, repairResult, findAspectSpec, DAY, INTERVALS, LEVELS, newState, sk, dayKey, rawLevel, updateLevel, isDue, record, topicStatus, dzialStatus, recommend, dueSkills, chooseType, makeSpec, buildItem, startSession, nextStep, afterAnswer, queueAnalog, endSession, sessionStarted, expectedSec, pace, placementSpecs, applyPlacement, prepCreate, prepMakePlan, prepAfterSession, examSpecs, scoreExam, gradeFor, GRADES, streak, weekDays, BADGES, checkBadges, analysis, PLACEMENT, PLACEMENTS };
+  MP.engine = { dzialTest, chtestSpecs, chtestResult, migrate, dzSkills, ASPECTS, ASPECT_NAMES, aspectOf, aspectState, gateBlockers, gateRoot, masteryOk, masterySpecs, masteryResult, repairResult, findAspectSpec, DAY, INTERVALS, LEVELS, newState, sk, dayKey, rawLevel, updateLevel, isDue, record, topicStatus, dzialStatus, recommend, dueSkills, chooseType, makeSpec, buildItem, startSession, nextStep, afterAnswer, queueAnalog, endSession, sessionStarted, expectedSec, pace, placementSpecs, applyPlacement, prepCreate, prepMakePlan, prepAfterSession, examSpecs, klasowka, scoreKlasowka, testMinutes, scoreExam, gradeFor, GRADES, streak, weekDays, BADGES, checkBadges, analysis, PLACEMENT, PLACEMENTS };
 })(MP);

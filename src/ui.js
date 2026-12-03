@@ -806,15 +806,16 @@
     const pi = P.phase === 'diag' ? 0 : P.phase === 'practice' ? 1 : 2;
     h += '<div class="row" style="margin-bottom:14px">' + steps.map((s, i) => '<span class="chip ' + (i < pi ? 'done' : i === pi ? 'progress' : 'new') + '">' + (i + 1) + '. ' + s[1] + '</span>').join('') + '</div>';
     if (P.phase === 'diag') {
-      h += '<section class="bigcard"><h2>Krok 1: krótki test diagnostyczny</h2><p>' + (P.diagSpecs ? P.diagSpecs.length + ' ' + U.pl(P.diagSpecs.length, 'zadanie', 'zadania', 'zadań') : 'Kilka zadań') + ' bez podpowiedzi. Nie chodzi o ocenę – sprawdzam, co już umiesz, a co warto powtórzyć.</p><button class="btn pri" data-act="prepdiag">Rozpocznij test →</button> <button class="btn ghost" data-act="prepcancel">Anuluj przygotowania</button></section>';
+      if (P.exam && P.exam.diag) h += '<section class="bigcard"><h2>Krok 1: test diagnostyczny – w trakcie</h2><p>Odpowiedzi są zapisane. Możesz wrócić i dokończyć.</p><button class="btn pri" data-act="prepdiag">Wróć do testu →</button></section>';
+      else { const young = MP.grade <= 3;
+        h += '<section class="bigcard"><h2>Krok 1: test diagnostyczny</h2><p>Wygląda jak prawdziwa klasówka:</p><ul class="klparts"><li><b>Część I – zadania zamknięte.</b> Wybierasz jedną odpowiedź (A, B, C, D albo prawda/fałsz). Po 1 punkcie.</li><li><b>Część II – zadania otwarte.</b> Wpisujesz wynik. ' + (young ? '1–2 punkty' : '2–3 punkty') + ', coraz trudniejsze.</li><li><b>⭐ Zadanie dla ' + (young ? 'chętnych' : 'mistrza') + '</b> – dodatkowe, nie musisz go robić.</li></ul><p>Masz ' + E.testMinutes() + ' minut, jak na lekcji. Możesz przeskakiwać między zadaniami i do nich wracać. W trakcie nie ma podpowiedzi ani sprawdzania – wynik, punkty i plan powtórki zobaczysz na końcu. ' + (young ? 'Jeśli czas minie, możesz spokojnie dokończyć.' : 'Jeśli czas minie, możesz dokończyć, ale zobaczysz, ile minut zabrakło.') + '</p><button class="btn pri" data-act="prepdiag">Rozpocznij test →</button> <button class="btn ghost" data-act="prepcancel">Anuluj przygotowania</button></section>'; }
       return h;
     }
     const todo = P.plan.filter(p => p.status !== 'ok');
     h += '<section class="card"><h2>Krok 2: Twój plan powtórki</h2>' + (todo.length ? '<p>Na podstawie testu proponuję przećwiczyć ' + todo.length + ' ' + U.pl(todo.length, 'umiejętność', 'umiejętności', 'umiejętności') + '. Zacznij od góry – najpierw są podstawy.</p>' : '<p>Wszystkie umiejętności z planu wyglądają dobrze. Możesz zrobić próbny sprawdzian.</p>') + '<div class="list">';
     P.plan.forEach(p => { const s = S.skills[p.skill] || { lvl: 0 }; h += '<button class="li" data-preplearn="' + p.skill + '"><span class="t"><b>' + esc(skName(p.skill)) + '</b><small>' + esc(p.reason) + (p.lastAcc !== undefined ? ' · ostatnio ' + p.lastAcc + '% dobrze' : '') + '</small></span>' + '<span class="chip ' + (p.status === 'ok' ? 'done' : p.status === 'work' ? 'progress' : 'review') + '">' + (p.status === 'ok' ? 'gotowe' : p.status === 'work' ? 'jeszcze poćwicz' : 'do zrobienia') + '</span></button>'; });
     h += '</div><div class="bar2"><button class="btn" data-act="prepcheck">Sprawdź postępy (6 zadań)</button></div>' + (P.checks.length ? '<p class="small muted">Sprawdziany postępów: ' + P.checks.map(c => c.pct + '%').join(' → ') + '</p>' : '') + '</section>';
-    const n = E.examSpecs(S).length;
-    h += '<section class="card" style="margin-top:16px"><h2>Krok 3: próbny sprawdzian</h2><p>' + n + ' ' + U.pl(n, 'zadanie', 'zadania', 'zadań') + ' o różnej trudności, bez podpowiedzi. Każde zadanie ma podaną liczbę punktów (1–3, zależnie od trudności). Wynik nieskrócony lub w złej postaci = połowa punktów. Po zakończeniu dostaniesz szczegółową analizę.</p><div class="row"><label for="tl">Limit czasu:</label><select id="tl" class="btn sm">' + [10, 15, 20, 25, 30, 40, 45, 60].map(m => '<option value="' + m + '"' + (m === nearest(P.timeLimit) ? ' selected' : '') + '>' + m + ' min</option>').join('') + '</select><button class="btn pri" data-act="examstart">Rozpocznij próbny sprawdzian →</button></div>' + (todo.length ? '<p class="small muted">Wskazówka: lepiej najpierw przejść plan powtórki – ale decyzja należy do Ciebie.</p>' : '') + '</section>';
+    h += '<section class="card" style="margin-top:16px"><h2>Krok 3: próbny sprawdzian</h2><p>Taka sama budowa jak klasówka – część I zamknięta, część II otwarta i zadanie dla ' + (MP.grade <= 3 ? 'chętnych' : 'mistrza') + ' – ale inne zadania, jak druga grupa na sprawdzianie. Częściej trafią się rzeczy z Twojego planu powtórki. Tym razem czas jest pilnowany: gdy minie, sprawdzian sam się zakończy. Wynik nieskrócony lub w złej postaci = połowa punktów.</p><div class="row"><label for="tl">Limit czasu:</label><select id="tl" class="btn sm">' + [10, 15, 20, 25, 30, 40, 45, 60].map(m => '<option value="' + m + '"' + (m === nearest(P.timeLimit) ? ' selected' : '') + '>' + m + ' min</option>').join('') + '</select><button class="btn pri" data-act="examstart">Rozpocznij próbny sprawdzian →</button></div>' + (todo.length ? '<p class="small muted">Wskazówka: lepiej najpierw przejść plan powtórki – ale decyzja należy do Ciebie.</p>' : '') + '</section>';
     h += '<p style="margin-top:16px"><button class="btn ghost" data-act="prepcancel">Zakończ przygotowania</button></p>';
     return h;
   }
@@ -823,8 +824,10 @@
   function vExam() {
     const X = EX(); if (!X) return '<p>Brak sprawdzianu.</p>';
     const i = X.cur || 0; const it = E.buildItem(X.specs[i]);
-    let h = '<div class="lesson"><div class="lhead"><span class="timer" id="timer">--:--</span><div class="qnav" style="flex:1">' + X.specs.map((sp, j) => '<button data-qn="' + j + '" class="' + (X.answers[j] !== undefined && X.answers[j] !== '' ? 'a ' : '') + (j === i ? 'c' : '') + '">' + (j + 1) + '</button>').join('') + '</div></div>';
-    h += '<section class="card task"><div class="tag"><span class="chip">Zadanie ' + (i + 1) + ' z ' + X.specs.length + '</span><span>' + (X.specs[i].pts || X.specs[i].d) + ' ' + U.pl(X.specs[i].pts || X.specs[i].d, 'punkt', 'punkty', 'punktów') + '</span></div><div class="q">' + M(it.prompt) + '</div>' + (it.visual || '');
+    let h = '<div class="lesson"><div class="lhead"><span class="timer" id="timer">--:--</span><div class="qnav" style="flex:1">' + X.specs.map((sp, j) => '<button data-qn="' + j + '" class="' + (X.answers[j] !== undefined && X.answers[j] !== '' ? 'a ' : '') + (j === i ? 'c' : '') + (sp.part === 2 && j && X.specs[j - 1].part === 1 ? ' p2' : '') + '"' + (sp.bonus ? ' aria-label="zadanie dodatkowe"' : '') + '>' + (sp.bonus ? '⭐' : j + 1) + '</button>').join('') + '</div></div>';
+    const sp = X.specs[i], young = MP.grade <= 3, nMain = X.specs.filter(x => !x.bonus).length;
+    const part = sp.bonus ? '<div class="klpart star">⭐ Zadanie dla ' + (young ? 'chętnych' : 'mistrza') + ' <small>dodatkowe – nie musisz go robić</small></div>' : sp.part === 1 && (i === 0 || X.specs[i - 1].part !== 1) ? '<div class="klpart">Część I · zadania zamknięte <small>wybierz jedną odpowiedź</small></div>' : sp.part === 2 && (i === 0 || X.specs[i - 1].part !== 2) ? '<div class="klpart">Część II · zadania otwarte <small>wpisz wynik – policz na kartce</small></div>' : '';
+    h += '<section class="card task">' + part + '<div class="tag"><span class="chip">' + (sp.bonus ? 'Zadanie dodatkowe' : 'Zadanie ' + (i + 1) + ' z ' + (sp.part ? nMain : X.specs.length)) + '</span><span>' + (sp.pts || sp.d) + ' ' + U.pl(sp.pts || sp.d, 'punkt', 'punkty', 'punktów') + (sp.bonus ? ' extra' : '') + '</span></div><div class="q">' + M(it.prompt) + '</div>' + (it.visual || '');
     if (it.type === 'error') h += '<ol class="steps">' + it.steps.map(x => '<li>' + M(x) + '</li>').join('') + '</ol>';
     h += '<div class="answer" id="ans">' + answerWidget(it, null, true, X.answers[i]) + '</div><div class="bar2">' + (i > 0 ? '<button class="btn" data-act="exprev">← Poprzednie</button>' : '') + (i < X.specs.length - 1 ? '<button class="btn pri" data-act="exnext">Następne →</button>' : '') + '<button class="btn ' + (i === X.specs.length - 1 ? 'pri' : 'ghost') + '" data-act="exfinish">Zakończ i sprawdź</button></div></section></div>';
     return h;
@@ -836,7 +839,7 @@
   }
   function afterExamRender() {
     const X = EX(); const tEl = document.getElementById('timer');
-    const tick = () => { const left = X.start + X.limit * 60000 - now(); if (left <= 0) { clearInterval(examTimer); examSaveCur(); finishExam(true); return; } const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60; tEl.textContent = m + ':' + String(s).padStart(2, '0'); tEl.className = 'timer' + (left < 120000 ? ' low' : ''); };
+    const tick = () => { const left = X.start + X.limit * 60000 - now(); if (left <= 0 && X.soft) { const o = -left, m = Math.floor(o / 60000), s2 = Math.floor(o / 1000) % 60; tEl.textContent = 'czas minął · +' + m + ':' + String(s2).padStart(2, '0'); tEl.className = 'timer low'; return; } if (left <= 0) { clearInterval(examTimer); examSaveCur(); finishExam(true); return; } const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60; tEl.textContent = m + ':' + String(s).padStart(2, '0'); tEl.className = 'timer' + (left < 120000 ? ' low' : ''); };
     tick(); examTimer = setInterval(tick, 1000);
     const inp = document.getElementById('inp'); if (inp) { const pv = document.getElementById('pv'); MP.mf.bind($app, (v) => { X.answers[X.cur || 0] = v; }, null, (v) => { if (pv) pv.innerHTML = previewHTML(v); }); }
     $app.querySelectorAll('[data-multi]').forEach(x => x.addEventListener('input', () => { X.answers[X.cur || 0] = [...$app.querySelectorAll('[data-multi]')].map(y => y.value); }));
@@ -845,12 +848,14 @@
   function finishExam(auto) {
     if (S.e8 && S.e8.exam) return finishE8(auto);
     const P = S.prep, X = P.exam; clearInterval(examTimer);
-    const items = X.specs.map(E.buildItem);
-    const sc = E.scoreExam(items, X.specs.map((_, i) => X.answers[i]));
+    const items = X.specs.map(E.buildItem), ans = X.specs.map((_, i) => X.answers[i]);
+    const kl = X.specs.some(sp => sp.part); // klasówka: części I/II + zadanie dla mistrza
+    const sc = kl ? E.scoreKlasowka(items, X.specs, ans) : E.scoreExam(items, ans);
     const t = now();
-    items.forEach((it, i) => { const d = sc.detail[i]; E.record(S, { skill: it.skill, d: it.d, type: it.type, hints: 0, attempt: 1, sec: 0, mode: 'exam' }, { ok: d.ok, code: d.code === 'empty' ? 'unknown' : d.code }, t); });
-    const res = { t, topics: P.topics.slice(), pct: sc.pct, pts: sc.pts, max: sc.max, dur: Math.round((t - X.start) / 1000), limit: X.limit, auto: !!auto, specs: X.specs, answers: X.answers, detail: sc.detail };
+    items.forEach((it, i) => { const d = sc.detail[i]; if (X.specs[i].bonus && !d.ok) return; E.record(S, { skill: it.skill, d: it.d, type: it.type, hints: 0, attempt: 1, sec: 0, mode: X.diag ? 'diag' : 'exam' }, { ok: d.ok, code: d.code === 'empty' ? 'unknown' : d.code }, t); });
+    const res = { t, topics: P.topics.slice(), pct: sc.pct, pts: sc.pts, max: sc.max, dur: Math.round((t - X.start) / 1000), limit: X.limit, auto: !!auto, specs: X.specs, answers: X.answers, detail: sc.detail, diag: !!X.diag, kl, grade: sc.grade || null, bonusOk: !!sc.bonusOk };
     S.exams.push(res); if (S.exams.length > 20) S.exams.shift();
+    if (X.diag) E.prepMakePlan(S, sc.detail.map((d, i) => ({ skill: X.specs[i].skill, ok: d.ok, code: d.code === 'empty' ? null : d.code, bonus: X.specs[i].bonus })).filter(r => !r.bonus || r.ok));
     P.exam = null; P.phase = 'practice'; P.lastExam = S.exams.length - 1;
     save(); badgesCheck();
     go('examres', { idx: S.exams.length - 1 });
@@ -905,9 +910,12 @@
   function vExamRes(idx) {
     const x = S.exams[idx]; if (!x) return '<p>Brak wyniku.</p>';
     const items = x.specs.map(E.buildItem);
-    let h = '<div class="crumbs"><button data-go2="sprawdzian">Sprawdzian</button> ›</div><h1>' + (x.e8 ? 'Wynik próbnego egzaminu ósmoklasisty' : 'Wynik próbnego sprawdzianu') + '</h1>';
-    h += '<section class="grid3"><div class="card stat"><b>' + x.pts + ' / ' + x.max + ' pkt</b><span>' + x.pct + '%</span></div><div class="card stat"><b>' + fmtMin(x.dur) + '</b><span>czas (limit ' + x.limit + ' min)' + (x.auto ? ' – czas minął' : '') + '</span></div>' + (S.settings.showGrade && !x.e8 ? '<div class="card stat"><b style="font-size:20px">' + E.gradeFor(x.pct) + '</b><span>orientacyjnie, wg progów: 30% / 50% / 75% / 90% / 98%. Twoja szkoła może mieć inne progi.</span></div>' : '') + '</section>';
-    const bySkill = {}; x.detail.forEach((d, i) => { const k = d.skill; bySkill[k] = bySkill[k] || { got: 0, max: 0, codes: [] }; bySkill[k].got += d.got; bySkill[k].max += d.max; if (!d.ok && d.code && d.code !== 'empty') bySkill[k].codes.push(d.code); });
+    let h = '<div class="crumbs"><button data-go2="sprawdzian">Sprawdzian</button> ›</div><h1>' + (x.e8 ? 'Wynik próbnego egzaminu ósmoklasisty' : x.diag ? 'Wynik testu diagnostycznego' : 'Wynik próbnego sprawdzianu') + '</h1>';
+    h += '<section class="grid3"><div class="card stat"><b>' + x.pts + ' / ' + x.max + ' pkt</b><span>' + x.pct + '%</span></div><div class="card stat"><b>' + fmtMin(x.dur) + '</b><span>czas (limit ' + x.limit + ' min)' + (x.auto ? ' – czas minął' : x.dur > x.limit * 60 ? ' – ' + Math.max(1, Math.round(x.dur / 60 - x.limit)) + ' min dłużej niż na lekcji' : '') + '</span></div>' + (S.settings.showGrade && !x.e8 ? '<div class="card stat"><b style="font-size:20px">' + (x.grade || E.gradeFor(x.pct)) + '</b><span>orientacyjnie, wg progów: 30% / 50% / 75% / 90%' + (x.kl ? '; celująca: 90% i zadanie dla mistrza' : ' / 98%') + '. Twoja szkoła może mieć inne progi.</span></div>' : '') + '</section>';
+    if (x.kl) { const part = (n) => x.detail.filter(d => d && d.part === n && !d.bonus), sum = (a, k) => a.reduce((q, d) => q + d[k], 0), b = x.detail.find(d => d && d.bonus), young = MP.grade <= 3;
+      h += '<section class="card klres" style="margin-top:16px"><div class="list"><div class="li" style="cursor:default"><span class="t"><b>Część I · zadania zamknięte</b></span><span class="chip">' + sum(part(1), 'got') + ' / ' + sum(part(1), 'max') + ' pkt</span></div><div class="li" style="cursor:default"><span class="t"><b>Część II · zadania otwarte</b></span><span class="chip">' + sum(part(2), 'got') + ' / ' + sum(part(2), 'max') + ' pkt</span></div>' + (b ? '<div class="li" style="cursor:default"><span class="t"><b>⭐ Zadanie dla ' + (young ? 'chętnych' : 'mistrza') + '</b><small>dodatkowe</small></span><span class="chip ' + (b.ok ? 'done' : 'new') + '">' + (b.ok ? 'rozwiązane! +' + b.got + ' pkt' : 'nierozwiązane') + '</span></div>' : '') + '</div></section>'; }
+    if (x.diag && S.prep && S.prep.phase === 'practice') h += '<div class="bar2" style="margin-top:14px"><button class="btn pri" data-go2="sprawdzian">Zobacz swój plan powtórki →</button></div>';
+    const bySkill = {}; x.detail.forEach((d, i) => { if (!d || (d.bonus && !d.ok)) return; const k = d.skill; bySkill[k] = bySkill[k] || { got: 0, max: 0, codes: [] }; bySkill[k].got += d.got; bySkill[k].max += d.max; if (!d.ok && d.code && d.code !== 'empty') bySkill[k].codes.push(d.code); });
     const weak = Object.keys(bySkill).filter(k => bySkill[k].got < bySkill[k].max);
     if (x.e8) { // wynik w działach egzaminu + zadania zamknięte/otwarte
       const C = {}; x.detail.forEach(d => { const c = d.cat || 'Inne'; C[c] = C[c] || { got: 0, max: 0 }; C[c].got += d.got; C[c].max += d.max; });
@@ -917,7 +925,7 @@
     const weakIn = x.e8 ? weak.filter(k => MP.SKILL_ORDER.includes(k) && MP.isReady(k)) : weak;
     h += '<section class="card" style="margin-top:16px"><h2>Co jeszcze warto powtórzyć</h2>' + (weak.length ? '<div class="list">' + weak.map(k => '<div class="li" style="cursor:default"><span class="t"><b>' + esc(skName(k)) + '</b><small>' + bySkill[k].got + ' z ' + bySkill[k].max + ' pkt' + (bySkill[k].codes.length ? ' · ' + bySkill[k].codes.map(c => MP.err(c).title).filter((v, i, a) => a.indexOf(v) === i).join(', ') : '') + '</small></span></div>').join('') + '</div>' + (weakIn.length ? '<div class="bar2"><button class="btn pri" data-act="reviewweak" data-skills="' + weakIn.join(',') + '">Powtórz te umiejętności →</button></div>' : x.e8 ? '<p class="small muted">Te umiejętności są z wcześniejszych klas – powtórz je w wersji z odpowiedniej klasy albo poproś o pomoc nauczyciela.</p>' : '') : '<p>' + (x.e8 ? 'Wszystko na maksa – świetny wynik!' : 'Wszystko na maksa – możesz iść na sprawdzian spokojnie!') + '</p>') + '</section>';
     h += '<section class="card" style="margin-top:16px"><h2>Analiza zadań</h2><div class="list">';
-    items.forEach((it, i) => { const d = x.detail[i]; h += '<details' + (d.ok ? '' : ' open') + '><summary>Zadanie ' + (i + 1) + ': ' + d.got + '/' + d.max + ' pkt ' + (d.ok ? '✓' : '') + '</summary><div class="q" style="font-size:18px">' + M(it.prompt) + '</div>' + (it.visual || '') + '<p>Twoja odpowiedź: ' + respLabel(it, x.answers[i]) + '<br>Poprawna odpowiedź: <b>' + correctLabel(it) + '</b></p>' + (!d.ok && d.code && d.code !== 'empty' ? '<div class="fb no"><b>' + esc(MP.err(d.code).title) + '.</b> ' + M(MP.err(d.code).kid) + '</div>' : '') + '<div class="sol"><ol>' + it.sol.map(s => '<li>' + M(s) + '</li>').join('') + '</ol></div></details>'; });
+    items.forEach((it, i) => { const d = x.detail[i]; h += '<details' + (d.ok ? '' : ' open') + '><summary>' + (d.bonus ? '⭐ Zadanie dodatkowe' : 'Zadanie ' + (i + 1)) + ': ' + d.got + '/' + d.max + ' pkt ' + (d.ok ? '✓' : '') + '</summary><div class="q" style="font-size:18px">' + M(it.prompt) + '</div>' + (it.visual || '') + '<p>Twoja odpowiedź: ' + respLabel(it, x.answers[i]) + '<br>Poprawna odpowiedź: <b>' + correctLabel(it) + '</b></p>' + (!d.ok && d.code && d.code !== 'empty' ? '<div class="fb no"><b>' + esc(MP.err(d.code).title) + '.</b> ' + M(MP.err(d.code).kid) + '</div>' : '') + '<div class="sol"><ol>' + it.sol.map(s => '<li>' + M(s) + '</li>').join('') + '</ol></div></details>'; });
     h += '</div></section>';
     return h;
   }
@@ -1179,7 +1187,7 @@
     if (e.target.id === 'prepform') {
       const tps = [...e.target.querySelectorAll('input[name=t]:checked')].map(x => x.value);
       if (!tps.length) return toast('Zaznacz przynajmniej jeden temat.');
-      const specs = E.prepCreate(S, tps, now()); S.prep.diagSpecs = specs; const dt = document.getElementById('pdate'); if (dt && dt.value) { S.prep.date = dt.value; } save(); render();
+      E.prepCreate(S, tps, now()); const dt = document.getElementById('pdate'); if (dt && dt.value) { S.prep.date = dt.value; } save(); render();
     }
     if (e.target.id === 'linkform') {
       const id = e.target.dataset.id, p = IDX.profiles.find(x => x.id === id), msg = document.getElementById('lemmsg');
@@ -1309,7 +1317,7 @@
     if (act === 'pausecancel') { if (S.session && S.session.cur) S.session.cur.pauseAsk = false; return rerenderLesson(); }
     if (act === 'pauselater') { if (S.session && S.session.cur) S.session.cur.pauseAsk = false; save(); toast('Zapisałem, gdzie skończyliśmy. Dokończysz z ekranu głównego.', 4000); return go(S.session && S.session.from === 'sprawdzian' ? 'sprawdzian' : 'start'); }
     if (act === 'pausefinish') { if (S.session && S.session.cur) S.session.cur.pauseAsk = false; finishSession(); window.scrollTo(0, 0); return render(); }
-    if (act === 'prepdiag') return startLesson({ mode: 'diag', fixed: S.prep.diagSpecs, title: 'Test diagnostyczny' }, 'sprawdzian');
+    if (act === 'prepdiag') { if (S.e8 && S.e8.exam) return toast('Najpierw dokończ próbny egzamin.'); if (!S.prep.exam) { S.prep.exam = { specs: E.klasowka(S, S.prep.skills), answers: {}, start: now(), limit: E.testMinutes(), cur: 0, diag: true, soft: true }; save(); } return go('exam'); }
     if (act === 'prepcancel') return modal('Zakończyć przygotowania? Plan zostanie usunięty, wyniki próbnych sprawdzianów zostaną zachowane.', () => { S.prep = null; save(); render(); });
     if (act === 'prepcheck') { const ids = S.prep.plan.map(p => p.skill); startLesson({ mode: 'check', skills: ids, max: 6 }, 'sprawdzian'); S.session.prepCheck = true; save(); return; }
     if (act === 'e8start') { if (S.prep && S.prep.exam) return toast('Najpierw dokończ próbny sprawdzian.'); const tl = +(document.getElementById('e8tl') || {}).value || 125; S.e8 = S.e8 || {}; S.e8.exam = { specs: MP.E8.examSpecs(MP.grade), answers: {}, start: now(), limit: tl, cur: 0 }; save(); return go('exam'); }
