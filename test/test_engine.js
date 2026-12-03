@@ -1,6 +1,6 @@
 // Symulacje ucznia: sprawdzamy, czy silnik zachowuje się jak dobry korepetytor.
 const path = require('path');
-['core.js', 'errors.js', 'gens_a.js', 'gens_b.js', 'gens_c.js', 'gens_k2.js', 'gens_k13.js', 'gens_k4p.js', 'gens_k78.js', 'gens_ix.js', 'themes.js', 'curriculum.js', 'curriculum_more.js', 'engine.js'].forEach(f => require(path.join(__dirname, '..', 'src', f)));
+['core.js', 'errors.js', 'gens_a.js', 'gens_b.js', 'gens_c.js', 'gens_k2.js', 'gens_k13.js', 'gens_k4p.js', 'gens_k78.js', 'gens_ix.js', 'themes.js', 'curriculum.js', 'curriculum_more.js', 'engine.js'].forEach(f => require(path.join(__dirname, '..', 'app', f)));
 const E = MP.engine, I = MP.items, U = MP.util;
 let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log('  ✗', m); } else console.log('  ✓', m); };
 const correct = (it) => { const a = it.answer; if (a.kind === 'num') return (a.value.n < 0 ? '-' : '') + Math.abs(a.value.n) + (a.value.d > 1 ? '/' + a.value.d : ''); if (a.kind === 'choice') return a.correct; if (a.kind === 'order') return a.seq; if (a.kind === 'match') return Object.assign({}, a.pairs); if (a.kind === 'multi') return a.values.map(v => v.n + (v.d > 1 ? '/' + v.d : ''));
@@ -122,17 +122,18 @@ console.log('5) Dobór trudności: rośnie po sukcesach, maleje po błędzie; r�
 console.log('6) Sprawdzian: diagnoza → plan → próbny sprawdzian z punktacją');
 {
   const S = E.newState(T);
-  const fixed = E.prepCreate(S, ['duz_dod', 'uz_wsp'], T);
-  ok(fixed.length >= 4, 'test diagnostyczny: ' + fixed.length + ' zadań');
+  E.prepCreate(S, ['duz_dod', 'uz_wsp'], T); const fixed = E.klasowka(S, S.prep.skills);
+  ok(fixed.length >= 9 && fixed[fixed.length - 1].bonus && fixed.some(x => x.part === 1) && fixed.some(x => x.part === 2), 'test diagnostyczny jak klasówka: ' + fixed.length + ' zadań (część I, II, zadanie dla mistrza)');
+  if (!fixed.some(sp => sp.skill === 'fr_add_diff')) fixed.unshift(E.makeSpec('fr_add_diff', 2, 'input'));
   const results = fixed.map(sp => { const it = E.buildItem(sp); const resp = sp.skill === 'fr_add_diff' ? (misAnswer(it, 'frac_add_both') ?? 'x') : correct(it); const res = I.check(it, resp); return { skill: sp.skill, ok: res.ok, code: res.code }; });
   const plan = E.prepMakePlan(S, results);
   ok(plan[0].status === 'todo' && plan.some(p => p.skill === 'fr_add_diff' && p.status === 'todo'), 'plan zaczyna od słabych umiejętności: ' + plan.map(p => p.skill + ':' + p.status).join(', '));
-  const ex = E.examSpecs(S).map(E.buildItem);
+  const exs = E.examSpecs(S).filter(x => !x.bonus), ex = exs.map(E.buildItem);
   ok(ex.length >= 8 && new Set(ex.map(i => i.d)).size >= 2, 'próbny sprawdzian: ' + ex.length + ' zadań, różne poziomy');
-  const full = E.scoreExam(ex, ex.map(correct)); ok(full.pct === 100, 'wszystko dobrze → 100% (' + full.pts + '/' + full.max + ')');
-  const half = E.scoreExam(ex, ex.map((it, i) => i % 2 ? correct(it) : '')); ok(half.pct > 0 && half.pct < 100, 'część dobrze → ' + half.pct + '% – ' + E.gradeFor(half.pct));
+  const full = E.scoreExam(ex, ex.map(correct), exs.map(x => x.pts)); ok(full.pct === 100, 'wszystko dobrze → 100% (' + full.pts + '/' + full.max + ')');
+  const half = E.scoreExam(ex, ex.map((it, i) => i % 2 ? correct(it) : ''), exs.map(x => x.pts)); ok(half.pct > 0 && half.pct < 100, 'część dobrze → ' + half.pct + '% – ' + E.gradeFor(half.pct));
   const part = ex.findIndex(it => it.answer.kind === 'num' && it.answer.form === 'simplest' && it.answer.value.d > 1);
-  if (part >= 0) { const a = ex.map(correct); const v = ex[part].answer.value; a[part] = (v.n * 2) + '/' + (v.d * 2); const sc = E.scoreExam(ex, a); ok(sc.detail[part].got === sc.detail[part].max / 2, 'nieskrócony wynik = połowa punktów'); }
+  if (part >= 0) { const a = ex.map(correct); const v = ex[part].answer.value; a[part] = (v.n * 2) + '/' + (v.d * 2); const sc = E.scoreExam(ex, a, exs.map(x => x.pts)); ok(sc.detail[part].got === sc.detail[part].max / 2, 'nieskrócony wynik = połowa punktów'); }
 }
 
 console.log('7) Odznaki i seria dni bez kar');
