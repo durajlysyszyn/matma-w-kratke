@@ -1,6 +1,6 @@
 // Symulacje ucznia: sprawdzamy, czy silnik zachowuje się jak dobry korepetytor.
 const path = require('path');
-['core.js', 'errors.js', 'gens_a.js', 'gens_b.js', 'gens_c.js', 'gens_k2.js', 'gens_k13.js', 'gens_k4p.js', 'gens_k78.js', 'gens_ix.js', 'themes.js', 'curriculum.js', 'curriculum_more.js', 'engine.js'].forEach(f => require(path.join(__dirname, '..', 'src', f)));
+['core.js', 'errors.js', 'gens_a.js', 'gens_b.js', 'gens_c.js', 'gens_k2.js', 'gens_k13.js', 'gens_k4p.js', 'gens_k78.js', 'gens_ix.js', 'themes.js', 'curriculum.js', 'curriculum_more.js', 'engine.js'].forEach(f => require(path.join(__dirname, '..', 'app', f)));
 const E = MP.engine, I = MP.items, U = MP.util;
 let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log('  ✗', m); } else console.log('  ✓', m); };
 const correct = (it) => { const a = it.answer; if (a.kind === 'num') return (a.value.n < 0 ? '-' : '') + Math.abs(a.value.n) + (a.value.d > 1 ? '/' + a.value.d : ''); if (a.kind === 'choice') return a.correct; if (a.kind === 'order') return a.seq; if (a.kind === 'match') return Object.assign({}, a.pairs); if (a.kind === 'multi') return a.values.map(v => v.n + (v.d > 1 ? '/' + v.d : ''));
@@ -37,9 +37,12 @@ const DAY = E.DAY; let T = Date.UTC(2026, 10, 2, 15); MP.setGrade(6);
 const H = (n, o) => Array.from({ length: n }, (_, i) => Object.assign({ t: T, d: 1 + (i % 3), ok: true, h: 0, ty: i % 2 ? 'fill' : 'input', s: 20 }, o || {}));
 console.log('A) Ile zadań: ABCD i tempo');
 { const S = E.newState(T); const s = E.sk(S, 'fr_add_same'); s.n = 10; s.hist = H(10, { ty: 'choice' }); ok(E.rawLevel(s) === 3, 'same trafienia w ABCD nie dają opanowania (poziom ' + E.rawLevel(s) + ')');
-  s.hist = H(8, { ty: 'choice' }).concat(H(3, { ty: 'input', d: 3 })); ok(E.rawLevel(s) === 4, 'ABCD + co najmniej 2 wpisane samodzielnie → poziom 4');
-  s.hist = H(10).map(x => Object.assign(x, { s: 400 })); ok(E.rawLevel(s) === 3, 'dobrze, ale bardzo wolno (≥1,5× czasu orientacyjnego) → jeszcze nie opanowane');
-  s.hist = H(10); ok(E.rawLevel(s) === 4, 'dobrze i w normalnym tempie → poziom 4');
+  s.hist = H(16, { ty: 'choice' }).concat(H(2, { ty: 'input', d: 3 })); ok(E.rawLevel(s) === 3, 'ABCD + tylko 2 wpisane samodzielnie → jeszcze nie opanowane');
+  s.hist = H(16, { ty: 'choice' }).concat(H(5, { ty: 'input', d: 3 })); ok(E.rawLevel(s) === 4, 'ABCD + co najmniej 4 wpisane samodzielnie → poziom 4');
+  s.hist = H(15).map(x => Object.assign(x, { s: 400 })); ok(E.rawLevel(s) === 3, 'dobrze, ale bardzo wolno (≥1,5× czasu orientacyjnego) → jeszcze nie opanowane');
+  s.hist = H(10); ok(E.rawLevel(s) === 3, '10 dobrych odpowiedzi to jeszcze za mało, żeby uznać za opanowane (kl. 4–8: 12)');
+  s.hist = H(15); ok(E.rawLevel(s) === 4, '15 dobrych, różne poziomy i rodzaje, normalne tempo → poziom 4');
+  s.hist = H(15, { d: 1 }); ok(E.rawLevel(s) === 3, 'same łatwe zadania (poziom 1) nie dają opanowania');
   const s2 = E.sk(S, 'k2_parity'); MP.setGrade(2); s2.n = 10; s2.hist = H(10, { ty: 'choice' }); ok(E.rawLevel(s2) >= 3, 'umiejętność z zadaniami otwartymi wymaga ich: poziom ' + E.rawLevel(s2)); MP.setGrade(6); }
 console.log('B) Test działu');
 { MP.setGrade(2); const S = E.newState(T); const dz = MP.DZIALY[0]; const ids = E.dzSkills(dz);

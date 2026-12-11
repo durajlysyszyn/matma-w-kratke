@@ -82,7 +82,7 @@ console.log('2) Uczeń dodaje liczniki i mianowniki: system wykrywa błąd, tłu
 console.log('3) Zapominanie: błędy w opanowanym temacie → „wymaga powtórki" i ponowne ćwiczenia');
 {
   const S = E.newState(T); const s = E.sk(S, 'dec_mul');
-  s.n = 12; s.hist = Array.from({ length: 12 }, (_, i) => ({ t: T, d: 1 + (i % 3), ok: true, h: 0, ty: i % 2 ? 'input' : 'choice' })); s.mastery = { at: T, aspects: ['proc'] }; E.updateLevel(s, T); ok(s.lvl === 4, 'stan wyjściowy: poziom 4');
+  s.n = 18; s.hist = Array.from({ length: 18 }, (_, i) => ({ t: T, d: 1 + (i % 3), ok: true, h: 0, ty: i % 2 ? 'input' : 'choice' })); s.mastery = { at: T, aspects: ['proc'] }; E.updateLevel(s, T); ok(s.lvl === 4, 'stan wyjściowy: poziom 4');
   ['dec_shift', 'tabl'].forEach(id => { const q = E.sk(S, id); q.lvl = 4; q.n = 5; q.l4At = T; q.next = T + 50 * DAY; });
   const bad = (it) => { const m = misAnswer(it, 'dec_mul_places'); return m !== null ? m : '0'; };
   let t = T + 2 * DAY;
