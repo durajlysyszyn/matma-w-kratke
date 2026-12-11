@@ -97,7 +97,7 @@ async def main():
                 ok(await pg.locator('#pdate').count() == 1, 'sprawdzian: pole „Kiedy sprawdzian?”')
                 tiles = await pg.locator('[data-ptiles]').all_inner_texts(); ok(len(tiles) >= 1, 'sprawdzian: szybki wybór – ' + ' | '.join(tiles))
                 await pg.locator('[data-ptiles]').first.click(); n = await pg.locator('#prepform input[name=t]:checked').count(); ok(n >= 1, f'kafelek zaznacza tematy ({n})')
-                await pg.fill('#pdate', '2026-12-04'); await pg.click('#prepform [type=submit]'); await pg.wait_for_timeout(200)
+                import datetime; await pg.fill('#pdate', (datetime.date.today() + datetime.timedelta(days=10)).isoformat()); await pg.click('#prepform [type=submit]'); await pg.wait_for_timeout(200)
                 ok('Do sprawdzianu' in await pg.inner_text('#app'), 'plan pokazuje dni do sprawdzianu')
                 # gra z panelu rodzica (podgląd) – kontrolka
             await ctx.close()
