@@ -32,13 +32,21 @@ var MP = (typeof window !== 'undefined' ? window : globalThis).MP;
     const anyOk = h.some(x => x.ok);
     if (!anyOk || (recent.length >= 3 && okR < 0.4)) return 1;
     const last6 = h.slice(-6), acc6 = last6.filter(x => x.ok).length / last6.length;
-    if (!(indep(1) >= 3 && acc6 >= 0.6)) return 2;
+    if (!(indep(1) >= 4 && acc6 >= 0.6)) return 2;
+    // OPANOWANIE = porządne przećwiczenie, nie kilka trafień pod rząd:
+    // ok. 12 samodzielnych dobrych odpowiedzi (kl. 1–3: 10; ABCD liczy się za pół), w tym ≥ 6 na poziomie 2+ i ≥ 3 na poziomie 3,
+    // ≥ 3 różne rodzaje zadań, ≥ 4 wpisane samodzielnie (nie z wyboru) i ≥ 80% dobrych w ostatnich 10. Przy serii 5 zadań to co najmniej 3 serie.
+    const sk0 = s.id && MP.SK[s.id], has = (d) => !sk0 || !!(sk0.types[d] && sk0.types[d].length);
+    // różnorodność: dobre odpowiedzi w (do 3) różnych rodzajach zadań, jakie dziecko dostało (niektóre umiejętności mają tylko jeden rodzaj)
+    const typesSeen = new Set(h.map(x => x.ty)).size;
     const types = new Set(h.filter(x => x.ok && x.h === 0).map(x => x.ty));
-    const last5 = h.slice(-5), acc5 = last5.filter(x => x.ok).length / last5.length;
-    if (!(indep(2) >= 3 && indep(3) >= 2 && types.size >= 2 && acc5 >= 0.8)) return 3;
-    // do opanowania potrzebne są co najmniej 2 samodzielne odpowiedzi otwarte (jeśli umiejętność ma takie zadania)
-    const sk0 = s.id && MP.SK[s.id]; const hasOpen = !sk0 || [1, 2, 3].some(d => (sk0.types[d] || []).some(t => !GUESS.includes(t)));
-    if (hasOpen && h.filter(x => x.ok && x.h === 0 && x.d >= 2 && !GUESS.includes(x.ty)).length < 2) return 3;
+    const last10 = h.slice(-10), acc10 = last10.filter(x => x.ok).length / last10.length;
+    const need = (MP.grade || 4) <= 3 ? 10 : 12;
+    if (!(indep(1) >= need && indep(2) >= (has(2) ? 6 : 0) && indep(3) >= (has(3) ? 3 : 0) && types.size >= Math.min(3, typesSeen) && acc10 >= 0.8)) return 3;
+    // co najmniej 4 samodzielne odpowiedzi otwarte (jeśli umiejętność ma takie zadania)
+    const openAt = (d) => !sk0 || (sk0.types[d] || []).some(t => !GUESS.includes(t));
+    const openMin = openAt(2) || openAt(3) ? 2 : openAt(1) && !has(2) ? 1 : 0; // np. siatki brył: wpisywanie tylko na poziomie 1 – wtedy nie wymagamy
+    if (openMin && h.filter(x => x.ok && x.h === 0 && x.d >= openMin && !GUESS.includes(x.ty)).length < 4) return 3;
     // tempo: dobre, ale wyraźnie wolne odpowiedzi (≥ 1,5 × orientacyjny czas) = jeszcze kilka zadań
     const timed = h.filter(x => x.ok && x.h === 0 && x.s > 0).slice(-5);
     if (timed.length >= 3) { const r = timed.map(x => x.s / expectedSec(x.ty, x.d, MP.grade)).sort((a, b) => a - b); if (r[Math.floor(r.length / 2)] >= 1.5) return 3; }

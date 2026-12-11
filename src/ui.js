@@ -98,7 +98,7 @@
   const meter = (p) => '<div class="meter"><i style="width:' + Math.max(0, Math.min(100, p)) + '%"></i></div>';
   const ASPN = { concept: 'Rozumienie', visual: 'Rysunek', proc: 'Obliczenia', transfer: 'Zadania z treścią' };
   const aspChips = (sid, full) => { const s = S.skills[sid]; return '<span class="asps">' + E.ASPECTS.map(a => { const st = E.aspectState(s, a); return '<span class="asp ' + st + '" title="' + esc(E.ASPECT_NAMES[a]) + ': ' + (st === 'ok' ? 'opanowane' : st === 'work' ? 'wymaga dalszej praktyki' : 'jeszcze nie sprawdzone') + '">' + (st === 'ok' ? '✓ ' : st === 'work' ? '• ' : '') + (full ? E.ASPECT_NAMES[a] : ASPN[a]) + '</span>'; }).join('') + '</span>'; };
-  const skState = (sid) => { const s = S.skills[sid]; const blk = E.gateBlockers(S, sid); if (s && s.stuck) return { k: 'stuck', l: s.repairDone ? 'Gotowe do ponownego testu' : 'Ścieżka naprawcza' }; if (blk.length && !(s && (s.mastery || s.l4At))) return { k: 'locked', l: 'Zablokowane', root: E.gateRoot(S, sid) || blk[0] }; if (s && s.testReady && !s.mastery) return { k: 'test', l: 'Gotowe do testu opanowania' }; if (s && s.mastery) return { k: 'mast', l: 'Test opanowania zaliczony' }; return { k: '', l: '' }; };
+  const skState = (sid) => { const s = S.skills[sid]; const blk = E.gateBlockers(S, sid); if (s && s.stuck) return { k: 'stuck', l: s.repairDone ? 'Gotowe do ponownego testu' : 'Ścieżka naprawcza' }; if (blk.length && !(s && (s.mastery || s.l4At)) && !(s && s.n)) return { k: 'hint', l: '', root: E.gateRoot(S, sid) || blk[0] }; if (s && s.testReady && !s.mastery) return { k: 'test', l: 'Gotowe do testu opanowania' }; if (s && s.mastery) return { k: 'mast', l: 'Test opanowania zaliczony' }; return { k: '', l: '' }; };
   const chip = (st) => '<span class="chip ' + st.key + '">' + st.label + '</span>';
   const fmtMin = (sec) => { const m = Math.round(sec / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
   const ago = (t) => { if (!t) return '—'; const d = Math.floor((now() - t) / E.DAY); return d <= 0 ? 'dziś' : d === 1 ? 'wczoraj' : d + ' dni temu'; };
@@ -239,7 +239,7 @@
         if (!MP.isReady(id)) { cells.push('<i class="cell plan" data-tip="' + esc(tip + '\nćwiczenia w przygotowaniu') + '"></i>'); return; }
         dAll++; if (known(s)) dOk++;
         const ks = skState(id), sl = simple(id);
-        cells.push('<button class="cell l' + sl + (s && (s.needsReview || E.isDue(s, t)) ? ' rv' : '') + (ks.k === 'locked' ? ' lk' : ks.k === 'stuck' ? ' st' : '') + '" data-topic="' + tp.id + '" data-tip="' + esc(tip + '\n' + SIMPLE[sl] + (ks.k === 'locked' ? '\n🔒 najpierw: ' + skName(ks.root) : ks.k === 'stuck' ? '\nćwiczymy to inaczej' : '') + (s && (s.needsReview || E.isDue(s, t)) ? ' · czeka na powtórkę' : '')) + '" aria-label="' + esc(dz.name + ', ' + skName(id) + ', ' + SIMPLE[sl]) + '"></button>');
+        cells.push('<button class="cell l' + sl + (s && (s.needsReview || E.isDue(s, t)) ? ' rv' : '') + (ks.k === 'stuck' ? ' st' : '') + '" data-topic="' + tp.id + '" data-tip="' + esc(tip + '\n' + SIMPLE[sl] + (ks.k === 'hint' ? '\n💡 przyda się: ' + skName(ks.root) : ks.k === 'stuck' ? '\nćwiczymy to inaczej' : '') + (s && (s.needsReview || E.isDue(s, t)) ? ' · czeka na powtórkę' : '')) + '" aria-label="' + esc(dz.name + ', ' + skName(id) + ', ' + SIMPLE[sl]) + '"></button>');
       }));
       const dt = E.dzialTest(S, dz);
       h += '<div class="drow"><button type="button" class="dn" data-dzial="' + dz.id + '" aria-label="Otwórz dział: ' + esc(dz.name) + ' (opanowane ' + dOk + ' z ' + dAll + ')"><span class="dnw"><span class="dnt">' + esc(dz.name) + '</span>' + (dt.passed ? '<span class="dzbadge ok">✓ zaliczony</span>' : dt.ready ? '<span class="dzbadge rd">gotowy do testu</span>' : '') + '</span><span class="arr" aria-hidden="true">›</span><small>' + dOk + '/' + dAll + '</small></button><div class="sq">' + cells.join('') + dzGameBtn(dz, dt) + '</div></div>';
@@ -309,10 +309,9 @@
       if (!MP.isReady(sid)) { h += '<div class="skcard soon"><span class="sknum">' + (i + 1) + '</span><b>' + esc(skName(sid)) + '</b><span class="small muted">Ćwiczenia do tej umiejętności są jeszcze w przygotowaniu.</span><span class="chip soon">wkrótce</span></div>'; return; }
       const due = s.l4At && (E.isDue(s, now()) || s.needsReview);
       const ks = skState(sid);
-      if (ks.k === 'locked') { h += '<div class="skcard locked"><span class="sknum">🔒</span><b>' + esc(skName(sid)) + '</b><span class="small">Najpierw przećwicz: <b>' + esc(skName(ks.root)) + '</b></span><span class="row" style="gap:6px"><button class="btn sm pri" data-learn="' + ks.root + '">Ćwicz podstawę</button></span></div>'; return; }
       if (ks.k === 'stuck') { h += '<div class="skcard stuck"><span class="sknum">↺</span><b>' + esc(skName(sid)) + '</b><span class="small muted">Ćwiczymy to inaczej, zanim pójdziemy dalej.</span><span class="row" style="gap:6px"><button class="btn sm hl" data-act="repair" data-skill="' + sid + '">Ćwiczę →</button></span></div>'; return; }
       const label = !s.n ? 'Zacznij' : due ? 'Powtórz' : (s.mastery || s.l4At) ? 'Poćwicz jeszcze' : 'Ćwicz dalej';
-      const note = s.needsReview ? 'były ostatnio pomyłki – warto powtórzyć' : s.next && s.l4At ? 'powtórka ' + (s.next <= now() ? 'teraz' : 'za ' + Math.ceil((s.next - now()) / E.DAY) + ' dni') : (s.n ? 'rozwiązanych zadań: ' + s.n : 'jeszcze nie ćwiczone');
+      const note = ks.k === 'hint' ? 'przyda się: „' + skName(ks.root) + '” – jeśli będzie trudno, zacznij od tego' : s.needsReview ? 'były ostatnio pomyłki – warto powtórzyć' : s.next && s.l4At ? 'powtórka ' + (s.next <= now() ? 'teraz' : 'za ' + Math.ceil((s.next - now()) / E.DAY) + ' dni') : (s.n ? 'rozwiązanych zadań: ' + s.n : 'jeszcze nie ćwiczone');
       h += '<button class="skcard' + (due ? ' due' : '') + (s.lvl >= 5 ? ' done' : '') + '" data-learn="' + sid + '"' + (due ? ' data-mode="review"' : '') + '><span class="sknum">' + ((s.mastery || s.l4At) ? '✓' : i + 1) + '</span><b>' + esc(skName(sid)) + '</b><span class="sklev"><span>' + skillStatusTxt(sid) + '</span></span><span class="small muted">' + note + '</span><span class="btn ' + (due ? 'hl' : 'pri') + ' sm skgo">' + label + ' →</span></button>';
     });
     h += '</div>';
@@ -332,7 +331,6 @@
     if (opts.mode === 'learn' && opts.skill) {
       const st = S.skills[opts.skill];
       if (st && st.stuck) opts = { mode: 'repair', skill: opts.skill };
-      else if (E.gateBlockers(S, opts.skill).length && !(st && (st.mastery || st.l4At))) return go('locked', { skill: opts.skill, from: from || view.name });
     }
     if (S.session && !S.session.done) E.endSession(S, now());
     E.startSession(S, opts, now()); S.session.cur = null; S.session.from = from || view.name;
